@@ -74,15 +74,41 @@ def generate_content(used_topics):
     search_keywords এ অবশ্যই ৩টি সহজ ইংরেজি কি-ওয়ার্ড (১ বা ২ শব্দের) দেবে যা দিয়ে Pixabay থেকে স্টক ভিডিও খোঁজা যাবে।
     """
     
-    response = client.models.generate_content(
-        model='gemini-2.0-flash',
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.8
-        ),
-    )
-    return json.loads(response.text)
+    # গুগলের নির্দেশ অনুযায়ী gemini-3.0-flash সবার প্রথমে দেওয়া হয়েছে
+    models_to_try = [
+        'gemini-3.0-flash',
+        'gemini-3-flash-preview',
+        'gemini-3.0-pro',
+        'gemini-flash-latest'
+    ]
+    
+    # আপনার একাউন্টে থাকা সচল মডেলগুলো অটোমেটিক খুঁজে লিস্টে যুক্ত করা
+    try:
+        for m in client.models.list():
+            m_name = m.name.replace("models/", "")
+            if "gemini" in m_name and "flash" in m_name and m_name not in models_to_try:
+                models_to_try.append(m_name)
+    except Exception as e:
+        print("Model list check skipped:", e)
+
+    for model_name in models_to_try:
+        try:
+            print(f"Trying model: {model_name}...")
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.8
+                ),
+            )
+            print(f"Success with model: {model_name}!")
+            return json.loads(response.text)
+        except Exception as e:
+            print(f"Model {model_name} failed: {e}")
+            continue
+            
+    raise Exception("কোনো Gemini মডেল কাজ করেনি! API Key চেক করুন।")
 
 async def create_voiceover(text, output_file="voice.mp3"):
     communicate = edge_tts.Communicate(text, "bn-BD-PradeepNeural", rate="+5%")
