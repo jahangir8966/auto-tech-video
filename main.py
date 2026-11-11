@@ -7,10 +7,9 @@ import subprocess
 from google import genai
 from google.genai import types
 import edge_tts
+from playwright.async_api import async_playwright
 
-# আপনার টোকেনগুলো সরাসরি বসানো হয়েছে
 GEMINI_API_KEY = "AQ.Ab8RN6IPEYrK9gvGVL18GI7P-H8DjQZcKDo1qSvwRHlaWA80Zg"
-PIXABAY_API_KEY = "58535041-5d7a6e7c129205d4f98165373"
 TELEGRAM_BOT_TOKEN = "9244326114:AAHkfrSYV8icxghUmiGmXK3bYWuNnAU1Ucc"
 TELEGRAM_CHAT_ID = "5582076880"
 
@@ -25,30 +24,22 @@ CATEGORIES = [
     "পুরাতন বা সেকেন্ড হ্যান্ড ফোন কেনার আগে আসল-নকল চেক করার নিয়ম",
     "ফোন হ্যাকিং রোধ, কল ট্র্যাকিং চেক ও গোপনীয়তা রক্ষার সেটিংস",
     "ফেসবুক আইডি ও জিমেইল হ্যাক হওয়া থেকে বাঁচানোর জরুরি সিকিউরিটি সেটিংস",
-    "ভুয়া লিংক, ফিশিং এবং অনলাইন প্রতারণা বা স্ক্যাম চেনার উপায়",
     "মোবাইল চুরি বা হারিয়ে গেলে খুঁজে বের করার ও ডেটা মুছে ফেলার সেটিংস",
     "ফোনের বিরক্তিকর বিজ্ঞাপন (Ads) চিরতরে বন্ধ করার উপায়",
-    "দৈনন্দিন কাজ সহজ করার দারুণ ও ফ্রি কিছু এআই (AI) টুলস",
-    "ছবি এডিটিং, ব্যাকগ্রাউন্ড রিমুভ ও ভিডিও তৈরির সেরা ফ্রি এআই ওয়েবসাইট",
-    "ইন্টারনেটের এমন কিছু গোপন ও কাজের ওয়েবসাইট যা অনেকেই জানে না",
-    "চ্যাটজিপিটি (ChatGPT) ও এআই দিয়ে দ্রুত কাজ করার প্রম্পট ট্রিকস",
     "হোয়াটসঅ্যাপ, মেসেঞ্জার ও ফেসবুকের দারুণ কিছু লুকানো ফিচার",
     "ফেসবুক ও ইউটিউবে ভিডিওর কোয়ালিটি ঠিক রেখে আপলোড করার সঠিক নিয়ম",
     "সোশ্যাল মিডিয়ায় ডেটা সেভিং ও অটো-প্লে ভিডিও বন্ধ করার সেটিংস",
-    "কম্পিউটার বা ল্যাপটপ সুপার ফাস্ট করার এবং শর্টকাট কিবোর্ড ট্রিকস",
-    "গুগল সার্চ, গুগল ম্যাপস ও গুগল ফটোজের চমৎকার কিছু গোপন ফিচার",
-    "পিডিএফ (PDF) এডিট, ফাইল কনভার্ট ও ডকুমেন্ট স্ক্যান করার সহজ উপায়"
+    "গুগল সার্চ, গুগল ম্যাপস ও গুগল ফটোজের চমৎকার কিছু গোপন ফিচার"
 ]
 
 def load_history():
     if os.path.exists(HISTORY_FILE):
         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
-    return {"used_topics": [], "used_video_ids": []}
+    return {"used_topics": []}
 
 def save_history(history):
     history["used_topics"] = history["used_topics"][-200:]
-    history["used_video_ids"] = history["used_video_ids"][-300:]
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(history, f, ensure_ascii=False, indent=2)
 
@@ -59,116 +50,260 @@ def generate_content(used_topics):
 
     prompt = f"""
     আজকের মূল ক্যাটাগরি: "{selected_category}"।
-    এই ক্যাটাগরির ভেতর থেকে সম্পূর্ণ নতুন ও আনকমন একটি স্পেসিফিক টেক টিপস তৈরি করো।
+    এই ক্যাটাগরি থেকে সম্পূর্ণ নতুন একটি টেক টিপস নিয়ে বিস্তারিত (১.৫ থেকে ২ মিনিটের) ভিডিও স্ক্রিপ্ট ও ভিজ্যুয়াল স্টেপ তৈরি করো।
+    আগের টপিকগুলো বাদ দেবে: [{past_topics_str}]
 
-    সতর্কতা: নিচের টপিকগুলো ইতিমধ্যে পোস্ট করা হয়েছে, তাই এগুলো বা এগুলোর কাছাকাছি কোনো বিষয় একদমই ব্যবহার করবে না:
-    [{past_topics_str}]
-
-    নিচের JSON ফরম্যাটে আউটপুট দাও:
+    অবশ্যই নিচের JSON ফরম্যাটে আউটপুট দেবে (কমপক্ষে ৭ থেকে ৮টি scenes থাকবে যেন ভিডিও বড় হয় এবং প্রতিটি বাটন ও স্টেপ আলাদা করে বোঝানো যায়):
     {{
-      "topic_title": "আজকের টিপসের ছোট মূল নাম",
-      "voice_script": "ভিডিওর ভয়েসওভারের জন্য ৪০ থেকে ৫০ সেকেন্ডের স্পষ্ট বাংলা স্ক্রিপ্ট। কোনো ইমোজি বা ইংলিশ অক্ষর থাকবে না, ইংরেজি শব্দগুলোও বাংলা উচ্চারণে লিখবে (যেমন: সেটিংস, অপশন)।",
-      "fb_caption": "ফেসবুক পোস্টের জন্য আকর্ষণীয় ক্যাপশন। শুরুতে দারুণ একটি হুক লাইন, এরপর 1️⃣, 2️⃣, 3️⃣ দিয়ে ৩টি সেটিংস বা পয়েন্ট (Settings → Option এভাবে অ্যারো চিহ্ন দিয়ে), একটি 📤 বোনাস টিপস, শেষে কমেন্ট করার আহ্বান এবং হ্যাশট্যাগ।",
-      "search_keywords": ["smartphone", "technology", "mobile app"]
+      "topic_title": "টিপসের নাম",
+      "fb_caption": "ফেসবুক পোস্টের জন্য আকর্ষণীয় ক্যাপশন। শুরুতে সরাসরি চমকপ্রদ তথ্য দিয়ে হুক লাইন ('এটা কি শুধুই... নাকি' এই ধরনের বাক্য বাদ দিয়ে সরাসরি লিখবে)। এরপর 1️⃣, 2️⃣, 3️⃣ দিয়ে ৩টি সেটিংস (Settings → Option এভাবে অ্যারো চিহ্ন দিয়ে), একটি 📤 বোনাস টিপস, শেষে কমেন্ট করার আহ্বান এবং হ্যাশট্যাগ। (যেসব শব্দ ফেসবুক অ্যালগরিদম এলাউ করে না সেগুলোর মাঝখানে '/' ব্যবহার করবে)",
+      "scenes": [
+        {{
+          "badge": "সমস্যা / সেটিংস ১ / ধাপ ১",
+          "heading": "স্ক্রিনের উপরের মূল হেডলাইন (৪-৬ শব্দের মধ্যে)",
+          "highlight_word": "হেডলাইনের যেকোনো ১টি গুরুত্বপূর্ণ শব্দ যা হলুদ রঙে হাইলাইট হবে",
+          "phone_screen_title": "মোবাইল স্ক্রিনের উপরের নাম (যেমন: Camera Settings)",
+          "phone_menus": [
+            {{"name": "প্রথম বাটন বা অপশনের নাম", "status": "normal"}},
+            {{"name": "যে বাটনে চাপ দিতে হবে তার নাম", "status": "clicked"}},
+            {{"name": "যে অপশনটি চালু করতে হবে", "status": "toggle_on"}}
+          ],
+          "steps_list": [
+            "১. প্রথমে ফোনের Settings অপশনে যান",
+            "২. এরপর Display অপশনে ক্লিক করুন",
+            "৩. এখান থেকে এই বাটনটি চালু করে দিন"
+          ],
+          "narration": "এই দৃশ্যের জন্য বিস্তারিত বাংলা ভয়েসওভার (২৫ থেকে ৩৫ শব্দের মধ্যে, যেন ১০-১৫ সেকেন্ড সময় লাগে)। কোনো ইংরেজি বানান রাখবে না, সব বাংলা উচ্চারণে লিখবে (যেমন: ক্যামেরা সেটিংস এ গিয়ে ভিডিও রেজোলিউশন অপশনে চাপ দিন)।"
+        }}
+      ]
     }}
-    search_keywords এ অবশ্যই ৩টি সহজ ইংরেজি কি-ওয়ার্ড (১ বা ২ শব্দের) দেবে যা দিয়ে Pixabay থেকে স্টক ভিডিও খোঁজা যাবে।
+    নোট: phone_menus-তে status হিসেবে শুধুমাত্র 'normal', 'clicked', অথবা 'toggle_on' ব্যবহার করবে। মোট ৭ থেকে ৮টি সিন (scenes) তৈরি করবে যাতে সমস্যার কারণ, ৩টি সেটিংসের প্রতিটির ধাপ, বোনাস টিপস এবং শেষের প্রশ্ন এ টু জেট কভার হয়।
     """
-    
-    # গুগলের নির্দেশ অনুযায়ী gemini-3.0-flash সবার প্রথমে দেওয়া হয়েছে
-    models_to_try = [
-        'gemini-3.0-flash',
-        'gemini-3-flash-preview',
-        'gemini-3.0-pro',
-        'gemini-flash-latest'
-    ]
-    
-    # আপনার একাউন্টে থাকা সচল মডেলগুলো অটোমেটিক খুঁজে লিস্টে যুক্ত করা
+
+    models_to_try = ['gemini-3.0-flash', 'gemini-3-flash-preview', 'gemini-flash-latest']
     try:
         for m in client.models.list():
             m_name = m.name.replace("models/", "")
             if "gemini" in m_name and "flash" in m_name and m_name not in models_to_try:
                 models_to_try.append(m_name)
-    except Exception as e:
-        print("Model list check skipped:", e)
+    except Exception:
+        pass
 
     for model_name in models_to_try:
         try:
-            print(f"Trying model: {model_name}...")
             response = client.models.generate_content(
                 model=model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
-                    temperature=0.8
+                    temperature=0.7
                 ),
             )
-            print(f"Success with model: {model_name}!")
             return json.loads(response.text)
         except Exception as e:
             print(f"Model {model_name} failed: {e}")
             continue
-            
-    raise Exception("কোনো Gemini মডেল কাজ করেনি! API Key চেক করুন।")
+    raise Exception("All Gemini models failed!")
 
-async def create_voiceover(text, output_file="voice.mp3"):
-    communicate = edge_tts.Communicate(text, "bn-BD-PradeepNeural", rate="+5%")
-    await communicate.save(output_file)
-
-def download_stock_videos(keywords, used_video_ids):
-    video_files = []
-    new_video_ids = []
+async def create_deep_voiceover(text, output_file):
+    raw_audio = "raw_" + output_file
+    # মোটা ও ভারী পুরুষ কণ্ঠের জন্য pitch -10Hz এবং স্বাভাবিক গতি দেওয়া হয়েছে
+    communicate = edge_tts.Communicate(text, "bn-BD-PradeepNeural", pitch="-10Hz", rate="-2%")
+    await communicate.save(raw_audio)
     
-    for idx, query in enumerate(keywords[:3]):
-        q = requests.utils.quote(query)
-        url = f"https://pixabay.com/api/videos/?key={PIXABAY_API_KEY}&q={q}&per_page=15"
-        res = requests.get(url).json()
+    # FFmpeg দিয়ে কণ্ঠের বেস (Bass) ও গভীরতা আরও বাড়ানো
+    cmd = [
+        "ffmpeg", "-y", "-i", raw_audio,
+        "-af", "equalizer=f=120:width_type=h:width=100:g=5,volume=1.4",
+        output_file
+    ]
+    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+def build_html_slide(scene, scene_idx, total_scenes):
+    heading = scene.get("heading", "")
+    hl = scene.get("highlight_word", "")
+    if hl and hl in heading:
+        heading = heading.replace(hl, f'<span class="hl">{hl}</span>')
+
+    menus_html = ""
+    for m in scene.get("phone_menus", []):
+        status = m.get("status", "normal")
+        name = m.get("name", "")
+        if status == "toggle_on":
+            menus_html += f'''
+            <div class="menu-item active">
+                <span>{name}</span>
+                <div class="toggle on"><div class="knob"></div></div>
+            </div>'''
+        elif status == "clicked":
+            menus_html += f'''
+            <div class="menu-item clicked">
+                <span>👆 {name}</span>
+                <span class="badge-click">চাপ দিন</span>
+            </div>'''
+        else:
+            menus_html += f'''
+            <div class="menu-item">
+                <span>{name}</span>
+                <div class="toggle"><div class="knob"></div></div>
+            </div>'''
+
+    steps_html = ""
+    for idx, st in enumerate(scene.get("steps_list", [])):
+        active_cls = "step-box active-step" if idx == len(scene.get("steps_list", [])) - 1 else "step-box"
+        steps_html += f'<div class="{active_cls}"><span class="check">✔</span> {st}</div>'
+
+    return f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <meta charset="UTF-8">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap');
+        * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+        body {{
+            width: 1920px; height: 1080px;
+            background: radial-gradient(circle at 20% 20%, #162447 0%, #0a0f1d 70%, #050811 100%);
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            color: #ffffff;
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 60px 90px; overflow: hidden;
+        }}
+        .top-bar {{ display: flex; justify-content: space-between; align-items: center; }}
+        .badge {{
+            background: linear-gradient(90deg, #2563eb, #1d4ed8);
+            padding: 12px 32px; border-radius: 50px; font-size: 30px; font-weight: 700;
+            box-shadow: 0 8px 25px rgba(37,99,235,0.4);
+        }}
+        .progress {{ font-size: 28px; color: #64748b; font-weight: 600; }}
+        .main-grid {{
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 70px; flex: 1; margin: 30px 0;
+        }}
+        .left-panel {{ flex: 1.15; display: flex; flex-direction: column; gap: 28px; }}
+        .heading {{ font-size: 62px; font-weight: 700; line-height: 1.25; color: #f8fafc; }}
+        .hl {{ color: #fbbf24; }}
+        .steps-container {{ display: flex; flex-direction: column; gap: 20px; margin-top: 10px; }}
+        .step-box {{
+            background: rgba(30, 41, 59, 0.7); border: 2px solid #334155;
+            padding: 22px 30px; border-radius: 20px; font-size: 34px; color: #cbd5e1;
+            display: flex; align-items: center; gap: 18px;
+        }}
+        .active-step {{
+            background: rgba(37, 99, 235, 0.22); border: 3px solid #3b82f6;
+            color: #ffffff; font-weight: 700;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.35);
+        }}
+        .check {{
+            background: #2563eb; color: #fff; width: 42px; height: 42px;
+            border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+            font-size: 24px;
+        }}
+        .phone-mockup {{
+            width: 560px; height: 820px; background: #0f172a;
+            border: 10px solid #334155; border-radius: 55px;
+            padding: 40px 30px; display: flex; flex-direction: column; gap: 22px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.65); position: relative;
+        }}
+        .phone-header {{
+            font-size: 34px; font-weight: 700; color: #94a3b8;
+            border-bottom: 2px solid #1e293b; padding-bottom: 18px; text-align: center;
+        }}
+        .menu-item {{
+            background: #1e293b; border: 2px solid #334155;
+            padding: 24px 28px; border-radius: 22px; font-size: 32px;
+            display: flex; justify-content: space-between; align-items: center; color: #cbd5e1;
+        }}
+        .menu-item.active {{
+            background: rgba(37, 99, 235, 0.28); border: 3px solid #60a5fa;
+            color: #ffffff; font-weight: 700; box-shadow: 0 0 25px rgba(59,130,246,0.4);
+        }}
+        .menu-item.clicked {{
+            background: rgba(245, 158, 11, 0.22); border: 3px solid #fbbf24;
+            color: #fde68a; font-weight: 700; box-shadow: 0 0 25px rgba(251,191,36,0.4);
+        }}
+        .badge-click {{
+            background: #f59e0b; color: #000; padding: 6px 18px;
+            border-radius: 12px; font-size: 24px; font-weight: 700;
+        }}
+        .toggle {{
+            width: 78px; height: 42px; background: #475569;
+            border-radius: 30px; position: relative; padding: 5px;
+        }}
+        .toggle.on {{ background: #3b82f6; }}
+        .knob {{
+            width: 32px; height: 32px; background: #fff; border-radius: 50%;
+        }}
+        .toggle.on .knob {{ margin-left: 36px; }}
+        .subtitle-bar {{
+            background: rgba(15, 23, 42, 0.9); border: 2px solid #1e293b;
+            padding: 18px 35px; border-radius: 18px; font-size: 30px;
+            color: #fef08a; text-align: center; font-weight: 500;
+        }}
+    </style>
+    </head>
+    <body>
+        <div class="top-bar">
+            <div class="badge">{scene.get("badge", f"ধাপ {scene_idx}")}</div>
+            <div class="progress">Step {scene_idx} of {total_scenes}</div>
+        </div>
+        <div class="main-grid">
+            <div class="left-panel">
+                <div class="heading">{heading}</div>
+                <div class="steps-container">{steps_html}</div>
+            </div>
+            <div class="phone-mockup">
+                <div class="phone-header">📱 {scene.get("phone_screen_title", "Phone Settings")}</div>
+                {menus_html}
+            </div>
+        </div>
+        <div class="subtitle-bar">🎙️ {scene.get("narration", "")}</div>
+    </body>
+    </html>
+    """
+
+async def render_video_scenes(scenes):
+    segment_files = []
+    async with async_playwright() as p:
+        browser = await p.chromium.launch()
+        page = await browser.new_page(viewport={"width": 1920, "height": 1080})
         
-        selected_video = None
-        for v in res.get("hits", []):
-            if v["id"] not in used_video_ids and v["id"] not in new_video_ids:
-                selected_video = v
-                new_video_ids.append(v["id"])
-                break
+        for idx, scene in enumerate(scenes, 1):
+            print(f"রেন্ডার হচ্ছে দৃশ্য {idx}/{len(scenes)}...")
+            html_content = build_html_slide(scene, idx, len(scenes))
+            html_file = f"slide_{idx}.html"
+            img_file = f"slide_{idx}.png"
+            audio_file = f"voice_{idx}.mp3"
+            seg_video = f"seg_{idx}.mp4"
+            
+            with open(html_file, "w", encoding="utf-8") as f:
+                f.write(html_content)
                 
-        if not selected_video:
-            fallback_url = f"https://pixabay.com/api/videos/?key={PIXABAY_API_KEY}&q=smartphone&per_page=15"
-            fallback_res = requests.get(fallback_url).json()
-            if fallback_res.get("hits"):
-                selected_video = random.choice(fallback_res["hits"])
+            await page.goto(f"file://{os.path.abspath(html_file)}", wait_until="networkidle")
+            await page.screenshot(path=img_file)
             
-        if selected_video:
-            videos_dict = selected_video["videos"]
-            video_url = videos_dict["medium"]["url"] or videos_dict["large"]["url"]
+            await create_deep_voiceover(scene["narration"], audio_file)
             
-            filename = f"clip_{idx}.mp4"
-            with open(filename, "wb") as f:
-                f.write(requests.get(video_url).content)
-            
-            norm_file = f"norm_{idx}.mp4"
+            # প্রতিটি স্লাইড ও ভয়েসওভার দিয়ে এইচডি ভিডিও সেগমেন্ট তৈরি
             cmd = [
-                "ffmpeg", "-y", "-i", filename, "-t", "12",
-                "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30",
-                "-an", "-c:v", "libx264", "-preset", "fast", norm_file
+                "ffmpeg", "-y", "-loop", "1", "-i", img_file, "-i", audio_file,
+                "-c:v", "libx264", "-tune", "stillimage", "-preset", "fast",
+                "-crf", "22", "-c:a", "aac", "-b:a", "192k", "-pix_fmt", "yuv420p",
+                "-shortest", seg_video
             ]
             subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            video_files.append(norm_file)
+            segment_files.append(seg_video)
             
-    return video_files, new_video_ids
-
-def merge_audio_video(video_files, audio_file, output_file="final_video.mp4"):
-    with open("clips.txt", "w") as f:
-        for _ in range(3):
-            for v in video_files:
-                f.write(f"file '{v}'\n")
-                
-    cmd = [
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "clips.txt",
-        "-i", audio_file,
-        "-c:v", "libx264", "-preset", "fast", "-crf", "23",
-        "-c:a", "aac", "-b:a", "128k",
-        "-shortest", output_file
-    ]
-    subprocess.run(cmd, check=True)
+        await browser.close()
+        
+    with open("segments.txt", "w") as f:
+        for seg in segment_files:
+            f.write(f"file '{seg}'\n")
+            
+    subprocess.run([
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "segments.txt",
+        "-c", "copy", "final_video.mp4"
+    ], check=True)
 
 def send_to_telegram(video_path, caption):
     url_video = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendVideo"
@@ -181,24 +316,17 @@ def send_to_telegram(video_path, caption):
 async def main():
     history = load_history()
     
-    print("১. নতুন স্ক্রিপ্ট ও ক্যাপশন তৈরি হচ্ছে...")
+    print("১. বিস্তারিত স্ক্রিপ্ট ও স্টেপ বাই স্টেপ ইউআই তৈরি হচ্ছে...")
     data = generate_content(history["used_topics"])
     print("আজকের টপিক:", data["topic_title"])
     
-    print("২. বাংলা ভয়েসওভার তৈরি হচ্ছে...")
-    await create_voiceover(data["voice_script"], "voice.mp3")
+    print("২. প্রতিটি স্টেপের গ্রাফিক্স ও মোটা কণ্ঠের ভয়েসওভার রেন্ডার হচ্ছে...")
+    await render_video_scenes(data["scenes"])
     
-    print("৩. Pixabay থেকে স্টক ভিডিও ডাউনলোড হচ্ছে...")
-    clips, new_video_ids = download_stock_videos(data["search_keywords"], history["used_video_ids"])
-    
-    print("৪. ভিডিও রেন্ডার হচ্ছে...")
-    merge_audio_video(clips, "voice.mp3", "final_video.mp4")
-    
-    print("৫. টেলিগ্রামে পাঠানো হচ্ছে...")
+    print("৩. টেলিগ্রামে পাঠানো হচ্ছে...")
     send_to_telegram("final_video.mp4", data["fb_caption"])
     
     history["used_topics"].append(data["topic_title"])
-    history["used_video_ids"].extend(new_video_ids)
     save_history(history)
     print("সম্পন্ন!")
 
