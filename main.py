@@ -83,7 +83,6 @@ COLOR_THEMES = [
     }
 ]
 
-# ১০০টি ইউনিক হাই-ভোল্টেজ আইডিয়া
 TOPICS_100 = [
     "এআই দিয়ে আপনার হুবহু কণ্ঠ ক্লোন করে পরিবারকে ফোন দিয়ে বিপদের কথা বলে বিকাশ, নগদ বা রকেটে টাকা হাতিয়ে নেওয়ার নতুন ফাঁদ ও বাঁচার ৩টি সেটিংস",
     "ফোন কেনার সময় কোম্পানির লুকিয়ে রাখা ৩টি ক্যামেরা সেটিংস যা অন করলে সাধারণ ফোনেই ডিএসএলআর ও সিনেম্যাটিক ভিডিও তোলা যায়",
@@ -202,67 +201,69 @@ def save_history(history):
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(history, f, ensure_ascii=False, indent=2)
 
-# ================= PURE PYTHON PCM AUDIO MIXER & SFX ENGINE (100% RELIABLE) =================
+def get_working_text_model(client):
+    models_to_try = ['gemini-3.0-flash', 'gemini-3-flash-preview', 'gemini-flash-latest']
+    try:
+        for m in client.models.list():
+            m_name = m.name.replace("models/", "")
+            if "gemini" in m_name and "flash" in m_name and "tts" not in m_name and m_name not in models_to_try:
+                models_to_try.append(m_name)
+    except Exception:
+        pass
+    return models_to_try
+
+# ================= PURE PYTHON PCM AUDIO MIXER & SFX ENGINE =================
 def make_sfx_samples(kind):
-    """
-    24000 Hz এ ৬ ধরনের স্পষ্ট ও জোরালো সাউন্ড ইফেক্ট তৈরি (কখনো মিস হবে না)
-    """
     sr = SAMPLE_RATE
     out = []
     if kind == "whoosh":
-        dur = 0.30
+        dur = 0.28
         for i in range(int(sr * dur)):
             t = i / sr
-            env = math.sin(math.pi * t / dur) ** 1.4
-            freq = 150 + 520 * (t / dur)
-            val = env * (0.55 * math.sin(2 * math.pi * freq * t) + 0.35 * math.sin(2 * math.pi * (freq * 1.65) * t))
-            out.append(int(max(-1, min(1, val)) * 18000))
+            env = math.sin(math.pi * t / dur) ** 1.5
+            freq = 150 + 500 * (t / dur)
+            val = env * (0.5 * math.sin(2 * math.pi * freq * t) + 0.3 * math.sin(2 * math.pi * (freq * 1.6) * t))
+            out.append(int(max(-1, min(1, val)) * 16500))
     elif kind == "pop":
-        dur = 0.09
+        dur = 0.085
         for i in range(int(sr * dur)):
             t = i / sr
-            env = math.exp(-32 * t)
-            freq = 380 + 620 * (t / dur)
-            val = env * math.sin(2 * math.pi * freq * t)
-            out.append(int(max(-1, min(1, val)) * 21000))
-    elif kind == "click":
-        dur = 0.07
-        for i in range(int(sr * dur)):
-            t = i / sr
-            env = math.exp(-50 * t)
-            val = env * (0.65 * math.sin(2 * math.pi * 1350 * t) + 0.35 * math.sin(2 * math.pi * 2700 * t))
-            out.append(int(max(-1, min(1, val)) * 22000))
-    elif kind == "chime":
-        dur = 0.38
-        for i in range(int(sr * dur)):
-            t = i / sr
-            env = math.exp(-8 * t)
-            val = env * (0.6 * math.sin(2 * math.pi * 1046.5 * t) + 0.4 * math.sin(2 * math.pi * 1567.98 * t))
-            out.append(int(max(-1, min(1, val)) * 19000))
-    elif kind == "blip":
-        dur = 0.11
-        for i in range(int(sr * dur)):
-            t = i / sr
-            env = math.exp(-25 * t)
-            freq = 680 if t < 0.055 else 920
+            env = math.exp(-34 * t)
+            freq = 380 + 600 * (t / dur)
             val = env * math.sin(2 * math.pi * freq * t)
             out.append(int(max(-1, min(1, val)) * 19500))
+    elif kind == "click":
+        dur = 0.065
+        for i in range(int(sr * dur)):
+            t = i / sr
+            env = math.exp(-52 * t)
+            val = env * (0.65 * math.sin(2 * math.pi * 1350 * t) + 0.35 * math.sin(2 * math.pi * 2700 * t))
+            out.append(int(max(-1, min(1, val)) * 20500))
+    elif kind == "chime":
+        dur = 0.36
+        for i in range(int(sr * dur)):
+            t = i / sr
+            env = math.exp(-8.5 * t)
+            val = env * (0.6 * math.sin(2 * math.pi * 1046.5 * t) + 0.4 * math.sin(2 * math.pi * 1567.98 * t))
+            out.append(int(max(-1, min(1, val)) * 17500))
+    elif kind == "blip":
+        dur = 0.10
+        for i in range(int(sr * dur)):
+            t = i / sr
+            env = math.exp(-26 * t)
+            freq = 680 if t < 0.05 else 920
+            val = env * math.sin(2 * math.pi * freq * t)
+            out.append(int(max(-1, min(1, val)) * 18000))
     elif kind == "alert":
-        dur = 0.34
+        dur = 0.32
         for i in range(int(sr * dur)):
             t = i / sr
             env = math.exp(-10 * t)
             val = env * (0.65 * math.sin(2 * math.pi * 98 * t) + 0.35 * math.sin(2 * math.pi * 196 * t))
-            out.append(int(max(-1, min(1, val)) * 22000))
+            out.append(int(max(-1, min(1, val)) * 20500))
     return out
 
 def mix_voice_sfx_and_bgm(voice_wav_path, sfx_events, output_wav_path):
-    """
-    পাইথনে সরাসরি স্যাম্পল বাই স্যাম্পল মিক্সিং:
-    - ভয়েস ১০০% অক্ষুণ্ণ থাকবে (১% ও সাউন্ড কমবে না!)
-    - সাউন্ড ইফেক্টগুলো স্পষ্ট ও জোরালো শোনা যাবে
-    - ব্যাকগ্রাউন্ডে হালকা ও শ্রুতিমধুর টেক মিউজিক বাজবে
-    """
     with wave.open(voice_wav_path, "rb") as wf:
         n_frames = wf.getnframes()
         raw_bytes = wf.readframes(n_frames)
@@ -271,21 +272,29 @@ def mix_voice_sfx_and_bgm(voice_wav_path, sfx_events, output_wav_path):
     total_samples = len(voice_samples)
     sr = SAMPLE_RATE
 
-    # ১. ব্যাকগ্রাউন্ডে শ্রুতিমধুর হালকা অ্যাম্বিয়েন্ট মিউজিক (Warm Chord Pad + Soft Rhythm Pulse) যোগ করা
     mixed = [0] * total_samples
+    chords = [
+        (220.0, 261.63, 329.63),
+        (174.61, 220.0, 261.63),
+        (130.81, 196.0, 261.63),
+        (196.0, 246.94, 293.66)
+    ]
     for i in range(total_samples):
         t = i / sr
-        pulse = 0.65 + 0.35 * math.sin(2 * math.pi * 1.5 * t)
-        pad = (
-            0.40 * math.sin(2 * math.pi * 110.0 * t) +
-            0.30 * math.sin(2 * math.pi * 164.81 * t) +
-            0.20 * math.sin(2 * math.pi * 220.0 * t) +
-            0.10 * math.sin(2 * math.pi * 329.63 * t)
+        c_idx = int(t / 2.5) % len(chords)
+        f1, f2, f3 = chords[c_idx]
+        env = 0.65 + 0.35 * math.sin(2 * math.pi * 1.2 * t)
+        arp_freq = f3 if (int(t * 3) % 2 == 0) else f2
+        arp_env = math.exp(-6.0 * ((t * 3) % 1.0))
+        bgm_signal = (
+            0.32 * math.sin(2 * math.pi * f1 * t) +
+            0.25 * math.sin(2 * math.pi * f2 * t) +
+            0.20 * math.sin(2 * math.pi * f3 * t) +
+            0.23 * arp_env * math.sin(2 * math.pi * arp_freq * 2 * t)
         )
-        bgm_val = int(pad * pulse * 2100) # হালকা ও স্পষ্ট মিউজিক লেভেল
+        bgm_val = int(bgm_signal * env * 2200)
         mixed[i] = voice_samples[i] + bgm_val
 
-    # ২. নির্ধারিত সময়ে (Timestamp) সাউন্ড ইফেক্টগুলো ভয়েস না কমিয়ে সরাসরি ওভারলে করা
     for delay_sec, sfx_kind in sfx_events:
         sfx_data = make_sfx_samples(sfx_kind)
         start_idx = int(delay_sec * sr)
@@ -294,16 +303,13 @@ def mix_voice_sfx_and_bgm(voice_wav_path, sfx_events, output_wav_path):
             if 0 <= idx < total_samples:
                 mixed[idx] += s_val
 
-    # ৩. ক্লিপিং রোধ করে ফাইনাল WAV সেভ করা
     out_bytes = bytearray()
     for val in mixed:
         clamped = max(-32700, min(32700, val))
         out_bytes.extend(struct.pack("<h", clamped))
 
     with wave.open(output_wav_path, "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(sr)
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         wf.writeframes(out_bytes)
 
 # ================= UNIVERSAL 10-SCENE DYNAMIC GENERATOR =================
@@ -330,12 +336,11 @@ def generate_content(history):
 
     তোমার কাজ হলো আজকের বিষয়ের ওপর প্রায় ২ মিনিটের একটি চরম তথ্যপূর্ণ, স্ট্যান্ডার্ড মোশন-ইনফোগ্রাফিক ভিডিওর জন্য ১০টি দৃশ্যের (10 scenes) ভিজ্যুয়াল ডেটা এবং একদম বাংলাদেশি মানুষের স্বাভাবিক কথ্য ঢঙের ভয়েসওভার তৈরি করা।
 
-    ভয়েসওভার ও উচ্চারণের কঠোর নিয়মাবলি (অত্যন্ত জরুরি):
+    ভয়েসওভার ও ক্যাপশনের কঠোর নিয়মাবলি:
     ১. কোনো ভূমিকা ছাড়া সরাসরি দর্শকের সাথে কথা বলার মতো শক্তিশালী হুক দিয়ে শুরু করবে।
     ২. "এটা কি শুধুই... নাকি...?" ধরনের বাক্য বা এম-ড্যাশ (—) একদমই ব্যবহার করবে না।
     ৩. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ)। কিন্তু `scenes` এর ভেতরে কোথাও কোনো '/' চিহ্ন দেবে না।
-    ৪. `narration`-এ কোনো ইংরেজি অক্ষর বা সংখ্যা (যেমন: .5x, 4K, 60fps, OTP, AI) সরাসরি ইংরেজিতে লিখবে না! সেগুলোকে উচ্চারণ অনুযায়ী বাংলায় ভেঙে লিখবে (যেমন: 'পয়েন্ট ফাইভ এক্স', 'ফোর কে', 'সিক্সটি এফ পি এস', 'ও টি পি', 'এ আই')।
-    ৫. উচ্চারণ যাতে রোবটিক না হয় সেজন্য কঠিন ইংরেজি পরিভাষা এভাবে লিখবে: 'ডেভেলোপার' (কখনোই ডেভেলপার লিখবে না), 'অপশোন' (কখনোই অপোশন বা অপশন লিখবে না), 'সেটিংস', 'অ্যানিমেশন', 'ট্রানজিশন', 'প্রাইভেসি', 'ট্যাগিং'।
+    ৪. `narration` লেখার সময় বাংলাদেশের একজন স্মার্ট মানুষের স্বাভাবিক কথ্য প্রমিত ভাষা ব্যবহার করবে।
 
     অবশ্যই নিচের ১০টি দৃশ্যের কাঠামো মেনে JSON আউটপুট দেবে:
     {{
@@ -458,22 +463,13 @@ def generate_content(history):
           "cards": ["১ম সেটিংসের সংক্ষিপ্ত নাম", "২য় সেটিংসের সংক্ষিপ্ত নাম", "৩য় সেটিংসের সংক্ষিপ্ত নাম"],
           "question": "আপনার ফোনে এই settings চালু ছিল কি?",
           "highlight_word": "settings",
-          "narration": "দশম দৃশ্যের ভয়েসওভার: আপনার ফোনে এই অপশনগুলো এতদিন চালু ছিল কি না তা এখনই চেক করে কমেন্টে জানান এবং ভিডিওটি শেয়ার করে সবাইকে জানিয়ে দিন। ধন্যবাদ।"
+          "narration": "দশম দৃশ্যের ভয়েসওভার: আপনার ফোনে এই অপশনগুলো এতদিন চালু ছিল কি না তা এখনই চেক করে কমেন্টে জানান এবং ভিডিওটি শেয়ার করে সবাইকে জানিয়ে দিন।"
         }}
       ]
     }}
     """
 
-    models_to_try = ['gemini-3.0-flash', 'gemini-3-flash-preview', 'gemini-flash-latest']
-    try:
-        for m in client.models.list():
-            m_name = m.name.replace("models/", "")
-            if "gemini" in m_name and "flash" in m_name and "tts" not in m_name and m_name not in models_to_try:
-                models_to_try.append(m_name)
-    except Exception:
-        pass
-
-    for model_name in models_to_try:
+    for model_name in get_working_text_model(client):
         try:
             response = client.models.generate_content(
                 model=model_name,
@@ -489,122 +485,184 @@ def generate_content(history):
             continue
     raise Exception("All Gemini models failed!")
 
-# ================= PHONETIC BANGLA & HUMAN VOICE GENERATOR =================
-def fix_bangla_pronunciation(text):
+# ================= AI UNIVERSAL PHONETIC NORMALIZER (FOR ALL WORDS) =================
+def ai_universal_phonetic_normalizer(narrations_list):
     """
-    রোবটিক বা ভুল উচ্চারণ (যেমন: ডেভেল্-পার, অপোশন, এয়াই) ১০০% নির্মূল করার ফোনেটিক ডিকশনারি
+    শুধু ৪-৫টি শব্দ নয়, স্ক্রিপ্টের ভেতরে থাকা সকল বাংলা ও ইংরেজি শব্দের উচ্চারণ
+    ১০০% শুদ্ধ বাংলাদেশি উচ্চারণে রূপান্তর করার জন্য AI Phonetic Engine + সার্বজনীন ব্যাকরণ রুল।
     """
-    replacements = {
-        "/": "",
-        "*": "",
-        "ডেভেলপার": "ডেভেলোপার",
-        "ডেভেল্পার": "ডেভেলোপার",
-        "developer": "ডেভেলোপার",
-        "Developer": "ডেভেলোপার",
-        "অপোশন": "অপশোন",
-        "অপশন": "অপশোন",
-        "অপশনে": "অপশোনে",
-        "অপশনগুলো": "অপশোনগুলো",
-        "অপশনটি": "অপশোনটি",
-        "এআই": "এ আই",
-        "AI": "এ আই",
-        "ট্যাজিং": "ট্যাগিং",
-        "tagging": "ট্যাগিং",
-        ".5x": "পয়েন্ট ফাইভ এক্স",
-        "0.5x": "পয়েন্ট ফাইভ এক্স",
-        ".5X": "পয়েন্ট ফাইভ এক্স",
-        "0.5X": "পয়েন্ট ফাইভ এক্স",
-        "4K": "ফোর কে",
-        "60fps": "সিক্সটি এফ পি এস",
-        "30fps": "থার্টি এফ পি এস",
-        "OTP": "ও টি পি",
-        "DNS": "ডি এন এস",
-        "ফাদ": "ফাঁদ",
-        "বাচার": "বাঁচার",
-        "কবচ": "ব্যবস্থা",
-        "বলয়ে": "সুরক্ষায়"
-    }
-    for old, new in replacements.items():
-        text = text.replace(old, new)
-    return re.sub(r'\s+', ' ', text).strip()
+    client = genai.Client(api_key=GEMINI_API_KEY)
+    norm_prompt = f"""
+    নিচের ১০টি বাংলা ভয়েসওভার স্ক্রিপ্টকে এমনভাবে ফোনেটিক (উচ্চারণবান্ধব) বাংলায় রূপান্তর করো যেন যেকোনো ভয়েস জেনারেটর পড়লে ১০০% শুদ্ধ বাংলাদেশি মানুষের মতো উচ্চারণ হয় এবং একটি শব্দও ভুল না পড়ে।
 
-async def create_human_voice_wav(text, out_wav):
-    clean_text = fix_bangla_pronunciation(text)
-    temp_raw = f"raw_{out_wav}"
-    used_gemini_tts = False
+    সকল শব্দের জন্য কঠোর ফোনেটিক নিয়মাবলি:
+    ১. বিশেষ্য বা ইংরেজি শব্দের সাথে 'ের', 'ে', 'কে' বিভক্তি যুক্ত থাকলে সেগুলো আলাদা করে লিখবে (কারণ একসাথে লিখলে ভয়েস ইঞ্জিন ভুল উচ্চারণ করে):
+       - যেমন: 'নগদের' -> 'নগদ এর', 'বিকাশের' -> 'বিকাশ এর', 'রকেটের' -> 'রকেট এর', 'সিমের' -> 'সিম এর', 'অ্যাপের' -> 'অ্যাপ এর', 'ফোনের' -> 'ফোন এর', 'মেসেজের' -> 'মেসেজ এর', 'লিংকে' -> 'লিংক এ', 'সেটিংসে' -> 'সেটিংস এ', 'হোয়াটসঅ্যাপে' -> 'হোয়াটস অ্যাপ এ'।
+    ২. সকল ইংরেজি সংক্ষিপ্ত শব্দ (Acronyms) ও সংখ্যাকে স্পেস দিয়ে উচ্চারণ অনুযায়ী বাংলায় লিখবে:
+       - যেমন: 'AI' বা 'এআই' -> 'এ আই', 'OTP' বা 'ওটিপি' -> 'ও টি পি', 'NID' বা 'এনআইডি' -> 'এন আই ডি', 'DNS' -> 'ডি এন এস', 'SIM' -> 'সিম', 'HD' -> 'এইচ ডি', '4K' -> 'ফোর কে', '60fps' -> 'সিক্সটি এফ পি এস', '.5x' -> 'পয়েন্ট ফাইভ এক্স', '3' -> 'তিন', '100%' -> 'শতভাগ'।
+    ৩. যুক্তবর্ণ বা ইংরেজি টেক শব্দের সিলেবল যেন গিলে না ফেলে সেজন্য স্পষ্ট বানান লিখবে:
+       - যেমন: 'ডেভেলপার' -> 'ডেভেলোপার', 'স্যাম্পল' -> 'স্যাম পল', 'ট্যাগিং' -> 'ট্যাগিং', 'অপশন' -> 'অপশন' (কখনোই অপোশন বা অপশোন লিখবে না), 'পারমিশন' -> 'পারমিশন', 'ফাঁদ' ও 'বাঁচার' এ অবশ্যই চন্দ্রবিন্দু রাখবে।
+    ৪. কথায় প্রাণবন্ত ভাব ও স্বাভাবিক শ্বাস বিরতি আনার জন্য লম্বা বাক্যের মাঝখানে সঠিক জায়গায় কমা (,) ব্যবহার করবে।
 
-    # ১. প্রথমে Gemini Native Human TTS (gemini-2.5-flash-tts / gemini-2.5-pro-tts) চেষ্টা করা হবে
-    try:
-        client = genai.Client(api_key=GEMINI_API_KEY)
-        tts_models = ['gemini-2.5-flash-tts', 'gemini-2.5-pro-tts', 'gemini-2.5-flash-preview-tts']
+    ইনপুট লিস্ট:
+    {json.dumps(narrations_list, ensure_ascii=False)}
+
+    আউটপুট হিসেবে শুধুমাত্র ফোনেটিকভাবে সংশোধিত ১০টি স্ট্রিংয়ের একটি JSON Array দাও:
+    ["সংশোধিত ১", "সংশোধিত ২", ...]
+    """
+
+    rewritten = narrations_list
+    for model_name in get_working_text_model(client):
         try:
-            for m in client.models.list():
-                m_name = m.name.replace("models/", "")
-                if "tts" in m_name.lower() and m_name not in tts_models:
-                    tts_models.insert(0, m_name)
-        except Exception:
-            pass
+            res = client.models.generate_content(
+                model=model_name,
+                contents=norm_prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.2
+                ),
+            )
+            parsed = json.loads(res.text)
+            if isinstance(parsed, list) and len(parsed) == len(narrations_list):
+                rewritten = parsed
+                print("AI Universal Phonetic Normalizer applied successfully!")
+                break
+        except Exception as e:
+            print(f"Phonetic normalizer model {model_name} skipped: {e}")
+            continue
 
-        tts_prompt = (
-            "তুমি বাংলাদেশের একজন জনপ্রিয় ও প্রফেশনাল টেক ইউটিউবার। "
-            "নিচের বাংলা স্ক্রিপ্টটি সম্পূর্ণ প্রাকৃতিক বাংলাদেশি উচ্চারণে, ভরাট ও প্রাণবন্ত পুরুষ কণ্ঠে পাঠ করো:\n\n"
-            f"{clean_text}"
-        )
-        for tm in tts_models:
-            try:
-                res = client.models.generate_content(
-                    model=tm,
-                    contents=tts_prompt,
-                    config=types.GenerateContentConfig(
-                        response_modalities=["AUDIO"],
-                        speech_config=types.SpeechConfig(
-                            voice_config=types.VoiceConfig(
-                                prebuilt_voice_config=types.PrebuiltVoiceConfig(
-                                    voice_name="Charon"
+    # সার্বজনীন রেগুলার এক্সপ্রেশন ও ফোনেটিক গার্ড (যাতে AI কিছু মিস করলেও ১০০% ঠিক হয়ে যায়)
+    final_cleaned = []
+    suffix_fixes = {
+        "/": "", "*": "", "—": ", ", "-": " ",
+        "অপোশন": "অপশন", "অপশোন": "অপশন", "অপশোনে": "অপশনে",
+        "নগদের": "নগদ এর", "নগদে": "নগদ এ",
+        "বিকাশের": "বিকাশ এর", "বিকাশে": "বিকাশ এ",
+        "রকেটের": "রকেট এর", "রকেটে": "রকেট এ",
+        "হোয়াটসঅ্যাপে": "হোয়াটস অ্যাপ এ", "হোয়াটসঅ্যাপের": "হোয়াটস অ্যাপ এর", "হোয়াটসঅ্যাপ": "হোয়াটস অ্যাপ",
+        "মেসেঞ্জারে": "মেসেঞ্জার এ", "মেসেঞ্জারের": "মেসেঞ্জার এর",
+        "ফেসবুকের": "ফেসবুক এর", "ফেসবুকে": "ফেসবুক এ",
+        "সিমের": "সিম এর", "সিমে": "সিম এ",
+        "অ্যাপের": "অ্যাপ এর", "অ্যাপে": "অ্যাপ এ",
+        "লিঙ্কে": "লিংক এ", "লিংকে": "লিংক এ",
+        "সেটিংসে": "সেটিংস এ", "সেটিংসের": "সেটিংস এর",
+        "ডেভেলপার": "ডেভেলোপার", "ডেভেল্পার": "ডেভেলোপার",
+        "স্যাম্পল": "স্যাম পল", "ট্যাজিং": "ট্যাগিং",
+        "এআই": "এ আই", "AI": "এ আই", "ওটিপি": "ও টি পি", "OTP": "ও টি পি",
+        "এনআইডি": "এন আই ডি", "NID": "এন আই ডি", "ডিএনএস": "ডি এন এস", "DNS": "ডি এন এস",
+        "ফাদ": "ফাঁদ", "বাচার": "বাঁচার", "পাচ": "পাঁচ"
+    }
+    for text in rewritten:
+        for old, new in suffix_fixes.items():
+            text = text.replace(old, new)
+        text = re.sub(r'\s+', ' ', text).strip()
+        final_cleaned.append(text)
+
+    return final_cleaned
+
+# ================= LATEST GEMINI 3.0 AUDIO + EXPRESSIVE BANGLA VOICE ENGINE =================
+async def generate_all_scene_voices(scenes):
+    raw_narrations = [s.get("narration", "") for s in scenes]
+    # সকল শব্দের উচ্চারণ AI Normalizer দিয়ে ১০০% শুদ্ধ করে নেওয়া
+    cleaned_narrations = ai_universal_phonetic_normalizer(raw_narrations)
+
+    # সাবটাইটেল বা গ্রাফিক্সে কোথাও ব্যবহৃত হলে সেট করে রাখা
+    for idx, s in enumerate(scenes):
+        s["narration"] = cleaned_narrations[idx]
+
+    voice_files = [f"voice_{i+1}.wav" for i in range(len(scenes))]
+    client = genai.Client(api_key=GEMINI_API_KEY)
+
+    # ১. আপনার একাউন্টে সচল থাকা লেটেস্ট Gemini 3.0 / TTS মডেল খুঁজে বের করা
+    tts_models = ['gemini-3.0-flash-tts', 'gemini-3.0-flash', 'gemini-2.5-flash-tts', 'gemini-2.5-flash-preview-tts']
+    try:
+        for m in client.models.list():
+            m_name = m.name.replace("models/", "")
+            if ("tts" in m_name.lower() or "audio" in m_name.lower()) and m_name not in tts_models:
+                tts_models.insert(0, m_name)
+    except Exception:
+        pass
+
+    working_gemini_tts = None
+    for tm in tts_models:
+        try:
+            test_res = client.models.generate_content(
+                model=tm,
+                contents="Read in a natural Bangladeshi male voice: আসসালামু আলাইকুম।",
+                config=types.GenerateContentConfig(
+                    response_modalities=["AUDIO"],
+                    speech_config=types.SpeechConfig(
+                        voice_config=types.VoiceConfig(
+                            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Charon")
+                        )
+                    )
+                )
+            )
+            if test_res.candidates and test_res.candidates[0].content.parts[0].inline_data.data:
+                working_gemini_tts = tm
+                print(f"Found active Gemini Native Audio Model: {tm}")
+                break
+        except Exception:
+            continue
+
+    # ২. প্রতিটি দৃশ্যের ভয়েস জেনারেট করা
+    for i, clean_text in enumerate(cleaned_narrations):
+        generated = False
+        if working_gemini_tts:
+            for attempt in range(2):
+                try:
+                    tts_prompt = (
+                        "Speak the following Bengali script in a natural, deep, authoritative Bangladeshi male voice "
+                        "with engaging storytelling inflection and clear pronunciation:\n\n"
+                        f"{clean_text}"
+                    )
+                    res = client.models.generate_content(
+                        model=working_gemini_tts,
+                        contents=tts_prompt,
+                        config=types.GenerateContentConfig(
+                            response_modalities=["AUDIO"],
+                            speech_config=types.SpeechConfig(
+                                voice_config=types.VoiceConfig(
+                                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Charon")
                                 )
                             )
                         )
                     )
-                )
-                audio_bytes = res.candidates[0].content.parts[0].inline_data.data
-                with wave.open(temp_raw, "wb") as wf:
-                    wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SAMPLE_RATE)
-                    wf.writeframes(audio_bytes)
-                used_gemini_tts = True
-                print(f"Used Gemini Human TTS: {tm}")
-                break
-            except Exception as e:
-                continue
-    except Exception:
-        pass
+                    audio_bytes = res.candidates[0].content.parts[0].inline_data.data
+                    raw_gem = f"raw_gem_{i}.wav"
+                    with wave.open(raw_gem, "wb") as wf:
+                        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SAMPLE_RATE)
+                        wf.writeframes(audio_bytes)
 
-    # ২. ব্যাকআপ: ফোনেটিক কারেকশনসহ ন্যাচারাল বাংলাদেশি ভয়েস (কোনো আর্টিফিশিয়াল রিস্যাম্পলিং ছাড়া যাতে গলা রোবটিক না হয়)
-    if not used_gemini_tts:
-        temp_mp3 = f"temp_{out_wav}.mp3"
-        comm = edge_tts.Communicate(
-            clean_text,
-            "bn-BD-PradeepNeural",
-            pitch="-2Hz",
-            rate="+8%",
-            volume="+15%"
-        )
-        await comm.save(temp_mp3)
-        subprocess.run([
-            "ffmpeg", "-y", "-i", temp_mp3,
-            "-af", "highpass=f=70,equalizer=f=135:width_type=h:width=100:g=3.5,equalizer=f=3200:width_type=h:width=1000:g=2.0,acompressor=threshold=-14dB:ratio=2.2:makeup=4dB",
-            "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", temp_raw
-        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    else:
-        # Gemini TTS এর ভলিউম ও বেস স্ট্যান্ডার্ডাইজ করা
-        norm_wav = f"norm_{out_wav}"
-        subprocess.run([
-            "ffmpeg", "-y", "-i", temp_raw,
-            "-af", "highpass=f=70,equalizer=f=130:width_type=h:width=100:g=3.0,acompressor=threshold=-14dB:ratio=2.2:makeup=4dB",
-            "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", norm_wav
-        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        os.replace(norm_wav, temp_raw)
+                    subprocess.run([
+                        "ffmpeg", "-y", "-i", raw_gem,
+                        "-af", "highpass=f=70,equalizer=f=130:width_type=h:width=100:g=3.0,acompressor=threshold=-15dB:ratio=2.2:makeup=4dB",
+                        "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", voice_files[i]
+                    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    generated = True
+                    await asyncio.sleep(2)
+                    break
+                except Exception as e:
+                    await asyncio.sleep(5)
 
-    os.replace(temp_raw, out_wav)
+        if not generated:
+            # ফোনেটিকভাবে ১০০% পরিশোধিত টেক্সট দিয়ে স্মুথ ও ভরাট বাংলাদেশি ভয়েস তৈরি
+            temp_mp3 = f"temp_v_{i}.mp3"
+            comm = edge_tts.Communicate(
+                clean_text,
+                "bn-BD-PradeepNeural",
+                pitch="-1Hz",
+                rate="+7%",
+                volume="+15%"
+            )
+            await comm.save(temp_mp3)
+            subprocess.run([
+                "ffmpeg", "-y", "-i", temp_mp3,
+                "-af", "highpass=f=75,equalizer=f=135:width_type=h:width=100:g=3.2,equalizer=f=3300:width_type=h:width=1000:g=2.2,acompressor=threshold=-14dB:ratio=2.2:makeup=4dB",
+                "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", voice_files[i]
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    return voice_files
 
 def get_wav_duration(wav_path):
     with wave.open(wav_path, "rb") as wf:
@@ -1009,12 +1067,13 @@ def build_scene_frame_html(scene, step_stage, theme):
     return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'><style>{common_css}</style></head>
     <body><div class="bg-orb-1"></div><div class="bg-orb-2"></div><div class="content-wrap">{body_html}</div></body></html>"""
 
-# ================= RENDER SCENES WITH GUARANTEED BGM & LOUD SFX =================
+# ================= RENDER SCENES WITH PHONETIC VOICE, BGM & SFX =================
 async def render_video_scenes(scenes, theme_idx):
     segment_files = []
     theme = COLOR_THEMES[theme_idx % len(COLOR_THEMES)]
     print(f"আজকের ভিডিওর কালার থিম: {theme['name']}")
 
+    voice_files = await generate_all_scene_voices(scenes)
     sfx_cycle = ["pop", "blip", "click", "chime", "alert"]
 
     async with async_playwright() as p:
@@ -1023,8 +1082,7 @@ async def render_video_scenes(scenes, theme_idx):
 
         for idx, scene in enumerate(scenes, 1):
             print(f"রেন্ডার হচ্ছে দৃশ্য {idx}/{len(scenes)} ({scene.get('layout')})...")
-            voice_wav = f"voice_{idx}.wav"
-            await create_human_voice_wav(scene["narration"], voice_wav)
+            voice_wav = voice_files[idx - 1]
             dur = get_wav_duration(voice_wav)
             step_dur = max(dur / 6.0, 0.65)
 
@@ -1050,7 +1108,6 @@ async def render_video_scenes(scenes, theme_idx):
                 "-c:v", "libx264", "-r", "30", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", raw_vid
             ], check=True)
 
-            # প্রতি দৃশ্যে ৪টি স্পষ্ট সাউন্ড ইফেক্ট + ব্যাকগ্রাউন্ড মিউজিক সরাসরি পাইথনে মিক্স করা
             layout = scene.get("layout", "step_guide")
             s1 = sfx_cycle[(idx + 0) % len(sfx_cycle)]
             s2 = "click" if layout in ["step_guide", "toggle_guide"] else sfx_cycle[(idx + 2) % len(sfx_cycle)]
@@ -1099,7 +1156,7 @@ async def main():
     data, used_idx = generate_content(history)
     print(f"আজকের টপিক (#{used_idx + 1}):", data["topic_title"])
 
-    print("২. সঠিক উচ্চারণের ভয়েস, স্পষ্ট সাউন্ড ইফেক্ট ও ব্যাকগ্রাউন্ড মিউজিক রেন্ডার হচ্ছে...")
+    print("২. AI Universal Phonetic Normalizer ও ভয়েস রেন্ডার হচ্ছে...")
     await render_video_scenes(data["scenes"], used_idx)
 
     print("৩. টেলিগ্রামে পাঠানো হচ্ছে...")
