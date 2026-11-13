@@ -1,9 +1,11 @@
 import os
+import re
 import json
 import wave
 import asyncio
 import requests
 import subprocess
+from xml.sax.saxutils import escape
 from google import genai
 from google.genai import types
 import edge_tts
@@ -154,14 +156,16 @@ def generate_content(history):
     আজকের মূল বিষয়: "{selected_category}"।
     ইতিমধ্যে ব্যবহৃত পোস্টগুলোর তালিকা (এগুলোর সাথে যেন হুবহু মিলে না যায়): [{past_topics_str}]
 
-    তোমার কাজ হলো: আজকের মূল বিষয়ের ওপর ভিত্তি করে ১.৫ থেকে ২ মিনিটের একটি চরম আকর্ষণীয়, সতর্কতামূলক ও স্ট্যান্ডার্ড ভিডিও স্ক্রিপ্ট এবং ক্যাপশন তৈরি করা।
+    তোমার কাজ হলো: আজকের মূল বিষয়ের ওপর ভিত্তি করে ১.৫ থেকে ২ মিনিটের একটি চরম আকর্ষণীয়, প্রাণবন্ত ও স্ট্যান্ডার্ড ভিডিও স্ক্রিপ্ট এবং ক্যাপশন তৈরি করা।
 
     কঠোর নির্দেশনা (বাধ্যতামূলক):
     ১. শুরুতেই সরাসরি একটি বাস্তবধর্মী ঘটনার হুক বা চমকে দেওয়া সমস্যা দিয়ে টেক্সট এবং ভিডিও শুরু করবে (কোনো ভূমিকা বা "হ্যালো ভিউয়ার্স" থাকবে না)।
     ২. "এটা কি শুধুই... নাকি...?" এই টাইপের বাক্য একদমই ব্যবহার করবে না। কোনো এম-ড্যাশ (—) ব্যবহার করবে না।
     ৩. শুধুমাত্র `fb_caption` লেখার সময় যেসব শব্দ ফেসবুক অ্যালগরিদম এলাউ করে না (যেমন: প্রতারণা, হ্যাক, হ্যাকার, স্ক্যাম, বিকাশ, নগদ, রকেট, টাকা, চুরি, ব্ল্যাকমেইল, ক্লোন, ডিপফেক, ফাঁদ, অপরাধ, ঝুঁকি, অবৈধ), সেগুলোর মাঝখানে অবশ্যই স্ল্যাশ '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, র/কে/ট, টা/কা, ক্লো/ন)।
     ৪. অত্যন্ত জরুরি: ভিডিওর ভেতরের দৃশ্য (`scenes` এর `heading`, `badge`, `phone_menus`, `steps_list`, এবং `narration`) লেখার সময় কোথাও কোনো স্ল্যাশ '/' ব্যবহার করবে না!
-    ৫. `narration` লেখার সময় এমনভাবে কমা (,) ও দাঁড়ি (।) ব্যবহার করে ছোট ছোট বাক্যে লিখবে যেন একজন বাংলাদেশি মানুষ কথা বলার সময় কণ্ঠস্বর প্রাকৃতিকভাবে ওঠানামা করে এবং গম্ভীর শোনায়।
+    ৫. `narration` লেখার বিশেষ নিয়ম (যাতে ভয়েস রোবটিক বা একঘেয়ে না লাগে):
+       - বইয়ের মতো কঠিন বা যান্ত্রিক ভাষায় লিখবে না। একজন জনপ্রিয় বাংলাদেশি টেক ক্রিয়েটর যেভাবে বন্ধুর সাথে চমৎকার ভঙ্গিতে গল্প করে, ঠিক সেভাবে কথ্য ও প্রাণবন্ত প্রমিত বাংলায় লিখবে।
+       - প্রতিটি দৃশ্যের `narration`-এ ৩ থেকে ৪টি ছোট ছোট বাক্য থাকবে। বাক্যের ভেতরে আবেগ ও ভাব আনার জন্য প্রশ্নবোধক চিহ্ন (?), বিস্ময়সূচক চিহ্ন (!) এবং কমা (,) ব্যবহার করবে (যেমন: "ব্যাপারটা একবার ভেবে দেখুন তো! কীভাবে এটি কাজ করে? চলুন, ফোনের ভেতরের আসল সেটিংসটি দেখে নিই।")।
     ৬. ভিডিওটি বড় ও বিস্তারিত করার জন্য অবশ্যই ৭ থেকে ৮টি দৃশ্য (`scenes`) তৈরি করবে। প্রতিটি দৃশ্যে ফোনের কোন মেনুতে গিয়ে কোন বাটনে চাপ দিতে হবে তা স্পষ্টভাবে দেখাবে।
 
     নিচের JSON ফরম্যাটে আউটপুট দাও:
@@ -184,7 +188,7 @@ def generate_content(history):
             "২. দ্বিতীয় ধাপ বা কোন মেনুতে যাবেন",
             "৩. কোন বাটনে চাপ দিয়ে অন বা অফ করবেন"
           ],
-          "narration": "এই দৃশ্যের জন্য ৩০ থেকে ৪০ শব্দের গম্ভীর ও প্রফেশনাল বাংলা ভয়েসওভার। এখানে কোনো '/' বা ইংরেজি অক্ষর দেবে না, সব শুদ্ধ বাংলা উচ্চারণে লিখবে।"
+          "narration": "এই দৃশ্যের জন্য ৩০ থেকে ৪০ শব্দের প্রাণবন্ত, কথ্য ও আকর্ষণীয় বাংলা ভয়েসওভার। এখানে কোনো '/' বা ইংরেজি অক্ষর দেবে না, সব শুদ্ধ বাংলা উচ্চারণে লিখবে।"
         }}
       ]
     }}
@@ -206,7 +210,7 @@ def generate_content(history):
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
-                    temperature=0.75
+                    temperature=0.8
                 ),
             )
             result = json.loads(response.text)
@@ -216,54 +220,98 @@ def generate_content(history):
             continue
     raise Exception("All Gemini models failed!")
 
-async def create_studio_voiceover(text, output_file):
-    clean_text = text.replace("/", "")
+async def create_expressive_bangla_voice(text, output_file):
+    clean_text = text.replace("/", "").replace("*", "").strip()
+    used_gemini = False
     raw_audio = "raw_" + output_file
-    used_gemini_tts = False
 
-    # ১. প্রথমে Gemini Native Audio ইঞ্জিন দিয়ে ন্যাচারাল বাংলাদেশি ওঠানামা করা ভারী কণ্ঠ তৈরির চেষ্টা
+    # ১. Gemini Native Audio ইঞ্জিন (বাংলাদেশি প্রাণবন্ত স্টোরিটেলিং ভয়েস)
     try:
         client = genai.Client(api_key=GEMINI_API_KEY)
         tts_prompt = (
-            "তুমি একজন বাংলাদেশি সাইবার সিকিউরিটি ও টেক এক্সপার্ট। "
-            "নিচের স্ক্রিপ্টটি সম্পূর্ণ বাংলাদেশি উচ্চারণে, ভারী ও গম্ভীর পুরুষ কণ্ঠে এবং মানুষের মতো প্রাকৃতিক স্বরের ওঠানামা (natural intonation) বজায় রেখে পাঠ করো:\n\n"
+            "Speak the following Bengali script like a charismatic, engaging Bangladeshi tech storyteller. "
+            "Use a natural, rich male baritone voice with dynamic vocal inflection, excitement on hooks, "
+            "and serious concern on warnings. Do NOT sound robotic or monotone:\n\n"
             f"{clean_text}"
         )
-        res = client.models.generate_content(
-            model='gemini-2.5-flash-preview-tts',
-            contents=tts_prompt,
-            config=types.GenerateContentConfig(
-                response_modalities=["AUDIO"],
-                speech_config=types.SpeechConfig(
-                    voice_config=types.VoiceConfig(
-                        prebuilt_voice_config=types.PrebuiltVoiceConfig(
-                            voice_name="Charon" # গভীর ও ভারী পুরুষ কণ্ঠ
+        for tts_model in ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts']:
+            try:
+                res = client.models.generate_content(
+                    model=tts_model,
+                    contents=tts_prompt,
+                    config=types.GenerateContentConfig(
+                        response_modalities=["AUDIO"],
+                        speech_config=types.SpeechConfig(
+                            voice_config=types.VoiceConfig(
+                                prebuilt_voice_config=types.PrebuiltVoiceConfig(
+                                    voice_name="Puck"
+                                )
+                            )
                         )
                     )
                 )
-            )
-        )
-        audio_bytes = res.candidates[0].content.parts[0].inline_data.data
-        raw_wav = "raw_gemini.wav"
-        with wave.open(raw_wav, "wb") as wf:
-            wf.setnchannels(1)
-            wf.setsampwidth(2)
-            wf.setframerate(24000)
-            wf.writeframes(audio_bytes)
-        raw_audio = raw_wav
-        used_gemini_tts = True
+                audio_bytes = res.candidates[0].content.parts[0].inline_data.data
+                raw_wav = f"raw_gem_{output_file}.wav"
+                with wave.open(raw_wav, "wb") as wf:
+                    wf.setnchannels(1)
+                    wf.setsampwidth(2)
+                    wf.setframerate(24000)
+                    wf.writeframes(audio_bytes)
+                raw_audio = raw_wav
+                used_gemini = True
+                break
+            except Exception:
+                continue
     except Exception:
         pass
 
-    # ২. ব্যাকআপ হিসেবে বাংলাদেশি নেটিভ ভয়েস (bn-BD-PradeepNeural) ডাইনামিক এক্সপ্রেশন ও ভারী পিচসহ
-    if not used_gemini_tts:
-        communicate = edge_tts.Communicate(clean_text, "bn-BD-PradeepNeural", pitch="-12Hz", rate="+4%")
-        await communicate.save(raw_audio)
-    
-    # FFmpeg দিয়ে স্টুডিও মানের ওয়ার্ম বেস (Warm Bass), স্পষ্ট উচ্চারণ এবং প্রাকৃতিক ডাইনামিক কমপ্রেশন যুক্ত করা
+    # ২. যদি Gemini TTS কাজ না করে, তবে বাংলাদেশি নেটিভ ভয়েসে Dynamic Multi-Sentence Inflection প্রয়োগ করা হবে
+    # এতে প্রতিটি বাক্যে আলাদা স্বরের ওঠানামা (পিচ ও স্পিড পরিবর্তন) এবং ন্যাচারাল শ্বাস নেওয়ার বিরতি থাকবে, ফলে একদমই একঘেয়ে শোনাবে না!
+    if not used_gemini:
+        sentences = [s.strip() for s in re.split(r'(?<=[।?!])\s+', clean_text) if s.strip()]
+        if not sentences:
+            sentences = [clean_text]
+
+        # মানুষের কথা বলার মতো একেক বাক্যে একেক রকম ভাব ও স্বরের ওঠানামা
+        styles = [
+            {"pitch": "-2Hz", "rate": "+12%", "volume": "+10%"}, # ১ম বাক্য: আকর্ষণীয় ও এনার্জেটিক হুক
+            {"pitch": "-5Hz", "rate": "+5%",  "volume": "+5%"},  # ২য় বাক্য: গম্ভীর ও ভরাট ব্যাখ্যা
+            {"pitch": "-1Hz", "rate": "+14%", "volume": "+12%"}, # ৩য় বাক্য: প্রশ্ন বা জোর দেওয়া অংশ
+            {"pitch": "-4Hz", "rate": "+7%",  "volume": "+8%"},  # ৪র্থ বাক্য: স্বাভাবিক সমাপ্তি
+        ]
+
+        part_files = []
+        for i, sent in enumerate(sentences):
+            st = styles[i % len(styles)]
+            # প্রশ্ন বা বিস্ময়বোধক বাক্য হলে স্বর একটু উঁচু ও প্রাণবন্ত হবে
+            if "?" in sent or "!" in sent:
+                st = {"pitch": "+0Hz", "rate": "+13%", "volume": "+12%"}
+            
+            p_file = f"part_{i}_{output_file}"
+            comm = edge_tts.Communicate(
+                sent,
+                "bn-BD-PradeepNeural",
+                pitch=st["pitch"],
+                rate=st["rate"],
+                volume=st["volume"]
+            )
+            await comm.save(p_file)
+            part_files.append(p_file)
+
+        # বাক্যগুলোর মাঝখানে প্রাকৃতিক বিরতিসহ জোড়া লাগানো
+        concat_list = f"list_{output_file}.txt"
+        with open(concat_list, "w") as f:
+            for p in part_files:
+                f.write(f"file '{p}'\n")
+        subprocess.run([
+            "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", concat_list,
+            "-c", "copy", raw_audio
+        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    # ৩. স্টুডিও মাইক্রোফোন ইফেক্ট (রোবটিক ভাব দূর করে কণ্ঠে উষ্ণতা ও স্পষ্টতা আনা)
     cmd = [
         "ffmpeg", "-y", "-i", raw_audio,
-        "-af", "equalizer=f=115:width_type=h:width=90:g=5.5,equalizer=f=3200:width_type=h:width=900:g=2.5,acompressor=threshold=-16dB:ratio=3:makeup=4dB,volume=1.5",
+        "-af", "highpass=f=75,equalizer=f=135:width_type=h:width=100:g=3.5,equalizer=f=3200:width_type=h:width=1200:g=2.5,acompressor=threshold=-16dB:ratio=2.5:makeup=3.5dB,volume=1.4",
         output_file
     ]
     subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -278,6 +326,29 @@ def get_audio_duration(audio_file):
         return float(res.stdout.strip())
     except Exception:
         return 10.0
+
+def add_background_music(voice_video, final_output):
+    total_dur = get_audio_duration(voice_video)
+    bgm_file = "soft_tech_bgm.mp3"
+
+    # FFmpeg দিয়ে কপিরাইট-মুক্ত স্মুথ ডার্ক অ্যাম্বিয়েন্ট টেক ব্যাকগ্রাউন্ড মিউজিক তৈরি (A-minor Warm Pad + Soft Pulse)
+    bgm_cmd = [
+        "ffmpeg", "-y", "-f", "lavfi",
+        "-i", f"aevalsrc='0.12*sin(2*PI*110*t)*(0.6+0.4*sin(2*PI*0.25*t)) + 0.09*sin(2*PI*164.81*t)*(0.6+0.4*cos(2*PI*0.2*t)) + 0.07*sin(2*PI*220*t) + 0.05*sin(2*PI*261.63*t)*sin(2*PI*1.5*t)':s=44100:d={total_dur + 3}",
+        "-af", "lowpass=f=750,aecho=0.8:0.88:120:0.4,afade=t=in:ss=0:d=2",
+        bgm_file
+    ]
+    subprocess.run(bgm_cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    # ভয়েস ১০০% স্পষ্ট রেখে ব্যাকগ্রাউন্ডে হালকা মিউজিক (৯% ভলিউম) মিক্স করা
+    mix_cmd = [
+        "ffmpeg", "-y", "-i", voice_video, "-i", bgm_file,
+        "-filter_complex", "[0:a]volume=1.0[v];[1:a]volume=0.09[b];[v][b]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+        "-map", "0:v", "-map", "[aout]",
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+        final_output
+    ]
+    subprocess.run(mix_cmd, check=True)
 
 def build_html_slide(scene, scene_idx, total_scenes, state="after"):
     heading = scene.get("heading", "").replace("/", "")
@@ -460,7 +531,7 @@ async def render_video_scenes(scenes):
         for idx, scene in enumerate(scenes, 1):
             print(f"রেন্ডার হচ্ছে দৃশ্য {idx}/{len(scenes)}...")
             audio_file = f"voice_{idx}.mp3"
-            await create_studio_voiceover(scene["narration"], audio_file)
+            await create_expressive_bangla_voice(scene["narration"], audio_file)
             duration = get_audio_duration(audio_file)
             half_dur = max(duration / 2.0, 2.0)
 
@@ -499,10 +570,14 @@ async def render_video_scenes(scenes):
         for seg in segment_files:
             f.write(f"file '{seg}'\n")
             
+    voice_only_video = "voice_only_video.mp4"
     subprocess.run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "segments.txt",
-        "-c", "copy", "final_video.mp4"
+        "-c", "copy", voice_only_video
     ], check=True)
+
+    print("ব্যাকগ্রাউন্ডে হালকা মিউজিক যুক্ত করা হচ্ছে...")
+    add_background_music(voice_only_video, "final_video.mp4")
 
 def send_to_telegram(video_path, caption):
     url_video = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendVideo"
@@ -519,7 +594,7 @@ async def main():
     data, used_idx = generate_content(history)
     print(f"আজকের টপিক (#{used_idx + 1}):", data["topic_title"])
     
-    print("২. বাংলাদেশি ন্যাচারাল ভারী কণ্ঠ ও ডাইনামিক স্টেপ রেন্ডার হচ্ছে...")
+    print("২. প্রাণবন্ত বাংলাদেশি কণ্ঠ, ব্যাকগ্রাউন্ড মিউজিক ও ডাইনামিক স্টেপ রেন্ডার হচ্ছে...")
     await render_video_scenes(data["scenes"])
     
     print("৩. টেলিগ্রামে পাঠানো হচ্ছে...")
