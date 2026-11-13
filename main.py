@@ -17,62 +17,58 @@ TELEGRAM_BOT_TOKEN = "9244326114:AAHkfrSYV8icxghUmiGmXK3bYWuNnAU1Ucc"
 TELEGRAM_CHAT_ID = "5582076880"
 
 HISTORY_FILE = "history.json"
+SAMPLE_RATE = 24000
 
 # ৬টি উজ্জ্বল ও প্রিমিয়াম কালার থিম (প্রতি ভিডিওতে অটোমেটিক নতুন কালার থিম আসবে)
 COLOR_THEMES = [
     {
         "name": "Cyber Cyan & Blue",
         "bg": "radial-gradient(circle at 20% 20%, #0ea5e9 0%, #1e3a8a 42%, #090d1e 95%)",
-        "card_bg": "rgba(15, 23, 42, 0.82)",
+        "card_bg": "rgba(15, 23, 42, 0.85)",
         "card_border": "#38bdf8",
         "primary": "#00f2fe",
         "btn_bg": "linear-gradient(135deg, #0284c7, #2563eb)",
         "hl_color": "#fde047",
-        "danger": "#ff2a5f",
         "glow": "rgba(56, 189, 248, 0.55)"
     },
     {
         "name": "Royal Purple & Magenta",
         "bg": "radial-gradient(circle at 20% 20%, #a855f7 0%, #4c1d95 45%, #0f0720 95%)",
-        "card_bg": "rgba(28, 12, 54, 0.82)",
+        "card_bg": "rgba(28, 12, 54, 0.85)",
         "card_border": "#e879f9",
         "primary": "#f472b6",
         "btn_bg": "linear-gradient(135deg, #9333ea, #db2777)",
         "hl_color": "#fde047",
-        "danger": "#ff3366",
         "glow": "rgba(232, 121, 249, 0.55)"
     },
     {
         "name": "Emerald Neon & Teal",
         "bg": "radial-gradient(circle at 20% 20%, #10b981 0%, #064e3b 45%, #041311 95%)",
-        "card_bg": "rgba(6, 36, 30, 0.84)",
+        "card_bg": "rgba(6, 36, 30, 0.85)",
         "card_border": "#34d399",
         "primary": "#2dd4bf",
         "btn_bg": "linear-gradient(135deg, #059669, #0d9488)",
         "hl_color": "#fef08a",
-        "danger": "#fb7185",
         "glow": "rgba(52, 211, 153, 0.55)"
     },
     {
         "name": "Crimson Sunset & Gold",
         "bg": "radial-gradient(circle at 20% 20%, #f43f5e 0%, #7f1d1d 45%, #180609 95%)",
-        "card_bg": "rgba(45, 10, 20, 0.84)",
+        "card_bg": "rgba(45, 10, 20, 0.85)",
         "card_border": "#fb923c",
         "primary": "#fbbf24",
         "btn_bg": "linear-gradient(135deg, #ea580c, #e11d48)",
         "hl_color": "#38bdf8",
-        "danger": "#facc15",
         "glow": "rgba(251, 146, 60, 0.55)"
     },
     {
         "name": "Electric Indigo & Coral",
         "bg": "radial-gradient(circle at 20% 20%, #6366f1 0%, #312e81 45%, #090919 95%)",
-        "card_bg": "rgba(23, 21, 58, 0.84)",
+        "card_bg": "rgba(23, 21, 58, 0.85)",
         "card_border": "#818cf8",
         "primary": "#38bdf8",
         "btn_bg": "linear-gradient(135deg, #4f46e5, #0284c7)",
         "hl_color": "#fbbf24",
-        "danger": "#fb7185",
         "glow": "rgba(129, 140, 248, 0.55)"
     },
     {
@@ -83,19 +79,18 @@ COLOR_THEMES = [
         "primary": "#a3e635",
         "btn_bg": "linear-gradient(135deg, #0891b2, #16a34a)",
         "hl_color": "#a3e635",
-        "danger": "#f43f5e",
         "glow": "rgba(34, 211, 238, 0.55)"
     }
 ]
 
-# সম্পূর্ণ ১০০টি ইউনিক হাই-ভোল্টেজ আইডিয়া (একটিও দ্বিতীয়বার আসবে না)
+# ১০০টি ইউনিক হাই-ভোল্টেজ আইডিয়া
 TOPICS_100 = [
     "এআই দিয়ে আপনার হুবহু কণ্ঠ ক্লোন করে পরিবারকে ফোন দিয়ে বিপদের কথা বলে বিকাশ, নগদ বা রকেটে টাকা হাতিয়ে নেওয়ার নতুন ফাঁদ ও বাঁচার ৩টি সেটিংস",
     "ফোন কেনার সময় কোম্পানির লুকিয়ে রাখা ৩টি ক্যামেরা সেটিংস যা অন করলে সাধারণ ফোনেই ডিএসএলআর ও সিনেম্যাটিক ভিডিও তোলা যায়",
     "অপরিচিত বা বিদেশি নম্বর থেকে কল এবং হোয়াটসঅ্যাপ ও মেসেজে লটারি বা বিকাশের ভুয়া লিংক পাঠিয়ে একাউন্ট ফাঁকা করার ফাঁদ ও তা বন্ধের ৩টি অফিসিয়াল সেটিংস",
     "ফোনের চার্জ দ্রুত শেষ হয়ে যাওয়ার আসল কারণ এবং ব্যাকগ্রাউন্ডে ব্যাটারি নষ্ট করা ৩টি গোপন সেটিংস বন্ধ করার নিয়ম",
     "ফেসবুকে আপলোড করা সাধারণ ছবি থেকে এআই ডিপফেক প্রযুক্তি দিয়ে ভুয়া ভিডিও বানিয়ে ব্ল্যাকমেইল করার ফাঁদ ও প্রোফাইল সুরক্ষার ৩টি সেটিংস",
-    "ফোন হ্যাং বা স্লো হয়ে গেলে কোনো অ্যাপ বা ছবি ডিলিট না করে ডেভেলপার অপশনের ৩টি সেটিংস দিয়ে ফোন সুপার ফাস্ট করার উপায়",
+    "ফোন হ্যাং বা স্লো হয়ে গেলে কোনো অ্যাপ বা ছবি ডিলিট না করে ফোনের ভেতরের ৩টি সেটিংস দিয়ে ফোন সুপার ফাস্ট করার উপায়",
     "হোয়াটসঅ্যাপ বা মেসেঞ্জারে অপরিচিত নাম্বার থেকে ৫ সেকেন্ড কথা বলে ভয়েস স্যাম্পল চুরি করে এআই দিয়ে ব্যাংক ও বিকাশ হ্যাক করার ফাঁদ",
     "আপনার ফোনের মাইক্রোফোন ও ক্যামেরা গোপনে চালু রেখে কোন কোন অ্যাপ আপনার সব কথা শুনছে তা বের করা ও পারমিশন বন্ধ করার ৩টি নিয়ম",
     "পরিচিত বন্ধু বা প্রবাসীর মুখ হুবহু নকল করে এআই লাইভ ভিডিও কলের মাধ্যমে জরুরি বিপদের কথা বলে টাকা হাতিয়ে নেওয়ার কৌশল ও বাঁচার উপায়",
@@ -207,84 +202,109 @@ def save_history(history):
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(history, f, ensure_ascii=False, indent=2)
 
-# ================= 6 DISTINCT SOUND EFFECTS GENERATOR =================
-def generate_sfx_files():
-    sr = 44100
-    
-    # 1. WHOOSH SFX
-    with wave.open("sfx_whoosh.wav", "w") as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
-        frames = bytearray()
-        dur = 0.28
-        for i in range(int(sr * dur)):
-            t = i / sr
-            env = math.sin(math.pi * t / dur) ** 1.6
-            freq = 160 + 520 * (t / dur)
-            val = env * (0.4 * math.sin(2 * math.pi * freq * t) + 0.2 * math.sin(2 * math.pi * (freq * 1.6) * t))
-            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 11000)))
-        wf.writeframes(frames)
-
-    # 2. SOFT POP SFX
-    with wave.open("sfx_pop.wav", "w") as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
-        frames = bytearray()
-        dur = 0.08
-        for i in range(int(sr * dur)):
-            t = i / sr
-            env = math.exp(-38 * t)
-            freq = 360 + 580 * (t / dur)
-            val = env * math.sin(2 * math.pi * freq * t)
-            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 12000)))
-        wf.writeframes(frames)
-
-    # 3. CRISP CLICK SFX
-    with wave.open("sfx_click.wav", "w") as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
-        frames = bytearray()
-        dur = 0.06
-        for i in range(int(sr * dur)):
-            t = i / sr
-            env = math.exp(-60 * t)
-            val = env * (0.6 * math.sin(2 * math.pi * 1250 * t) + 0.4 * math.sin(2 * math.pi * 2600 * t))
-            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 13000)))
-        wf.writeframes(frames)
-
-    # 4. CHIME / DING SFX
-    with wave.open("sfx_chime.wav", "w") as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
-        frames = bytearray()
-        dur = 0.35
-        for i in range(int(sr * dur)):
-            t = i / sr
-            env = math.exp(-9 * t)
-            val = env * (0.6 * math.sin(2 * math.pi * 1046.5 * t) + 0.4 * math.sin(2 * math.pi * 1567.98 * t))
-            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 11500)))
-        wf.writeframes(frames)
-
-    # 5. DIGITAL BLIP SFX
-    with wave.open("sfx_blip.wav", "w") as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
-        frames = bytearray()
-        dur = 0.09
-        for i in range(int(sr * dur)):
-            t = i / sr
-            env = math.exp(-30 * t)
-            freq = 660 if t < 0.045 else 880
-            val = env * math.sin(2 * math.pi * freq * t)
-            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 11000)))
-        wf.writeframes(frames)
-
-    # 6. ALERT / THUD SFX
-    with wave.open("sfx_alert.wav", "w") as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
-        frames = bytearray()
+# ================= PURE PYTHON PCM AUDIO MIXER & SFX ENGINE (100% RELIABLE) =================
+def make_sfx_samples(kind):
+    """
+    24000 Hz এ ৬ ধরনের স্পষ্ট ও জোরালো সাউন্ড ইফেক্ট তৈরি (কখনো মিস হবে না)
+    """
+    sr = SAMPLE_RATE
+    out = []
+    if kind == "whoosh":
         dur = 0.30
         for i in range(int(sr * dur)):
             t = i / sr
-            env = math.exp(-12 * t)
-            val = env * (0.65 * math.sin(2 * math.pi * 92 * t) + 0.35 * math.sin(2 * math.pi * 184 * t))
-            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 14000)))
-        wf.writeframes(frames)
+            env = math.sin(math.pi * t / dur) ** 1.4
+            freq = 150 + 520 * (t / dur)
+            val = env * (0.55 * math.sin(2 * math.pi * freq * t) + 0.35 * math.sin(2 * math.pi * (freq * 1.65) * t))
+            out.append(int(max(-1, min(1, val)) * 18000))
+    elif kind == "pop":
+        dur = 0.09
+        for i in range(int(sr * dur)):
+            t = i / sr
+            env = math.exp(-32 * t)
+            freq = 380 + 620 * (t / dur)
+            val = env * math.sin(2 * math.pi * freq * t)
+            out.append(int(max(-1, min(1, val)) * 21000))
+    elif kind == "click":
+        dur = 0.07
+        for i in range(int(sr * dur)):
+            t = i / sr
+            env = math.exp(-50 * t)
+            val = env * (0.65 * math.sin(2 * math.pi * 1350 * t) + 0.35 * math.sin(2 * math.pi * 2700 * t))
+            out.append(int(max(-1, min(1, val)) * 22000))
+    elif kind == "chime":
+        dur = 0.38
+        for i in range(int(sr * dur)):
+            t = i / sr
+            env = math.exp(-8 * t)
+            val = env * (0.6 * math.sin(2 * math.pi * 1046.5 * t) + 0.4 * math.sin(2 * math.pi * 1567.98 * t))
+            out.append(int(max(-1, min(1, val)) * 19000))
+    elif kind == "blip":
+        dur = 0.11
+        for i in range(int(sr * dur)):
+            t = i / sr
+            env = math.exp(-25 * t)
+            freq = 680 if t < 0.055 else 920
+            val = env * math.sin(2 * math.pi * freq * t)
+            out.append(int(max(-1, min(1, val)) * 19500))
+    elif kind == "alert":
+        dur = 0.34
+        for i in range(int(sr * dur)):
+            t = i / sr
+            env = math.exp(-10 * t)
+            val = env * (0.65 * math.sin(2 * math.pi * 98 * t) + 0.35 * math.sin(2 * math.pi * 196 * t))
+            out.append(int(max(-1, min(1, val)) * 22000))
+    return out
+
+def mix_voice_sfx_and_bgm(voice_wav_path, sfx_events, output_wav_path):
+    """
+    পাইথনে সরাসরি স্যাম্পল বাই স্যাম্পল মিক্সিং:
+    - ভয়েস ১০০% অক্ষুণ্ণ থাকবে (১% ও সাউন্ড কমবে না!)
+    - সাউন্ড ইফেক্টগুলো স্পষ্ট ও জোরালো শোনা যাবে
+    - ব্যাকগ্রাউন্ডে হালকা ও শ্রুতিমধুর টেক মিউজিক বাজবে
+    """
+    with wave.open(voice_wav_path, "rb") as wf:
+        n_frames = wf.getnframes()
+        raw_bytes = wf.readframes(n_frames)
+        voice_samples = list(struct.unpack(f"<{n_frames}h", raw_bytes))
+
+    total_samples = len(voice_samples)
+    sr = SAMPLE_RATE
+
+    # ১. ব্যাকগ্রাউন্ডে শ্রুতিমধুর হালকা অ্যাম্বিয়েন্ট মিউজিক (Warm Chord Pad + Soft Rhythm Pulse) যোগ করা
+    mixed = [0] * total_samples
+    for i in range(total_samples):
+        t = i / sr
+        pulse = 0.65 + 0.35 * math.sin(2 * math.pi * 1.5 * t)
+        pad = (
+            0.40 * math.sin(2 * math.pi * 110.0 * t) +
+            0.30 * math.sin(2 * math.pi * 164.81 * t) +
+            0.20 * math.sin(2 * math.pi * 220.0 * t) +
+            0.10 * math.sin(2 * math.pi * 329.63 * t)
+        )
+        bgm_val = int(pad * pulse * 2100) # হালকা ও স্পষ্ট মিউজিক লেভেল
+        mixed[i] = voice_samples[i] + bgm_val
+
+    # ২. নির্ধারিত সময়ে (Timestamp) সাউন্ড ইফেক্টগুলো ভয়েস না কমিয়ে সরাসরি ওভারলে করা
+    for delay_sec, sfx_kind in sfx_events:
+        sfx_data = make_sfx_samples(sfx_kind)
+        start_idx = int(delay_sec * sr)
+        for j, s_val in enumerate(sfx_data):
+            idx = start_idx + j
+            if 0 <= idx < total_samples:
+                mixed[idx] += s_val
+
+    # ৩. ক্লিপিং রোধ করে ফাইনাল WAV সেভ করা
+    out_bytes = bytearray()
+    for val in mixed:
+        clamped = max(-32700, min(32700, val))
+        out_bytes.extend(struct.pack("<h", clamped))
+
+    with wave.open(output_wav_path, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(out_bytes)
 
 # ================= UNIVERSAL 10-SCENE DYNAMIC GENERATOR =================
 def generate_content(history):
@@ -306,16 +326,16 @@ def generate_content(history):
 
     prompt = f"""
     আজকের মূল বিষয়: "{selected_category}"।
-    আগের ব্যবহৃত পোস্ট (এগুলোর সাথে যেন একদমই না মেলে): [{past_topics_str}]
+    আগের ব্যবহৃত পোস্ট: [{past_topics_str}]
 
     তোমার কাজ হলো আজকের বিষয়ের ওপর প্রায় ২ মিনিটের একটি চরম তথ্যপূর্ণ, স্ট্যান্ডার্ড মোশন-ইনফোগ্রাফিক ভিডিওর জন্য ১০টি দৃশ্যের (10 scenes) ভিজ্যুয়াল ডেটা এবং একদম বাংলাদেশি মানুষের স্বাভাবিক কথ্য ঢঙের ভয়েসওভার তৈরি করা।
 
-    ভয়েসওভার ও ক্যাপশনের কঠোর নিয়মাবলি:
+    ভয়েসওভার ও উচ্চারণের কঠোর নিয়মাবলি (অত্যন্ত জরুরি):
     ১. কোনো ভূমিকা ছাড়া সরাসরি দর্শকের সাথে কথা বলার মতো শক্তিশালী হুক দিয়ে শুরু করবে।
     ২. "এটা কি শুধুই... নাকি...?" ধরনের বাক্য বা এম-ড্যাশ (—) একদমই ব্যবহার করবে না।
     ৩. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ)। কিন্তু `scenes` এর ভেতরে কোথাও কোনো '/' চিহ্ন দেবে না।
-    ৪. অত্যন্ত জরুরি (বাংলাদেশি বাচনভঙ্গি): `narration` লেখার সময় কলকাতার টিভি সিরিয়ালের মতো বা বইয়ের কৃত্রিম ভাষা (যেমন: "সুরক্ষা কবচ", "বলয়ে নিয়ে আসে", "অনুগ্রহপূর্বক") একদমই লিখবে না! বাংলাদেশের একজন স্মার্ট মানুষ বাস্তবে যেভাবে কথা বলে (যেমন: "খেয়াল করে দেখুন", "খুব সহজেই", "এখনই অন করে দিন", "একদম নিরাপদ থাকবে"), ঠিক সেভাবে প্রাঞ্জল বাংলাদেশি বাংলায় লিখবে।
-    ৫. উচ্চারণ নিখুঁত রাখার জন্য ইংরেজি শব্দের বাংলা বানান একদম ধ্বনিগতভাবে লিখবে: যেমন 'এ আই' (AI কে একসাথে এআই না লিখে স্পেস দিয়ে 'এ আই' লিখবে যাতে 'এয়াই' উচ্চারণ না হয়), 'ট্যাগিং' (কখনোই ট্যাজিং লিখবে না), 'অপশন' (কখনোই অপোশন লিখবে না), 'সেটিংস', 'প্রাইভেসি', 'ডাউনলোড', 'ফাঁদ' (চন্দ্রবিন্দু অবশ্যই দেবে)।
+    ৪. `narration`-এ কোনো ইংরেজি অক্ষর বা সংখ্যা (যেমন: .5x, 4K, 60fps, OTP, AI) সরাসরি ইংরেজিতে লিখবে না! সেগুলোকে উচ্চারণ অনুযায়ী বাংলায় ভেঙে লিখবে (যেমন: 'পয়েন্ট ফাইভ এক্স', 'ফোর কে', 'সিক্সটি এফ পি এস', 'ও টি পি', 'এ আই')।
+    ৫. উচ্চারণ যাতে রোবটিক না হয় সেজন্য কঠিন ইংরেজি পরিভাষা এভাবে লিখবে: 'ডেভেলোপার' (কখনোই ডেভেলপার লিখবে না), 'অপশোন' (কখনোই অপোশন বা অপশন লিখবে না), 'সেটিংস', 'অ্যানিমেশন', 'ট্রানজিশন', 'প্রাইভেসি', 'ট্যাগিং'।
 
     অবশ্যই নিচের ১০টি দৃশ্যের কাঠামো মেনে JSON আউটপুট দেবে:
     {{
@@ -469,19 +489,36 @@ def generate_content(history):
             continue
     raise Exception("All Gemini models failed!")
 
-# ================= PURE BANGLADESHI DEEP NATURAL VOICE GENERATOR =================
+# ================= PHONETIC BANGLA & HUMAN VOICE GENERATOR =================
 def fix_bangla_pronunciation(text):
     """
-    বাংলাদেশি সঠিক উচ্চারণ নিশ্চিত করতে ভুল বানান ও যুক্তশব্দ সংশোধন
+    রোবটিক বা ভুল উচ্চারণ (যেমন: ডেভেল্-পার, অপোশন, এয়াই) ১০০% নির্মূল করার ফোনেটিক ডিকশনারি
     """
     replacements = {
         "/": "",
         "*": "",
+        "ডেভেলপার": "ডেভেলোপার",
+        "ডেভেল্পার": "ডেভেলোপার",
+        "developer": "ডেভেলোপার",
+        "Developer": "ডেভেলোপার",
+        "অপোশন": "অপশোন",
+        "অপশন": "অপশোন",
+        "অপশনে": "অপশোনে",
+        "অপশনগুলো": "অপশোনগুলো",
+        "অপশনটি": "অপশোনটি",
         "এআই": "এ আই",
         "AI": "এ আই",
         "ট্যাজিং": "ট্যাগিং",
         "tagging": "ট্যাগিং",
-        "অপোশন": "অপশন",
+        ".5x": "পয়েন্ট ফাইভ এক্স",
+        "0.5x": "পয়েন্ট ফাইভ এক্স",
+        ".5X": "পয়েন্ট ফাইভ এক্স",
+        "0.5X": "পয়েন্ট ফাইভ এক্স",
+        "4K": "ফোর কে",
+        "60fps": "সিক্সটি এফ পি এস",
+        "30fps": "থার্টি এফ পি এস",
+        "OTP": "ও টি পি",
+        "DNS": "ডি এন এস",
         "ফাদ": "ফাঁদ",
         "বাচার": "বাঁচার",
         "কবচ": "ব্যবস্থা",
@@ -491,45 +528,87 @@ def fix_bangla_pronunciation(text):
         text = text.replace(old, new)
     return re.sub(r'\s+', ' ', text).strip()
 
-async def create_human_voice(text, output_file):
+async def create_human_voice_wav(text, out_wav):
     clean_text = fix_bangla_pronunciation(text)
-    raw_audio = f"raw_{output_file}"
+    temp_raw = f"raw_{out_wav}"
+    used_gemini_tts = False
 
-    # সরাসরি খাঁটি বাংলাদেশি নেটিভ মেল ভয়েস (bn-BD-PradeepNeural) একটানা পূর্ণাঙ্গ ফ্লোতে জেনারেট করা হচ্ছে।
-    # বাক্য টুকরো করে কাটা হচ্ছে না, ফলে মানুষের মতো এক নিঃশ্বাসে ও স্বাভাবিক ছন্দে কথা বলবে!
-    comm = edge_tts.Communicate(
-        clean_text,
-        "bn-BD-PradeepNeural",
-        pitch="+0Hz",
-        rate="+6%",
-        volume="+10%"
-    )
-    await comm.save(raw_audio)
-
-    # অডিওটিকে রোবটিক না করে ন্যাচারাল ভারী পুরুষ কণ্ঠ (Warm Deep Baritone) দেওয়ার জন্য:
-    # ১. asetrate=24000*0.955 ও atempo=1/0.955 দিয়ে ফরমেন্ট ৪.৫% গভীর করা হয়েছে (গলার কণ্ঠ প্রাকৃতিকভাবে মোটা ও ভরাট হয়)
-    # ২. চেস্ট রেজোন্যান্স (130Hz) বুস্ট এবং স্টুডিও ব্রডকাস্ট কমপ্রেসর দেওয়া হয়েছে
-    subprocess.run([
-        "ffmpeg", "-y", "-i", raw_audio,
-        "-af", (
-            "asetrate=24000*0.955,aresample=24000,atempo=1.047,"
-            "highpass=f=65,"
-            "equalizer=f=130:width_type=h:width=90:g=4.5,"
-            "equalizer=f=280:width_type=h:width=120:g=2.0,"
-            "equalizer=f=3400:width_type=h:width=1000:g=2.0,"
-            "acompressor=threshold=-15dB:ratio=2.4:attack=15:release=180:makeup=4dB,"
-            "volume=1.5"
-        ),
-        output_file
-    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
-def get_audio_duration(audio_file):
-    cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", audio_file]
-    res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    # ১. প্রথমে Gemini Native Human TTS (gemini-2.5-flash-tts / gemini-2.5-pro-tts) চেষ্টা করা হবে
     try:
-        return float(res.stdout.strip())
+        client = genai.Client(api_key=GEMINI_API_KEY)
+        tts_models = ['gemini-2.5-flash-tts', 'gemini-2.5-pro-tts', 'gemini-2.5-flash-preview-tts']
+        try:
+            for m in client.models.list():
+                m_name = m.name.replace("models/", "")
+                if "tts" in m_name.lower() and m_name not in tts_models:
+                    tts_models.insert(0, m_name)
+        except Exception:
+            pass
+
+        tts_prompt = (
+            "তুমি বাংলাদেশের একজন জনপ্রিয় ও প্রফেশনাল টেক ইউটিউবার। "
+            "নিচের বাংলা স্ক্রিপ্টটি সম্পূর্ণ প্রাকৃতিক বাংলাদেশি উচ্চারণে, ভরাট ও প্রাণবন্ত পুরুষ কণ্ঠে পাঠ করো:\n\n"
+            f"{clean_text}"
+        )
+        for tm in tts_models:
+            try:
+                res = client.models.generate_content(
+                    model=tm,
+                    contents=tts_prompt,
+                    config=types.GenerateContentConfig(
+                        response_modalities=["AUDIO"],
+                        speech_config=types.SpeechConfig(
+                            voice_config=types.VoiceConfig(
+                                prebuilt_voice_config=types.PrebuiltVoiceConfig(
+                                    voice_name="Charon"
+                                )
+                            )
+                        )
+                    )
+                )
+                audio_bytes = res.candidates[0].content.parts[0].inline_data.data
+                with wave.open(temp_raw, "wb") as wf:
+                    wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SAMPLE_RATE)
+                    wf.writeframes(audio_bytes)
+                used_gemini_tts = True
+                print(f"Used Gemini Human TTS: {tm}")
+                break
+            except Exception as e:
+                continue
     except Exception:
-        return 8.0
+        pass
+
+    # ২. ব্যাকআপ: ফোনেটিক কারেকশনসহ ন্যাচারাল বাংলাদেশি ভয়েস (কোনো আর্টিফিশিয়াল রিস্যাম্পলিং ছাড়া যাতে গলা রোবটিক না হয়)
+    if not used_gemini_tts:
+        temp_mp3 = f"temp_{out_wav}.mp3"
+        comm = edge_tts.Communicate(
+            clean_text,
+            "bn-BD-PradeepNeural",
+            pitch="-2Hz",
+            rate="+8%",
+            volume="+15%"
+        )
+        await comm.save(temp_mp3)
+        subprocess.run([
+            "ffmpeg", "-y", "-i", temp_mp3,
+            "-af", "highpass=f=70,equalizer=f=135:width_type=h:width=100:g=3.5,equalizer=f=3200:width_type=h:width=1000:g=2.0,acompressor=threshold=-14dB:ratio=2.2:makeup=4dB",
+            "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", temp_raw
+        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    else:
+        # Gemini TTS এর ভলিউম ও বেস স্ট্যান্ডার্ডাইজ করা
+        norm_wav = f"norm_{out_wav}"
+        subprocess.run([
+            "ffmpeg", "-y", "-i", temp_raw,
+            "-af", "highpass=f=70,equalizer=f=130:width_type=h:width=100:g=3.0,acompressor=threshold=-14dB:ratio=2.2:makeup=4dB",
+            "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", norm_wav
+        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        os.replace(norm_wav, temp_raw)
+
+    os.replace(temp_raw, out_wav)
+
+def get_wav_duration(wav_path):
+    with wave.open(wav_path, "rb") as wf:
+        return wf.getnframes() / float(wf.getframerate())
 
 # ================= VIBRANT MULTI-THEME UI & 6-STAGE MOTION BUILDER =================
 def format_heading(text, hl):
@@ -546,10 +625,10 @@ def build_scene_frame_html(scene, step_stage, theme):
     layout = scene.get("layout", "step_guide")
     heading_html = format_heading(scene.get("heading", ""), scene.get("highlight_word", ""))
 
-    orb_offset_x = step_stage * 28
-    orb_offset_y = (step_stage % 3) * 18
-    phone_float_y = -6 if (step_stage % 2 == 1) else 6
-    scale_active = 1.04 if (step_stage in [2, 4]) else 1.0
+    orb_offset_x = step_stage * 32
+    orb_offset_y = (step_stage % 3) * 22
+    phone_float_y = -8 if (step_stage % 2 == 1) else 8
+    scale_active = 1.05 if (step_stage in [2, 4]) else 1.0
 
     common_css = f"""
         @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@500;600;700&display=swap');
@@ -930,39 +1009,23 @@ def build_scene_frame_html(scene, step_stage, theme):
     return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'><style>{common_css}</style></head>
     <body><div class="bg-orb-1"></div><div class="bg-orb-2"></div><div class="content-wrap">{body_html}</div></body></html>"""
 
-def add_soft_bgm(voice_sfx_video, final_output):
-    total_dur = get_audio_duration(voice_sfx_video)
-    bgm_file = "soft_bgm.mp3"
-    subprocess.run([
-        "ffmpeg", "-y", "-f", "lavfi",
-        "-i", f"aevalsrc='0.08*sin(2*PI*110*t)*(0.6+0.4*sin(2*PI*0.2*t)) + 0.06*sin(2*PI*164.81*t) + 0.05*sin(2*PI*220*t)':s=44100:d={total_dur + 2}",
-        "-af", "lowpass=f=650,afade=t=in:ss=0:d=2", bgm_file
-    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
-    subprocess.run([
-        "ffmpeg", "-y", "-i", voice_sfx_video, "-i", bgm_file,
-        "-filter_complex", "[0:a]volume=1.0[main];[1:a]volume=0.05[bgm];[main][bgm]amix=inputs=2:duration=first:normalize=0[aout]",
-        "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", final_output
-    ], check=True)
-
-# ================= RENDER SCENES WITH ZERO-DUCKING SFX & 6-STAGE MOTION =================
+# ================= RENDER SCENES WITH GUARANTEED BGM & LOUD SFX =================
 async def render_video_scenes(scenes, theme_idx):
-    generate_sfx_files()
     segment_files = []
     theme = COLOR_THEMES[theme_idx % len(COLOR_THEMES)]
     print(f"আজকের ভিডিওর কালার থিম: {theme['name']}")
 
-    sfx_cycle = ["sfx_pop.wav", "sfx_blip.wav", "sfx_click.wav", "sfx_chime.wav", "sfx_alert.wav"]
+    sfx_cycle = ["pop", "blip", "click", "chime", "alert"]
 
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         page = await browser.new_page(viewport={"width": 1920, "height": 1080})
 
         for idx, scene in enumerate(scenes, 1):
-            print(f"রেন্ডার হচ্ছে ৬-ধাপের মোশন দৃশ্য {idx}/{len(scenes)} ({scene.get('layout')})...")
-            voice_file = f"voice_{idx}.mp3"
-            await create_human_voice(scene["narration"], voice_file)
-            dur = get_audio_duration(voice_file)
+            print(f"রেন্ডার হচ্ছে দৃশ্য {idx}/{len(scenes)} ({scene.get('layout')})...")
+            voice_wav = f"voice_{idx}.wav"
+            await create_human_voice_wav(scene["narration"], voice_wav)
+            dur = get_wav_duration(voice_wav)
             step_dur = max(dur / 6.0, 0.65)
 
             imgs = []
@@ -985,38 +1048,29 @@ async def render_video_scenes(scenes, theme_idx):
             subprocess.run([
                 "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", concat_txt,
                 "-c:v", "libx264", "-r", "30", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", raw_vid
-            ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            ], check=True)
 
+            # প্রতি দৃশ্যে ৪টি স্পষ্ট সাউন্ড ইফেক্ট + ব্যাকগ্রাউন্ড মিউজিক সরাসরি পাইথনে মিক্স করা
             layout = scene.get("layout", "step_guide")
-            sfx_a = "sfx_whoosh.wav"
-            sfx_b = sfx_cycle[(idx + 0) % len(sfx_cycle)]
-            sfx_c = "sfx_click.wav" if layout in ["step_guide", "toggle_guide"] else sfx_cycle[(idx + 2) % len(sfx_cycle)]
-            sfx_d = "sfx_alert.wav" if layout in ["impact_meter", "visual_proof"] else "sfx_chime.wav"
+            s1 = sfx_cycle[(idx + 0) % len(sfx_cycle)]
+            s2 = "click" if layout in ["step_guide", "toggle_guide"] else sfx_cycle[(idx + 2) % len(sfx_cycle)]
+            s3 = "alert" if layout in ["impact_meter", "visual_proof"] else "chime"
 
-            d1_ms = int(step_dur * 1200)
-            d2_ms = int(step_dur * 2800)
-            d3_ms = int(step_dur * 4200)
+            sfx_events = [
+                (0.03, "whoosh"),
+                (step_dur * 1.1, s1),
+                (step_dur * 2.8, s2),
+                (step_dur * 4.2, s3)
+            ]
+
+            mixed_wav = f"mixed_{idx}.wav"
+            mix_voice_sfx_and_bgm(voice_wav, sfx_events, mixed_wav)
 
             seg_video = f"seg_{idx}.mp4"
-            mix_cmd = [
-                "ffmpeg", "-y",
-                "-i", raw_vid,
-                "-i", voice_file,
-                "-i", sfx_a,
-                "-i", sfx_b,
-                "-i", sfx_c,
-                "-i", sfx_d,
-                "-filter_complex",
-                f"[1:a]volume=1.0[v];"
-                f"[2:a]adelay=30|30,volume=0.18[s0];"
-                f"[3:a]adelay={d1_ms}|{d1_ms},volume=0.20[s1];"
-                f"[4:a]adelay={d2_ms}|{d2_ms},volume=0.22[s2];"
-                f"[5:a]adelay={d3_ms}|{d3_ms},volume=0.20[s3];"
-                f"[v][s0][s1][s2][s3]amix=inputs=5:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[aout]",
-                "-map", "0:v", "-map", "[aout]",
+            subprocess.run([
+                "ffmpeg", "-y", "-i", raw_vid, "-i", mixed_wav,
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", seg_video
-            ]
-            subprocess.run(mix_cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            ], check=True)
             segment_files.append(seg_video)
 
         await browser.close()
@@ -1025,13 +1079,10 @@ async def render_video_scenes(scenes, theme_idx):
         for seg in segment_files:
             f.write(f"file '{seg}'\n")
 
-    merged_video = "merged_video.mp4"
     subprocess.run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "segments.txt",
-        "-c", "copy", merged_video
+        "-c", "copy", "final_video.mp4"
     ], check=True)
-
-    add_soft_bgm(merged_video, "final_video.mp4")
 
 def send_to_telegram(video_path, caption):
     url_video = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendVideo"
@@ -1048,7 +1099,7 @@ async def main():
     data, used_idx = generate_content(history)
     print(f"আজকের টপিক (#{used_idx + 1}):", data["topic_title"])
 
-    print("২. খাঁটি বাংলাদেশি ভারী কণ্ঠ, ৬-ধাপের মোশন ও সাউন্ড ইফেক্ট রেন্ডার হচ্ছে...")
+    print("২. সঠিক উচ্চারণের ভয়েস, স্পষ্ট সাউন্ড ইফেক্ট ও ব্যাকগ্রাউন্ড মিউজিক রেন্ডার হচ্ছে...")
     await render_video_scenes(data["scenes"], used_idx)
 
     print("৩. টেলিগ্রামে পাঠানো হচ্ছে...")
