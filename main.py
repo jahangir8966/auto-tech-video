@@ -18,9 +18,78 @@ TELEGRAM_CHAT_ID = "5582076880"
 
 HISTORY_FILE = "history.json"
 
-# সম্পূর্ণ ১০০টি ইউনিক হাই-ভোল্টেজ আইডিয়া (AI Security + গোপন ফোন সেটিংস)
+# ৬টি উজ্জ্বল ও প্রিমিয়াম কালার থিম (প্রতি ভিডিওতে অটোমেটিক নতুন কালার থিম আসবে)
+COLOR_THEMES = [
+    {
+        "name": "Cyber Cyan & Blue",
+        "bg": "radial-gradient(circle at 20% 20%, #0ea5e9 0%, #1e3a8a 42%, #090d1e 95%)",
+        "card_bg": "rgba(15, 23, 42, 0.82)",
+        "card_border": "#38bdf8",
+        "primary": "#00f2fe",
+        "btn_bg": "linear-gradient(135deg, #0284c7, #2563eb)",
+        "hl_color": "#fde047",
+        "danger": "#ff2a5f",
+        "glow": "rgba(56, 189, 248, 0.55)"
+    },
+    {
+        "name": "Royal Purple & Magenta",
+        "bg": "radial-gradient(circle at 20% 20%, #a855f7 0%, #4c1d95 45%, #0f0720 95%)",
+        "card_bg": "rgba(28, 12, 54, 0.82)",
+        "card_border": "#e879f9",
+        "primary": "#f472b6",
+        "btn_bg": "linear-gradient(135deg, #9333ea, #db2777)",
+        "hl_color": "#fde047",
+        "danger": "#ff3366",
+        "glow": "rgba(232, 121, 249, 0.55)"
+    },
+    {
+        "name": "Emerald Neon & Teal",
+        "bg": "radial-gradient(circle at 20% 20%, #10b981 0%, #064e3b 45%, #041311 95%)",
+        "card_bg": "rgba(6, 36, 30, 0.84)",
+        "card_border": "#34d399",
+        "primary": "#2dd4bf",
+        "btn_bg": "linear-gradient(135deg, #059669, #0d9488)",
+        "hl_color": "#fef08a",
+        "danger": "#fb7185",
+        "glow": "rgba(52, 211, 153, 0.55)"
+    },
+    {
+        "name": "Crimson Sunset & Gold",
+        "bg": "radial-gradient(circle at 20% 20%, #f43f5e 0%, #7f1d1d 45%, #180609 95%)",
+        "card_bg": "rgba(45, 10, 20, 0.84)",
+        "card_border": "#fb923c",
+        "primary": "#fbbf24",
+        "btn_bg": "linear-gradient(135deg, #ea580c, #e11d48)",
+        "hl_color": "#38bdf8",
+        "danger": "#facc15",
+        "glow": "rgba(251, 146, 60, 0.55)"
+    },
+    {
+        "name": "Electric Indigo & Coral",
+        "bg": "radial-gradient(circle at 20% 20%, #6366f1 0%, #312e81 45%, #090919 95%)",
+        "card_bg": "rgba(23, 21, 58, 0.84)",
+        "card_border": "#818cf8",
+        "primary": "#38bdf8",
+        "btn_bg": "linear-gradient(135deg, #4f46e5, #0284c7)",
+        "hl_color": "#fbbf24",
+        "danger": "#fb7185",
+        "glow": "rgba(129, 140, 248, 0.55)"
+    },
+    {
+        "name": "Deep Ocean & Neon Lime",
+        "bg": "radial-gradient(circle at 20% 20%, #0284c7 0%, #0f172a 50%, #020617 95%)",
+        "card_bg": "rgba(15, 29, 58, 0.85)",
+        "card_border": "#22d3ee",
+        "primary": "#a3e635",
+        "btn_bg": "linear-gradient(135deg, #0891b2, #16a34a)",
+        "hl_color": "#a3e635",
+        "danger": "#f43f5e",
+        "glow": "rgba(34, 211, 238, 0.55)"
+    }
+]
+
+# সম্পূর্ণ ১০০টি ইউনিক হাই-ভোল্টেজ আইডিয়া (একটিও দ্বিতীয়বার আসবে না)
 TOPICS_100 = [
-    # ১-২০
     "এআই দিয়ে আপনার হুবহু কণ্ঠ ক্লোন করে পরিবারকে ফোন দিয়ে বিপদের কথা বলে বিকাশ, নগদ বা রকেটে টাকা হাতিয়ে নেওয়ার নতুন ফাঁদ ও বাঁচার ৩টি সেটিংস",
     "ফোন কেনার সময় কোম্পানির লুকিয়ে রাখা ৩টি ক্যামেরা সেটিংস যা অন করলে সাধারণ ফোনেই ডিএসএলআর ও সিনেম্যাটিক ভিডিও তোলা যায়",
     "অপরিচিত বা বিদেশি নম্বর থেকে কল এবং হোয়াটসঅ্যাপ ও মেসেজে লটারি বা বিকাশের ভুয়া লিংক পাঠিয়ে একাউন্ট ফাঁকা করার ফাঁদ ও তা বন্ধের ৩টি অফিসিয়াল সেটিংস",
@@ -41,8 +110,6 @@ TOPICS_100 = [
     "ফোনের স্ক্রিনে হঠাৎ আসা বিরক্তিকর বিজ্ঞাপন ও পপ-আপ অ্যাডস চিরতরে বন্ধ করার প্রাইভেট ডিএনএস ও ব্রাউজার সেটিংস",
     "সোশ্যাল মিডিয়ায় প্রিয় মানুষের কণ্ঠ ও ছবি এআই দিয়ে নকল করে আবেগকে কাজে লাগিয়ে পরিবারের কাছ থেকে অর্থ হাতিয়ে নেওয়ার সাইবার ফাঁদ",
     "একটি ছবি বা ফাইল ডিলিট না করেও ফোনের ফুল হয়ে যাওয়া স্টোরেজ বা মেমোরি ১০ থেকে ১৫ জিবি পর্যন্ত খালি করার ৩টি গোপন ট্রিকস",
-
-    # ২১-৪০
     "স্মার্টফোনের লক স্ক্রিনে এআই ভয়েস অ্যাসিস্ট্যান্ট চালু থাকলে কীভাবে চোর ফোন আনলক না করেই ওটিপি ও মেসেজ পড়ে ফেলতে পারে",
     "পুরাতন বা সেকেন্ড হ্যান্ড ফোন কেনার আগে ডিসপ্লে, ব্যাটারি ও সেন্সর আসল না নকল তা ১ মিনিটে চেক করার ৩টি সিক্রেট কোড",
     "এআই চ্যাটবট বা ওয়েবসাইটে নিজের অফিসের বা ব্যক্তিগত ডকুমেন্ট ও ছবি দিলে সেগুলো কীভাবে ডার্ক ওয়েবে ফাঁস হয়ে যায়",
@@ -63,8 +130,6 @@ TOPICS_100 = [
     "অপরিচিত নাম্বার থেকে আসা স্প্যাম কল ও রোবটিক প্রমোশনাল কল অটোমেটিক ব্লক করার অ্যান্ড্রয়েড সেটিংস",
     "এআই দিয়ে ভুয়া চাকরির নিয়োগপত্র ও ওয়েবসাইট বানিয়ে রেজিস্ট্রেশন ফি এর নামে শিক্ষিত তরুণদের কাছ থেকে টাকা হাতিয়ে নেওয়া",
     "ফোনের পাওয়ার বাটন নষ্ট হয়ে গেলে বা কাজ না করলে স্ক্রিনে ডাবল ট্যাপ করে ফোন অন-অফ করার সহজ সেটিংস",
-
-    # ৪১-৬০
     "টেলিগ্রাম বা হোয়াটসঅ্যাপে এআই ট্রেডিং বটের লোভ দেখিয়ে প্রথমে অল্প লাভ দিয়ে পরে লাখ টাকা আত্মসাৎ করার ফাঁদ",
     "আপনার ফোনের ক্যামেরা দিয়ে তোলা প্রতিটি ছবির ভেতরে আপনার বাসার সঠিক জিপিএস লোকেশন লুকানো থাকে, তা বন্ধ করার নিয়ম",
     "এআই ভয়েস ক্লোনিং থেকে নিজের পরিবারকে বাঁচাতে পরিবারের সবার মধ্যে একটি গোপন ফ্যামিলি কোডওয়ার্ড সেট করার কৌশল",
@@ -85,8 +150,6 @@ TOPICS_100 = [
     "পুরাতন ফোন বিক্রি করার আগে সাধারণ ফ্যাক্টরি রিসেট করলেও কীভাবে ডেটা রিকভারি অ্যাপ দিয়ে আপনার ছবি ফিরিয়ে আনা যায় ও তার সমাধান",
     "এআই স্মার্ট গ্লাস বা গোপন পেন ক্যামেরার সাহায্যে জনসমাগমে আপনার ফোনের পিন ও পাসওয়ার্ড দূর থেকে রেকর্ড করে ফেলার ঝুঁকি",
     "ফোনের র‍্যাম কম থাকলে ইন্টারনাল স্টোরেজ ব্যবহার করে ভার্চুয়াল র‍্যাম বাড়িয়ে গেম ও অ্যাপ ফাস্ট করার সেটিংস",
-
-    # ৬১-৮০
     "এআই ভয়েস বট দিয়ে একসাথে হাজার হাজার নাম্বারে মিসড কল বা ওয়ান-রিং কল দিয়ে কলব্যাক করিয়ে ফোনের ব্যালেন্স কেটে নেওয়ার ফাঁদ",
     "আপনার নাম্বার দিয়ে খোলা হোয়াটসঅ্যাপ অন্য কেউ নিজের ফোনে লিংকড ডিভাইস হিসেবে লুকিয়ে চালাচ্ছে কি না তা চেক করার নিয়ম",
     "ফেসবুক রিলস বা টিকটকে এআই দিয়ে তৈরি ভুয়া ইসলামিক বা মানবিক সাহায্যের ভিডিও দেখিয়ে প্রতারক চক্রের টাকা সংগ্রহ",
@@ -107,8 +170,6 @@ TOPICS_100 = [
     "ফোনের ক্যামেরা লেন্সের ভেতরে ময়লা না থাকলেও ছবি ঘোলা আসার মূল কারণ এবং ক্যামেরা ক্যাশ ও সেটিংস রিসেট করার নিয়ম",
     "বিনামূল্যে প্রিমিয়াম অ্যাপ বা মুভি ডাউনলোডের নামে এআই জেনারেটেড ম্যালওয়্যার ও ক্রিপ্টো মাইনার আপনার ফোনে ইনস্টল হয়ে যাওয়া",
     "এক ফোন থেকে অন্য ফোনে ইন্টারনেট ছাড়াই কয়েক সেকেন্ডে বড় ভিডিও ও ফাইল পাঠানোর কুইক শেয়ার সেটিংস",
-
-    # ৮১-১০০
     "এআই দিয়ে ভুয়া খবরের পোর্টাল ও টিভি চ্যানেলের লোগো বসিয়ে ডিপফেক নিউজ তৈরি করে সাধারণ মানুষকে বিভ্রান্ত ও প্রতারিত করা",
     "আপনার জাতীয় পরিচয়পত্র দিয়ে কয়টি সিম তোলা হয়েছে এবং অপরিচিত কেউ আপনার নামে সিম চালালে তা বন্ধ করার সরকারি কোড",
     "অনলাইন শপিংয়ে ক্যাশ অন ডেলিভারির পরও কিউআর কোড স্ক্যান করার নামে এআই ফিশিং পেইজে নিয়ে বিকাশ একাউন্ট খালি করা",
@@ -135,89 +196,127 @@ def load_history():
     if os.path.exists(HISTORY_FILE):
         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
-            if "last_index" not in data:
-                data["last_index"] = -1
+            if "used_indices" not in data:
+                # আগে ব্যবহৃত ইনডেক্সগুলো রিকভার করা যাতে কখনো রিপিট না হয়
+                last_idx = data.get("last_index", -1)
+                data["used_indices"] = list(range(last_idx + 1)) if last_idx >= 0 else []
             return data
-    return {"used_topics": [], "last_index": -1}
+    return {"used_topics": [], "used_indices": [], "last_index": -1}
 
 def save_history(history):
-    history["used_topics"] = history["used_topics"][-200:]
+    history["used_topics"] = history["used_topics"][-300:]
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(history, f, ensure_ascii=False, indent=2)
 
-# ================= SOUND EFFECTS GENERATOR (WHOOSH, POP, CLICK, ALERT) =================
+# ================= 6 DISTINCT SOUND EFFECTS GENERATOR =================
 def generate_sfx_files():
     sr = 44100
     
-    # 1. WHOOSH SFX (সিন ট্রানজিশন সাউন্ড)
+    # 1. WHOOSH SFX (স্লাইড ট্রানজিশন সাউন্ড)
     with wave.open("sfx_whoosh.wav", "w") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         frames = bytearray()
-        dur = 0.32
+        dur = 0.28
         for i in range(int(sr * dur)):
             t = i / sr
-            env = math.sin(math.pi * t / dur) ** 1.5
-            freq = 140 + 480 * (t / dur)
-            val = env * (0.45 * math.sin(2 * math.pi * freq * t) + 0.25 * math.sin(2 * math.pi * (freq * 1.7) * t))
-            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 14000)))
+            env = math.sin(math.pi * t / dur) ** 1.6
+            freq = 160 + 520 * (t / dur)
+            val = env * (0.4 * math.sin(2 * math.pi * freq * t) + 0.2 * math.sin(2 * math.pi * (freq * 1.6) * t))
+            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 11000)))
         wf.writeframes(frames)
 
-    # 2. POP SFX (কার্ড ও পপ-আপ ভেসে ওঠার সাউন্ড)
+    # 2. SOFT POP SFX (কার্ড ভেসে ওঠার সাউন্ড)
     with wave.open("sfx_pop.wav", "w") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         frames = bytearray()
-        dur = 0.09
+        dur = 0.08
         for i in range(int(sr * dur)):
             t = i / sr
-            env = math.exp(-35 * t)
-            freq = 320 + 550 * (t / dur)
+            env = math.exp(-38 * t)
+            freq = 360 + 580 * (t / dur)
             val = env * math.sin(2 * math.pi * freq * t)
-            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 16000)))
+            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 12000)))
         wf.writeframes(frames)
 
-    # 3. CLICK / TOGGLE SFX (সাদা কার্সার দিয়ে বাটন চাপার ও সুইচ অন করার সাউন্ড)
+    # 3. CRISP CLICK SFX (বাটন চাপার সাউন্ড)
     with wave.open("sfx_click.wav", "w") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         frames = bytearray()
-        dur = 0.07
+        dur = 0.06
         for i in range(int(sr * dur)):
             t = i / sr
-            env = math.exp(-55 * t)
-            val = env * (0.6 * math.sin(2 * math.pi * 1150 * t) + 0.4 * math.sin(2 * math.pi * 2400 * t))
-            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 18000)))
+            env = math.exp(-60 * t)
+            val = env * (0.6 * math.sin(2 * math.pi * 1250 * t) + 0.4 * math.sin(2 * math.pi * 2600 * t))
+            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 13000)))
         wf.writeframes(frames)
 
-    # 4. ALERT / STAMP SFX (লাল স্ট্যাম্প বা ওয়ার্নিং পড়ার সাউন্ড)
-    with wave.open("sfx_alert.wav", "w") as wf:
+    # 4. CHIME / DING SFX (সুইচ অন বা সাকসেস সাউন্ড)
+    with wave.open("sfx_chime.wav", "w") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         frames = bytearray()
         dur = 0.35
         for i in range(int(sr * dur)):
             t = i / sr
-            env = math.exp(-10 * t)
-            val = env * (0.6 * math.sin(2 * math.pi * 95 * t) + 0.4 * math.sin(2 * math.pi * 190 * t))
-            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 20000)))
+            env = math.exp(-9 * t)
+            val = env * (0.6 * math.sin(2 * math.pi * 1046.5 * t) + 0.4 * math.sin(2 * math.pi * 1567.98 * t))
+            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 11500)))
+        wf.writeframes(frames)
+
+    # 5. DIGITAL BLIP SFX (স্টেপ হাইলাইট সাউন্ড)
+    with wave.open("sfx_blip.wav", "w") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
+        frames = bytearray()
+        dur = 0.09
+        for i in range(int(sr * dur)):
+            t = i / sr
+            env = math.exp(-30 * t)
+            freq = 660 if t < 0.045 else 880
+            val = env * math.sin(2 * math.pi * freq * t)
+            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 11000)))
+        wf.writeframes(frames)
+
+    # 6. ALERT / THUD SFX (স্ট্যাম্প বা ওয়ার্নিং সাউন্ড)
+    with wave.open("sfx_alert.wav", "w") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
+        frames = bytearray()
+        dur = 0.30
+        for i in range(int(sr * dur)):
+            t = i / sr
+            env = math.exp(-12 * t)
+            val = env * (0.65 * math.sin(2 * math.pi * 92 * t) + 0.35 * math.sin(2 * math.pi * 184 * t))
+            frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 14000)))
         wf.writeframes(frames)
 
 # ================= UNIVERSAL 10-SCENE DYNAMIC GENERATOR =================
 def generate_content(history):
     client = genai.Client(api_key=GEMINI_API_KEY)
-    next_idx = (history.get("last_index", -1) + 1) % len(TOPICS_100)
+    
+    used_indices = history.get("used_indices", [])
+    if len(used_indices) >= len(TOPICS_100):
+        used_indices = []
+
+    # যে টপিক আগে কখনো পোস্ট হয়নি সেটি সিলেক্ট করা
+    next_idx = 0
+    for i in range(len(TOPICS_100)):
+        if i not in used_indices:
+            next_idx = i
+            break
+
     selected_category = TOPICS_100[next_idx]
     used_topics = history.get("used_topics", [])
-    past_topics_str = ", ".join(used_topics[-30:]) if used_topics else "কোনোটিই না"
+    past_topics_str = ", ".join(used_topics[-40:]) if used_topics else "কোনোটিই না"
 
     prompt = f"""
     আজকের মূল বিষয়: "{selected_category}"।
-    আগের ব্যবহৃত পোস্ট: [{past_topics_str}]
+    আগের ব্যবহৃত পোস্ট (এগুলোর সাথে যেন একদমই না মেলে): [{past_topics_str}]
 
-    তোমার কাজ হলো যেকোনো টেক বা এআই সিকিউরিটি টপিকের ওপর প্রায় ২ মিনিটের একটি চরম তথ্যপূর্ণ, স্ট্যান্ডার্ড মোশন-ইনফোগ্রাফিক ভিডিওর জন্য ১০টি দৃশ্যের (10 scenes) ভিজ্যুয়াল ডেটা এবং প্রাণবন্ত ভয়েসওভার তৈরি করা।
+    তোমার কাজ হলো আজকের বিষয়ের ওপর প্রায় ২ মিনিটের একটি চরম তথ্যপূর্ণ, স্ট্যান্ডার্ড মোশন-ইনফোগ্রাফিক ভিডিওর জন্য ১০টি দৃশ্যের (10 scenes) ভিজ্যুয়াল ডেটা এবং প্রাণবন্ত ভয়েসওভার তৈরি করা।
 
     কঠোর নিয়মাবলি:
     ১. কোনো ভূমিকা ছাড়া সরাসরি দর্শকের সাথে কথা বলার মতো শক্তিশালী হুক দিয়ে শুরু করবে।
     ২. "এটা কি শুধুই... নাকি...?" ধরনের বাক্য বা এম-ড্যাশ (—) একদমই ব্যবহার করবে না।
     ৩. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ)। কিন্তু `scenes` এর ভেতরে কোথাও কোনো '/' চিহ্ন দেবে না।
-    ৪. টপিকটি যদি ক্যামেরা, ব্যাটারি, ইন্টারনেট বা ফোন হ্যাং নিয়ে হয়, তবে দৃশ্য ১ ও ২-এ সেই টপিক অনুযায়ী সমস্যা ও মিটারের নাম দেবে (যেমন: Video Quality, Battery Health, Speed Drop)। আর যদি প্রতারণা বা হ্যাকিং নিয়ে হয়, তবে বিকাশ/নগদ/পাসওয়ার্ড/কল ঝুঁকির নাম দেবে।
+    ৪. `narration` লেখার সময় বানান শতভাগ শুদ্ধ রাখবে (যেমন: 'অপশন' লিখবে, কখনোই 'অপোশন' লিখবে না)।
 
     অবশ্যই নিচের ১০টি দৃশ্যের কাঠামো মেনে JSON আউটপুট দেবে:
     {{
@@ -227,40 +326,39 @@ def generate_content(history):
         {{
           "layout": "hook_problem",
           "heading": "প্রথম দৃশ্যের আকর্ষণীয় হেডলাইন (৪-৬ শব্দের মধ্যে)",
-          "highlight_word": "হেডলাইনের যে শব্দ বা অংশ লাল রঙে হাইলাইট হবে",
+          "highlight_word": "হেডলাইনের যে শব্দটি হাইলাইট হবে",
           "theme_icon": "📞 বা 📸 বা 🔋 বা 🚀 বা 🔒 (টপিকের সাথে মানানসই ১টি ইমোজি)",
-          "phone_top_label": "Incoming call / Camera Mode / System Status",
-          "phone_main_title": "Unknown Caller / Blur Video / Battery Drain",
+          "phone_top_label": "Incoming Call / Camera Mode / System Alert",
+          "phone_main_title": "Unknown Caller / Low Quality / Battery Drain",
           "phone_sub_text": "+ *** *** **** বা ফোনের মূল সমস্যা সংক্ষেপে",
           "pop_cards": [
-            {{"tag": "সমস্যা ১ / প্রতারণার ধরন", "title": "প্রথম পপ-আপ কার্ডের মূল লেখা", "sub": "নিচের লাল সতর্কবার্তা বা লিংক"}},
-            {{"tag": "সমস্যা ২ / ক্ষতির ধরন", "title": "দ্বিতীয় পপ-আপ কার্ডের মূল লেখা", "sub": "নিচের লাল সতর্কবার্তা"}}
+            {{"tag": "সমস্যা ১ / সতর্কতা", "title": "প্রথম পপ-আপ কার্ডের মূল লেখা", "sub": "নিচের লাল সতর্কবার্তা"}},
+            {{"tag": "সমস্যা ২ / ঝুঁকি", "title": "দ্বিতীয় পপ-আপ কার্ডের মূল লেখা", "sub": "নিচের লাল সতর্কবার্তা"}}
           ],
           "pill_badge": "ভয়ংকর ফাঁদ! / আসল কারণ!",
-          "narration": "প্রথম দৃশ্যের প্রাণবন্ত ভয়েসওভার (২৫-৩৫ শব্দ, সব বাংলা উচ্চারণে, কোনো স্ল্যাশ ছাড়া)।"
+          "narration": "প্রথম দৃশ্যের প্রাণবন্ত ভয়েসওভার (২৫-৩৫ শব্দ, সব শুদ্ধ বাংলা উচ্চারণে, কোনো স্ল্যাশ ছাড়া)।"
         }},
         {{
           "layout": "impact_meter",
-          "heading": "ফলাফল বা ক্ষতির হেডলাইন (যেমন: কয়েক সেকেন্ডের মধ্যেই... বা যে কারণে ফোন নষ্ট হচ্ছে...)",
+          "heading": "ফলাফল বা ক্ষতির হেডলাইন",
           "highlight_word": "হাইলাইট শব্দ",
           "meters": [
-            {{"label": "১ম মিটারের নাম (যেমন: বিকাশ / Camera Quality)", "status": "ফাঁকা! / ঘোলা!"}},
+            {{"label": "১ম মিটারের নাম (যেমন: বিকাশ / Video Quality)", "status": "ফাঁকা! / ঘোলা!"}},
             {{"label": "২য় মিটারের নাম (যেমন: নগদ / Frame Rate)", "status": "ঝুঁকিতে! / ডাউন!"}},
             {{"label": "৩য় মিটারের নাম (যেমন: Bank Account / Battery)", "status": "হ্যাকড! / ড্রেইন!"}}
           ],
           "stamp_text": "একদম ফাঁকা! / মারাত্মক ক্ষতি!",
           "right_box_icon": "🕵️‍♂️ বা ⚠️ বা 📱",
-          "right_box_title": "ডান পাশের বক্সের নাম (যেমন: AI Hacker / Default Settings)",
+          "right_box_title": "ডান পাশের বক্সের নাম (যেমন: AI Hacker / Default Mode)",
           "narration": "দ্বিতীয় দৃশ্যের ভয়েসওভার (২৫-৩৫ শব্দ)।"
         }},
         {{
           "layout": "shield_intro",
           "heading": "ফোনের ভেতরেই ৩টি official settings",
           "highlight_word": "৩টি",
-          "center_icon": "🛡️ বা ⚙️ বা ✨",
           "left_tag": "বাম পাশের সমস্যা যা ব্লক হবে",
           "right_tag": "ডান পাশের সমস্যা যা দূর হবে",
-          "bottom_pill": "নিচের নীল ব্যাজের লেখা (যেমন: প্রতারক আর ধোঁকা দিতেই পারবে না / ফোন হবে সুপার ফাস্ট)",
+          "bottom_pill": "নিচের ব্যাজের লেখা (যেমন: প্রতারক আর ধোঁকা দিতেই পারবে না / ফোন হবে সুপার ফাস্ট)",
           "narration": "তৃতীয় দৃশ্যের ভয়েসওভার (২৫-৩৫ শব্দ)।"
         }},
         {{
@@ -332,8 +430,8 @@ def generate_content(history):
           "highlight_word": "আপনার ফোন",
           "phone_status_title": "ফোনের স্ট্যাটাস (যেমন: Protected / Optimized)",
           "phone_badge": "🚫 Action Blocked / ✨ 100% Smooth",
-          "status_pill_1": "ডান পাশের লাল বা নীল ব্যাজ ১",
-          "status_pill_2": "ডান পাশের নীল ব্যাজ ২",
+          "status_pill_1": "ডান পাশের ব্যাজ ১",
+          "status_pill_2": "ডান পাশের ব্যাজ ২",
           "narration": "নবম দৃশ্যের ভয়েসওভার: ব্যস! এই তিনটি সেটিংস করার পর আপনার ফোন কীভাবে সম্পূর্ণ নিরাপদ বা স্মুথ হয়ে যাবে।"
         }},
         {{
@@ -374,11 +472,11 @@ def generate_content(history):
 
 # ================= NATURAL BANGLADESHI VOICE GENERATOR =================
 async def create_human_voice(text, output_file):
-    clean_text = text.replace("/", "").replace("*", "").strip()
+    # ভুল বানান সংশোধন (যেমন: অপোশন -> অপশন)
+    clean_text = text.replace("/", "").replace("*", "").replace("অপোশন", "অপশন").strip()
     raw_audio = f"raw_{output_file}"
     used_gemini_audio = False
 
-    # ১. আপনার একাউন্টে থাকা যেকোনো সচল Gemini TTS / Audio মডেল অটোমেটিক খুঁজে ন্যাচারাল ভয়েস তৈরি
     try:
         client = genai.Client(api_key=GEMINI_API_KEY)
         tts_models = []
@@ -395,7 +493,7 @@ async def create_human_voice(text, output_file):
 
         tts_prompt = (
             "Read the following Bengali script in a natural, engaging, warm Bangladeshi male voice, "
-            "exactly like a top-tier professional tech documentary narrator. Use natural pitch variation, "
+            "like a top-tier professional tech documentary narrator. Use natural pitch variation, "
             "clear articulation, and conversational pacing:\n\n"
             f"{clean_text}"
         )
@@ -428,7 +526,6 @@ async def create_human_voice(text, output_file):
     except Exception:
         pass
 
-    # ২. শূন্য রোবটিক ডিসটর্শনে (Natural Baritone Flow) প্রতি বাক্যাংশে স্বরের স্বাভাবিক ওঠানামা
     if not used_gemini_audio:
         clauses = [c.strip() for c in re.split(r'(?<=[।?!,])\s+', clean_text) if c.strip()]
         if not clauses:
@@ -437,13 +534,13 @@ async def create_human_voice(text, output_file):
         part_files = []
         for i, cl in enumerate(clauses):
             if "?" in cl or "!" in cl:
-                rate, pitch, vol = "+11%", "+1Hz", "+10%"
+                rate, pitch, vol = "+12%", "+1Hz", "+12%"
             elif i == 0:
-                rate, pitch, vol = "+9%", "+0Hz", "+8%"
+                rate, pitch, vol = "+10%", "+0Hz", "+10%"
             elif i % 2 == 1:
-                rate, pitch, vol = "+5%", "-1Hz", "+5%"
+                rate, pitch, vol = "+6%", "-1Hz", "+8%"
             else:
-                rate, pitch, vol = "+8%", "+0Hz", "+6%"
+                rate, pitch, vol = "+9%", "+0Hz", "+10%"
 
             p_file = f"cl_{i}_{output_file}"
             comm = edge_tts.Communicate(cl, "bn-BD-PradeepNeural", pitch=pitch, rate=rate, volume=vol)
@@ -458,10 +555,10 @@ async def create_human_voice(text, output_file):
             "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", list_file, "-c", "copy", raw_audio
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    # স্টুডিও ব্রডকাস্ট ফিল্টার
+    # ভয়েসের লাউডনেস সবসময় ১০০% সমান ও স্পষ্ট রাখার স্টুডিও ফিল্টার
     subprocess.run([
         "ffmpeg", "-y", "-i", raw_audio,
-        "-af", "highpass=f=80,equalizer=f=150:width_type=h:width=100:g=2.5,equalizer=f=3500:width_type=h:width=1000:g=2,acompressor=threshold=-15dB:ratio=2.2:makeup=3dB",
+        "-af", "highpass=f=80,equalizer=f=150:width_type=h:width=100:g=3,equalizer=f=3500:width_type=h:width=1000:g=2.5,acompressor=threshold=-14dB:ratio=2.5:makeup=4dB,volume=1.6",
         output_file
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -473,194 +570,209 @@ def get_audio_duration(audio_file):
     except Exception:
         return 8.0
 
-# ================= UNIVERSAL DYNAMIC UI & MOTION BUILDER =================
+# ================= VIBRANT MULTI-THEME UI & 6-STAGE MOTION BUILDER =================
 def format_heading(text, hl):
     text = text.replace("/", "")
     hl = hl.replace("/", "")
     if hl and hl in text:
-        return text.replace(hl, f'<span class="red-hl">{hl}</span>')
+        return text.replace(hl, f'<span class="hl-word">{hl}</span>')
     words = text.split()
     if len(words) >= 2:
-        words[0] = f'<span class="red-hl">{words[0]}</span>'
+        words[0] = f'<span class="hl-word">{words[0]}</span>'
     return " ".join(words)
 
-def build_scene_frame_html(scene, step_stage):
+def build_scene_frame_html(scene, step_stage, theme):
+    """
+    step_stage = 0, 1, 2, 3, 4, 5 (৬-ধাপের স্মুথ মোশন, ফ্লোটিং অ্যানিমেশন ও উজ্জ্বল কালার থিম)
+    """
     layout = scene.get("layout", "step_guide")
     heading_html = format_heading(scene.get("heading", ""), scene.get("highlight_word", ""))
 
-    common_css = """
+    # প্রতি ফ্রেমে ব্যাকগ্রাউন্ড অরব ও এলিমেন্টের পজিশন পরিবর্তন (যাতে ভিডিও সবসময় সচল দেখায়)
+    orb_offset_x = step_stage * 28
+    orb_offset_y = (step_stage % 3) * 18
+    phone_float_y = -6 if (step_stage % 2 == 1) else 6
+    scale_active = 1.04 if (step_stage in [2, 4]) else 1.0
+
+    common_css = f"""
         @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@500;600;700&display=swap');
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
+        * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+        body {{
             width: 1920px; height: 1080px;
-            background: radial-gradient(circle at 25% 25%, #122147 0%, #091126 55%, #050914 100%);
+            background: {theme["bg"]};
             font-family: 'Hind Siliguri', 'Inter', 'Noto Sans Bengali', sans-serif;
             color: #ffffff; overflow: hidden; position: relative;
-            padding: 75px 100px;
-        }
-        .red-hl { color: #f43f5e; }
-        .top-title { font-size: 56px; font-weight: 700; line-height: 1.25; margin-bottom: 40px; letter-spacing: -0.5px; }
-        .badge-header {
-            display: inline-flex; align-items: center; gap: 22px;
-            background: rgba(15, 23, 42, 0.85); border: 2px solid #1e293b;
-            padding: 14px 36px 14px 16px; border-radius: 22px; margin-bottom: 45px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.45);
-        }
-        .badge-pill {
-            background: #2563eb; color: #fff; font-weight: 700; font-size: 32px;
-            padding: 8px 26px; border-radius: 14px;
-        }
-        .badge-text { font-size: 40px; font-weight: 700; color: #f8fafc; }
-        .phone-frame {
-            width: 470px; height: 830px; background: #080d1a;
-            border: 6px solid #1e293b; border-radius: 52px;
-            padding: 42px 28px; display: flex; flex-direction: column; gap: 20px;
-            box-shadow: 0 30px 70px rgba(0,0,0,0.75); position: relative;
-        }
-        .phone-red {
-            background: linear-gradient(180deg, #450a0a 0%, #1f060a 100%) !important;
-            border-color: #ef4444 !important;
-            box-shadow: 0 0 60px rgba(239, 68, 68, 0.35) !important;
-        }
-        .glass-card {
-            background: rgba(17, 25, 45, 0.88); border: 2px solid rgba(51, 65, 85, 0.8);
-            border-radius: 24px; padding: 26px 32px;
-            box-shadow: 0 18px 40px rgba(0,0,0,0.45);
-        }
-        .hidden { opacity: 0; transform: translateY(20px); }
-        .visible { opacity: 1; transform: translateY(0); }
-        .cursor-ring {
-            width: 58px; height: 58px; border-radius: 50%;
-            background: rgba(255, 255, 255, 0.35); border: 4px solid #ffffff;
-            box-shadow: 0 0 25px rgba(255,255,255,0.9);
-            display: inline-block; position: relative;
-        }
-        .toggle-switch {
-            width: 78px; height: 42px; background: #334155; border-radius: 30px;
-            padding: 5px; display: flex; align-items: center;
-        }
-        .toggle-switch.on { background: #3b82f6; justify-content: flex-end; }
-        .toggle-knob { width: 32px; height: 32px; background: #fff; border-radius: 50%; }
+            padding: 70px 100px;
+        }}
+        .bg-orb-1 {{
+            position: absolute; width: 650px; height: 650px; border-radius: 50%;
+            background: {theme["glow"]}; filter: blur(130px); opacity: 0.45;
+            top: {-120 + orb_offset_y}px; right: {-100 + orb_offset_x}px; z-index: 0;
+        }}
+        .bg-orb-2 {{
+            position: absolute; width: 550px; height: 550px; border-radius: 50%;
+            background: {theme["primary"]}; filter: blur(150px); opacity: 0.25;
+            bottom: {-150 - orb_offset_y}px; left: {80 + orb_offset_x}px; z-index: 0;
+        }}
+        .content-wrap {{ position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }}
+        .hl-word {{ color: {theme["hl_color"]}; text-shadow: 0 0 25px rgba(250, 204, 21, 0.45); }}
+        .top-title {{ font-size: 58px; font-weight: 700; line-height: 1.25; margin-bottom: 30px; letter-spacing: -0.5px; text-shadow: 0 6px 20px rgba(0,0,0,0.5); }}
+        .badge-header {{
+            display: inline-flex; align-items: center; gap: 24px;
+            background: {theme["card_bg"]}; border: 3px solid {theme["card_border"]};
+            padding: 14px 38px 14px 18px; border-radius: 24px; margin-bottom: 35px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5), 0 0 25px {theme["glow"]};
+            align-self: flex-start;
+        }}
+        .badge-pill {{
+            background: {theme["btn_bg"]}; color: #fff; font-weight: 700; font-size: 32px;
+            padding: 10px 28px; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+        }}
+        .badge-text {{ font-size: 42px; font-weight: 700; color: #ffffff; }}
+        .phone-frame {{
+            width: 480px; height: 810px; background: rgba(8, 13, 26, 0.94);
+            border: 6px solid {theme["card_border"]}; border-radius: 54px;
+            padding: 40px 28px; display: flex; flex-direction: column; gap: 20px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.8), 0 0 40px {theme["glow"]};
+            position: relative; transform: translateY({phone_float_y}px);
+        }}
+        .glass-card {{
+            background: {theme["card_bg"]}; border: 2.5px solid {theme["card_border"]};
+            border-radius: 26px; padding: 26px 34px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.5), 0 0 25px rgba(255,255,255,0.06);
+        }}
+        .hidden {{ opacity: 0; transform: translateY(30px) scale(0.92); }}
+        .visible {{ opacity: 1; transform: translateY(0) scale(1.0); }}
+        .pop-scale {{ opacity: 1; transform: scale({scale_active}); }}
+        .cursor-ring {{
+            width: 62px; height: 62px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4); border: 4px solid #ffffff;
+            box-shadow: 0 0 30px #ffffff, 0 0 60px {theme["primary"]};
+            display: inline-flex; align-items: center; justify-content: center;
+        }}
+        .toggle-switch {{
+            width: 82px; height: 44px; background: #334155; border-radius: 30px;
+            padding: 5px; display: flex; align-items: center; border: 2px solid rgba(255,255,255,0.2);
+        }}
+        .toggle-switch.on {{ background: {theme["btn_bg"]}; justify-content: flex-end; box-shadow: 0 0 20px {theme["glow"]}; }}
+        .toggle-knob {{ width: 32px; height: 32px; background: #fff; border-radius: 50%; }}
     """
 
     body_html = ""
 
-    # SCENE 1: UNIVERSAL HOOK PROBLEM + POPUP CARDS
     if layout == "hook_problem":
-        c1_vis = "visible" if step_stage >= 1 else "hidden"
-        c2_vis = "visible" if step_stage >= 2 else "hidden"
-        p_vis = "visible" if step_stage >= 3 else "hidden"
+        c1_vis = "pop-scale" if step_stage >= 1 else "hidden"
+        c2_vis = "pop-scale" if step_stage >= 3 else "hidden"
+        p_vis = "pop-scale" if step_stage >= 4 else "hidden"
         cards = scene.get("pop_cards", [{"tag": "Alert", "title": "জরুরি সতর্কতা", "sub": "এখনই চেক করুন"}] * 2)
         while len(cards) < 2:
             cards.append({"tag": "System", "title": "গোপন সেটিংস", "sub": "অফ করা আছে"})
 
         body_html = f"""
         <div class="top-title">{heading_html}</div>
-        <div style="display:flex; align-items:center; gap:90px;">
-            <div class="phone-frame" style="height:760px; justify-content:space-between; align-items:center; text-align:center; padding:55px 30px;">
-                <div style="color:#94a3b8; font-size:26px;">{scene.get("phone_top_label", "System Status").replace('/', '')}</div>
-                <div style="width:155px; height:155px; border-radius:50%; background:rgba(30,41,59,0.6); border:3px solid #3b82f6; display:flex; align-items:center; justify-content:center; font-size:74px; box-shadow:0 0 40px rgba(59,130,246,0.3);">
+        <div style="display:flex; align-items:center; gap:90px; flex:1;">
+            <div class="phone-frame" style="height:760px; justify-content:space-between; align-items:center; text-align:center; padding:50px 30px;">
+                <div style="color:#cbd5e1; font-size:26px; font-weight:600;">{scene.get("phone_top_label", "System Status").replace('/', '')}</div>
+                <div style="width:160px; height:160px; border-radius:50%; background:rgba(255,255,255,0.08); border:4px solid {theme["primary"]}; display:flex; align-items:center; justify-content:center; font-size:78px; box-shadow:0 0 45px {theme["glow"]}; transform:scale({scale_active});">
                     {scene.get("theme_icon", "📱")}
                 </div>
                 <div>
                     <div style="font-size:38px; font-weight:700; margin-bottom:10px;">{scene.get("phone_main_title", "Alert").replace('/', '')}</div>
-                    <div style="color:#64748b; font-size:26px;">{scene.get("phone_sub_text", "Check Settings").replace('/', '')}</div>
+                    <div style="color:#94a3b8; font-size:26px;">{scene.get("phone_sub_text", "Check Settings").replace('/', '')}</div>
                 </div>
                 <div style="display:flex; justify-content:space-around; width:100%; padding:0 25px;">
-                    <div style="width:84px; height:84px; border-radius:50%; background:#ef4444; display:flex; align-items:center; justify-content:center; font-size:34px;">✕</div>
-                    <div style="width:84px; height:84px; border-radius:50%; background:#2563eb; display:flex; align-items:center; justify-content:center; font-size:34px;">✓</div>
+                    <div style="width:86px; height:86px; border-radius:50%; background:#ef4444; display:flex; align-items:center; justify-content:center; font-size:36px; box-shadow:0 0 25px rgba(239,68,68,0.6);">✕</div>
+                    <div style="width:86px; height:86px; border-radius:50%; background:{theme["btn_bg"]}; display:flex; align-items:center; justify-content:center; font-size:36px; box-shadow:0 0 25px {theme["glow"]};">✓</div>
                 </div>
             </div>
-            <div style="display:flex; flex-direction:column; gap:35px; flex:1;">
-                <div class="glass-card {c1_vis}" style="max-width:720px;">
-                    <div style="color:#94a3b8; font-size:26px; margin-bottom:10px;">⚡ {cards[0].get('tag','').replace('/', '')}</div>
-                    <div style="font-size:36px; font-weight:700; margin-bottom:10px;">{cards[0].get('title','').replace('/', '')}</div>
-                    <div style="color:#f43f5e; font-size:30px; font-weight:600;">{cards[0].get('sub','').replace('/', '')}</div>
+            <div style="display:flex; flex-direction:column; gap:32px; flex:1;">
+                <div class="glass-card {c1_vis}" style="max-width:740px;">
+                    <div style="color:{theme["primary"]}; font-size:27px; font-weight:700; margin-bottom:8px;">⚡ {cards[0].get('tag','').replace('/', '')}</div>
+                    <div style="font-size:37px; font-weight:700; margin-bottom:8px;">{cards[0].get('title','').replace('/', '')}</div>
+                    <div style="color:{theme["hl_color"]}; font-size:30px; font-weight:600;">{cards[0].get('sub','').replace('/', '')}</div>
                 </div>
-                <div class="glass-card {c2_vis}" style="max-width:720px;">
-                    <div style="color:#94a3b8; font-size:26px; margin-bottom:10px;">🔔 {cards[1].get('tag','').replace('/', '')}</div>
-                    <div style="font-size:36px; font-weight:700; margin-bottom:10px;">{cards[1].get('title','').replace('/', '')}</div>
-                    <div style="color:#f43f5e; font-size:30px; font-weight:600;">{cards[1].get('sub','').replace('/', '')}</div>
+                <div class="glass-card {c2_vis}" style="max-width:740px;">
+                    <div style="color:{theme["primary"]}; font-size:27px; font-weight:700; margin-bottom:8px;">🔔 {cards[1].get('tag','').replace('/', '')}</div>
+                    <div style="font-size:37px; font-weight:700; margin-bottom:8px;">{cards[1].get('title','').replace('/', '')}</div>
+                    <div style="color:{theme["hl_color"]}; font-size:30px; font-weight:600;">{cards[1].get('sub','').replace('/', '')}</div>
                 </div>
-                <div class="{p_vis}" style="align-self:flex-end; margin-right:100px; background:#e11d48; padding:16px 42px; border-radius:40px; font-size:36px; font-weight:700; box-shadow:0 10px 30px rgba(225,29,72,0.5);">
-                    {scene.get("pill_badge", "জরুরি সতর্কতা!").replace('/', '')}
+                <div class="{p_vis}" style="align-self:flex-end; margin-right:100px; background:linear-gradient(90deg, #e11d48, #f43f5e); padding:18px 46px; border-radius:45px; font-size:36px; font-weight:700; box-shadow:0 12px 35px rgba(244,63,94,0.65);">
+                    ⚠️ {scene.get("pill_badge", "জরুরি সতর্কতা!").replace('/', '')}
                 </div>
             </div>
         </div>
         """
 
-    # SCENE 2: UNIVERSAL IMPACT METERS + STAMP
     elif layout == "impact_meter":
         meters = scene.get("meters", [
             {"label": "Security / Quality", "status": "ঝুঁকিতে!"},
             {"label": "Performance", "status": "ডাউন!"},
             {"label": "Privacy / Battery", "status": "ফাঁকা!"}
         ])
-        drained = step_stage >= 2
-        stamp_vis = "visible" if step_stage >= 3 else "hidden"
+        drained = step_stage >= 3
+        stamp_vis = "pop-scale" if step_stage >= 4 else "hidden"
         m_html = ""
         for idx, m in enumerate(meters[:3]):
             if step_stage == 0 and idx > 0:
                 continue
-            bar_w = "12%" if drained else "85%"
-            bar_col = "#f43f5e" if drained else "#3b82f6"
-            st_txt = f'<span style="color:#f43f5e; font-weight:700;">{m.get("status", "ডাউন!").replace("/", "")}</span>' if drained else '<span style="color:#94a3b8;">Normal</span>'
-            border_col = "rgba(244,63,94,0.6)" if drained else "rgba(51,65,85,0.8)"
+            if step_stage == 1 and idx > 1:
+                continue
+            bar_w = "14%" if drained else "88%"
+            bar_col = "#ff2a5f" if drained else theme["primary"]
+            st_txt = f'<span style="color:{theme["hl_color"]}; font-weight:700;">{m.get("status", "ডাউন!").replace("/", "")}</span>' if drained else '<span style="color:#cbd5e1;">Active</span>'
             m_html += f"""
-            <div class="glass-card" style="width:540px; border-color:{border_col}; padding:22px 30px;">
-                <div style="display:flex; justify-content:space-between; font-size:34px; font-weight:700; margin-bottom:14px;">
+            <div class="glass-card" style="width:560px; padding:22px 32px; transform:scale({scale_active if idx == step_stage else 1.0});">
+                <div style="display:flex; justify-content:space-between; font-size:35px; font-weight:700; margin-bottom:14px;">
                     <span>{m.get("label", "Status").replace("/", "")}</span>{st_txt}
                 </div>
-                <div style="width:100%; height:14px; background:#1e293b; border-radius:10px; overflow:hidden;">
-                    <div style="width:{bar_w}; height:100%; background:{bar_col}; border-radius:10px;"></div>
+                <div style="width:100%; height:16px; background:rgba(0,0,0,0.45); border-radius:10px; overflow:hidden;">
+                    <div style="width:{bar_w}; height:100%; background:{bar_col}; border-radius:10px; box-shadow:0 0 15px {bar_col};"></div>
                 </div>
             </div>
             """
 
         body_html = f"""
         <div class="top-title">{heading_html}</div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:30px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex:1;">
             <div style="display:flex; flex-direction:column; gap:24px;">
                 {m_html}
-                <div class="{stamp_vis}" style="margin-top:20px; border:6px solid #e11d48; color:#f43f5e; font-size:60px; font-weight:700; padding:12px 45px; border-radius:20px; display:inline-block; transform:rotate(-4deg); box-shadow:0 0 35px rgba(225,29,72,0.4); text-align:center;">
+                <div class="{stamp_vis}" style="margin-top:16px; background:rgba(225,29,72,0.2); border:5px solid #ff2a5f; color:#ffffff; font-size:56px; font-weight:700; padding:12px 45px; border-radius:22px; display:inline-block; transform:rotate(-3deg); box-shadow:0 0 40px rgba(255,42,95,0.6); text-align:center;">
                     {scene.get("stamp_text", "মারাত্মক ঝুঁকি!").replace('/', '')}
                 </div>
             </div>
-            <svg width="420" height="200" style="position:absolute; left:660px; top:430px;">
-                <line x1="0" y1="40" x2="390" y2="110" stroke="#f43f5e" stroke-width="6" stroke-dasharray="16,12"/>
-                <circle cx="390" cy="110" r="12" fill="#f43f5e"/>
+            <svg width="380" height="200" style="position:absolute; left:640px; top:420px;">
+                <line x1="0" y1="50" x2="350" y2="110" stroke="{theme["hl_color"]}" stroke-width="7" stroke-dasharray="18,12"/>
+                <circle cx="350" cy="110" r="14" fill="{theme["hl_color"]}"/>
             </svg>
-            <div class="glass-card" style="width:460px; height:420px; margin-right:60px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:25px; border-color:#ef4444; box-shadow:0 0 50px rgba(239,68,68,0.25);">
-                <div style="font-size:110px;">{scene.get("right_box_icon", "⚠️")}</div>
-                <div style="font-size:38px; font-weight:700; color:#fca5a5; text-align:center;">{scene.get("right_box_title", "System Risk").replace('/', '')}</div>
+            <div class="glass-card" style="width:480px; height:430px; margin-right:50px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:25px; border-color:{theme["hl_color"]}; box-shadow:0 0 55px {theme["glow"]}; transform:scale({scale_active});">
+                <div style="font-size:115px;">{scene.get("right_box_icon", "⚠️")}</div>
+                <div style="font-size:40px; font-weight:700; color:#ffffff; text-align:center;">{scene.get("right_box_title", "System Risk").replace('/', '')}</div>
             </div>
         </div>
         """
 
-    # SCENE 3: SHIELD / SOLUTION INTRO
     elif layout == "shield_intro":
-        d_vis = "visible" if step_stage >= 1 else "hidden"
-        chk_vis = "visible" if step_stage >= 2 else "hidden"
-        b_vis = "visible" if step_stage >= 3 else "hidden"
+        d_vis = "pop-scale" if step_stage >= 1 else "hidden"
+        chk_vis = "pop-scale" if step_stage >= 3 else "hidden"
+        b_vis = "pop-scale" if step_stage >= 4 else "hidden"
         body_html = f"""
         <div class="top-title" style="text-align:center;">{heading_html}</div>
-        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:720px; position:relative;">
-            <div class="{d_vis}" style="position:absolute; left:150px; top:260px; background:rgba(153,27,27,0.45); border:2px solid #ef4444; padding:16px 36px; border-radius:40px; font-size:32px; color:#fca5a5;">
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; position:relative;">
+            <div class="{d_vis}" style="position:absolute; left:120px; top:220px; background:rgba(225,29,72,0.35); border:3px solid #fb7185; padding:18px 38px; border-radius:45px; font-size:33px; font-weight:700; color:#fff; box-shadow:0 10px 30px rgba(225,29,72,0.4);">
                 ✕ {scene.get("left_tag", "Problem 1").replace('/', '')}
             </div>
-            <div class="{d_vis}" style="position:absolute; right:150px; top:300px; background:rgba(153,27,27,0.45); border:2px solid #ef4444; padding:16px 36px; border-radius:40px; font-size:32px; color:#fca5a5;">
+            <div class="{d_vis}" style="position:absolute; right:120px; top:260px; background:rgba(225,29,72,0.35); border:3px solid #fb7185; padding:18px 38px; border-radius:45px; font-size:33px; font-weight:700; color:#fff; box-shadow:0 10px 30px rgba(225,29,72,0.4);">
                 ✕ {scene.get("right_tag", "Problem 2").replace('/', '')}
             </div>
-            <div style="width:290px; height:340px; background:linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); clip-path:polygon(50% 0%, 100% 20%, 100% 65%, 50% 100%, 0% 65%, 0% 20%); display:flex; align-items:center; justify-content:center; box-shadow:0 0 80px rgba(59,130,246,0.6);">
-                <span class="{chk_vis}" style="font-size:120px; color:#fff; font-weight:700;">✓</span>
+            <div style="width:300px; height:350px; background:{theme["btn_bg"]}; clip-path:polygon(50% 0%, 100% 20%, 100% 65%, 50% 100%, 0% 65%, 0% 20%); display:flex; align-items:center; justify-content:center; box-shadow:0 0 90px {theme["glow"]}; transform:scale({scale_active});">
+                <span class="{chk_vis}" style="font-size:135px; color:#fff; font-weight:700;">✓</span>
             </div>
-            <div class="{b_vis}" style="margin-top:65px; background:#2563eb; padding:18px 55px; border-radius:50px; font-size:36px; font-weight:700; box-shadow:0 15px 40px rgba(37,99,235,0.5);">
-                {scene.get("bottom_pill", "১০০% কার্যকর সমাধান").replace('/', '')}
+            <div class="{b_vis}" style="margin-top:55px; background:{theme["btn_bg"]}; border:3px solid #ffffff; padding:20px 60px; border-radius:50px; font-size:38px; font-weight:700; box-shadow:0 15px 45px {theme["glow"]};">
+                ✨ {scene.get("bottom_pill", "১০০% কার্যকর সমাধান").replace('/', '')}
             </div>
         </div>
         """
 
-    # SCENE 4, 6, 8: STEP-BY-STEP PHONE GUIDE WITH TOUCH CURSOR
     elif layout == "step_guide":
         steps = scene.get("steps_left", ["Settings এ যান", "মেনু ওপেন করুন", "অন করুন"])
         items = scene.get("phone_items", ["Option 1", "Option 2", "Option 3"])
@@ -672,28 +784,28 @@ def build_scene_frame_html(scene, step_stage):
             if idx > step_stage:
                 continue
             is_curr = (idx == min(step_stage, len(steps) - 1))
-            box_style = "background:rgba(30,58,138,0.55); border:3px solid #3b82f6; color:#fff; font-weight:700; box-shadow:0 0 30px rgba(59,130,246,0.35);" if is_curr else "background:rgba(15,23,42,0.6); border:2px solid #1e293b; color:#94a3b8;"
+            box_style = f"background:{theme['btn_bg']}; border:3px solid #ffffff; color:#fff; font-weight:700; box-shadow:0 0 35px {theme['glow']}; transform:scale({scale_active});" if is_curr else f"background:{theme['card_bg']}; border:2px solid {theme['card_border']}; color:#e2e8f0;"
             icon = "👆" if is_curr else "✓"
             steps_html += f"""
-            <div style="padding:24px 34px; border-radius:22px; font-size:34px; display:flex; align-items:center; gap:20px; {box_style}">
-                <span style="background:#2563eb; color:#fff; width:44px; height:44px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:24px;">{icon}</span>
+            <div style="padding:24px 34px; border-radius:24px; font-size:35px; display:flex; align-items:center; gap:22px; {box_style}">
+                <span style="background:rgba(0,0,0,0.35); color:#fff; width:48px; height:48px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:26px;">{icon}</span>
                 <span>{st.replace('/', '')}</span>
             </div>
             """
 
         phone_items_html = ""
         for idx, it in enumerate(items[:4]):
-            is_target = (idx == t_idx and step_stage >= 2)
-            row_bg = "background:#1e3a8a; border:3px solid #60a5fa;" if is_target else "background:#111827; border:2px solid #1f2937;"
+            is_target = (idx == t_idx and step_stage >= 3)
+            row_bg = f"background:{theme['btn_bg']}; border:3px solid #ffffff; box-shadow:0 0 25px {theme['glow']}; transform:scale({scale_active});" if is_target else "background:rgba(255,255,255,0.06); border:2px solid rgba(255,255,255,0.15);"
             right_el = ""
             if act_type == "toggle":
-                on_cls = "on" if (idx == t_idx and step_stage >= 3) else ""
+                on_cls = "on" if (idx == t_idx and step_stage >= 4) else ""
                 right_el = f'<div class="toggle-switch {on_cls}"><div class="toggle-knob"></div></div>'
             elif is_target:
-                right_el = '<div class="cursor-ring"></div>'
+                right_el = '<div class="cursor-ring">👆</div>'
 
             phone_items_html += f"""
-            <div style="padding:26px 28px; border-radius:22px; font-size:31px; font-weight:600; display:flex; justify-content:space-between; align-items:center; {row_bg}">
+            <div style="padding:26px 28px; border-radius:22px; font-size:31px; font-weight:700; display:flex; justify-content:space-between; align-items:center; {row_bg}">
                 <span>{it.replace('/', '')}</span>
                 {right_el}
             </div>
@@ -704,14 +816,14 @@ def build_scene_frame_html(scene, step_stage):
             <span class="badge-pill">{scene.get("step_badge", "১ নম্বর").replace('/', '')}</span>
             <span class="badge-text">{scene.get("heading", "").replace('/', '')}</span>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:80px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:80px; flex:1;">
             <div style="flex:1; display:flex; flex-direction:column; gap:24px;">
                 {steps_html}
-                <div style="color:#64748b; font-size:26px; margin-top:15px;">ফোনভেদে menu এর নাম একটু আলাদা হতে পারে</div>
+                <div style="color:#cbd5e1; font-size:27px; margin-top:12px;">💡 ফোনভেদে menu এর নাম একটু আলাদা হতে পারে</div>
             </div>
-            <div class="phone-frame" style="width:520px; height:760px;">
-                <div style="font-size:36px; font-weight:700; padding-bottom:20px; border-bottom:2px solid #1e293b; display:flex; justify-content:space-between;">
-                    <span>{scene.get("phone_title", "Settings").replace('/', '')}</span>
+            <div class="phone-frame" style="width:520px; height:750px;">
+                <div style="font-size:36px; font-weight:700; padding-bottom:20px; border-bottom:2px solid rgba(255,255,255,0.15); display:flex; justify-content:space-between; color:{theme['hl_color']};">
+                    <span>📱 {scene.get("phone_title", "Settings").replace('/', '')}</span>
                     <span>⋮</span>
                 </div>
                 {phone_items_html}
@@ -719,37 +831,36 @@ def build_scene_frame_html(scene, step_stage):
         </div>
         """
 
-    # SCENE 5: DUAL TOGGLE ZOOM GUIDE
     elif layout == "toggle_guide":
         toggles = scene.get("toggles", ["Enable Option 1", "Enable Option 2"])
         while len(toggles) < 2:
             toggles.append("Enable Protection")
-        t1_on = "on" if step_stage >= 1 else ""
-        t2_on = "on" if step_stage >= 3 else ""
-        t2_vis = "visible" if step_stage >= 2 else "hidden"
+        t1_on = "on" if step_stage >= 2 else ""
+        t2_on = "on" if step_stage >= 4 else ""
+        t2_vis = "pop-scale" if step_stage >= 3 else "hidden"
 
         body_html = f"""
         <div style="display:flex; justify-content:space-between; align-items:center; height:100%; gap:80px;">
-            <div class="phone-frame" style="width:520px; height:820px;">
-                <div style="font-size:36px; font-weight:700; padding-bottom:20px; border-bottom:2px solid #1e293b;">
-                    {scene.get("phone_title", "Settings").replace('/', '')}
+            <div class="phone-frame" style="width:520px; height:810px;">
+                <div style="font-size:36px; font-weight:700; padding-bottom:20px; border-bottom:2px solid rgba(255,255,255,0.15); color:{theme['hl_color']};">
+                    ⚙️ {scene.get("phone_title", "Settings").replace('/', '')}
                 </div>
-                <div style="background:#111827; border:2px solid #1f2937; padding:26px; border-radius:22px; display:flex; justify-content:space-between; align-items:center; font-size:30px; font-weight:600;">
+                <div style="background:rgba(255,255,255,0.08); border:2px solid {theme['card_border']}; padding:26px; border-radius:22px; display:flex; justify-content:space-between; align-items:center; font-size:30px; font-weight:700;">
                     <span>{toggles[0].replace('/', '')}</span>
                     <div class="toggle-switch {t1_on}"><div class="toggle-knob"></div></div>
                 </div>
-                <div style="background:#111827; border:2px solid #1f2937; padding:26px; border-radius:22px; display:flex; justify-content:space-between; align-items:center; font-size:30px; font-weight:600;">
+                <div style="background:rgba(255,255,255,0.08); border:2px solid {theme['card_border']}; padding:26px; border-radius:22px; display:flex; justify-content:space-between; align-items:center; font-size:30px; font-weight:700;">
                     <span>{toggles[1].replace('/', '')}</span>
                     <div class="toggle-switch {t2_on}"><div class="toggle-knob"></div></div>
                 </div>
             </div>
             <div style="flex:1; display:flex; flex-direction:column; gap:35px;">
                 <div class="top-title" style="margin-bottom:10px;">{heading_html}</div>
-                <div class="glass-card" style="display:flex; justify-content:space-between; align-items:center; font-size:38px; font-weight:700; border-color:#3b82f6;">
+                <div class="glass-card" style="display:flex; justify-content:space-between; align-items:center; font-size:38px; font-weight:700; transform:scale({scale_active});">
                     <span>{toggles[0].replace('/', '')}</span>
                     <div class="toggle-switch {t1_on}" style="transform:scale(1.25);"><div class="toggle-knob"></div></div>
                 </div>
-                <div class="glass-card {t2_vis}" style="display:flex; justify-content:space-between; align-items:center; font-size:38px; font-weight:700; border-color:#3b82f6;">
+                <div class="glass-card {t2_vis}" style="display:flex; justify-content:space-between; align-items:center; font-size:38px; font-weight:700;">
                     <span>{toggles[1].replace('/', '')}</span>
                     <div class="toggle-switch {t2_on}" style="transform:scale(1.25);"><div class="toggle-knob"></div></div>
                 </div>
@@ -757,78 +868,74 @@ def build_scene_frame_html(scene, step_stage):
         </div>
         """
 
-    # SCENE 7: VISUAL PROOF / ACTION BLOCKED OR FEATURE ENABLED
     elif layout in ["visual_proof", "browser_warning"]:
         is_active = step_stage >= 2
-        bg_col = "linear-gradient(180deg, #1e3a8a 0%, #0f172a 100%)" if is_active else "#0f172a"
+        bg_col = theme["btn_bg"] if is_active else "rgba(15, 23, 42, 0.9)"
         if "⚠️" in scene.get("alert_icon", "⚠️") and is_active:
-            bg_col = "linear-gradient(180deg, #991b1b 0%, #450a0a 100%)"
-        border_col = "#3b82f6" if is_active else "#334155"
+            bg_col = "linear-gradient(135deg, #e11d48 0%, #881337 100%)"
         content_inside = f"""
-            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:420px; text-align:center;">
-                <div style="font-size:110px; margin-bottom:15px;">{scene.get("alert_icon", "⚠️")}</div>
-                <div style="font-size:56px; font-weight:700; margin-bottom:12px;">{scene.get("alert_title", "Feature Active").replace('/', '')}</div>
-                <div style="font-size:34px; color:#e2e8f0;">{scene.get("alert_sub", "সফলভাবে চালু হয়েছে").replace('/', '')}</div>
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:430px; text-align:center; transform:scale({scale_active});">
+                <div style="font-size:115px; margin-bottom:15px;">{scene.get("alert_icon", "🛡️")}</div>
+                <div style="font-size:58px; font-weight:700; margin-bottom:12px;">{scene.get("alert_title", "Feature Active").replace('/', '')}</div>
+                <div style="font-size:36px; color:#fef08a; font-weight:600;">{scene.get("alert_sub", "সফলভাবে চালু হয়েছে").replace('/', '')}</div>
             </div>
         """ if is_active else """
-            <div style="padding:45px; display:flex; flex-direction:column; gap:25px;">
-                <div style="width:45%; height:28px; background:#1e293b; border-radius:12px;"></div>
-                <div style="width:75%; height:28px; background:#1e293b; border-radius:12px;"></div>
-                <div style="width:60%; height:28px; background:#1e293b; border-radius:12px;"></div>
+            <div style="padding:55px; display:flex; flex-direction:column; gap:28px;">
+                <div style="width:50%; height:32px; background:rgba(255,255,255,0.12); border-radius:14px;"></div>
+                <div style="width:80%; height:32px; background:rgba(255,255,255,0.12); border-radius:14px;"></div>
+                <div style="width:65%; height:32px; background:rgba(255,255,255,0.12); border-radius:14px;"></div>
             </div>
         """
         body_html = f"""
         <div class="top-title">{heading_html}</div>
-        <div style="width:1450px; height:640px; margin:0 auto; background:{bg_col}; border:4px solid {border_col}; border-radius:28px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,0.75);">
-            <div style="background:#090d16; padding:22px 35px; display:flex; align-items:center; gap:30px; border-bottom:2px solid #1e293b;">
+        <div style="width:1480px; height:640px; margin:0 auto; background:{bg_col}; border:4px solid #ffffff; border-radius:32px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,0.8), 0 0 50px {theme['glow']};">
+            <div style="background:rgba(0,0,0,0.55); padding:22px 35px; display:flex; align-items:center; gap:30px; border-bottom:2px solid rgba(255,255,255,0.2);">
                 <div style="display:flex; gap:12px;">
-                    <div style="width:20px; height:20px; border-radius:50%; background:#ef4444;"></div>
-                    <div style="width:20px; height:20px; border-radius:50%; background:#f59e0b;"></div>
-                    <div style="width:20px; height:20px; border-radius:50%; background:#3b82f6;"></div>
+                    <div style="width:22px; height:22px; border-radius:50%; background:#ef4444;"></div>
+                    <div style="width:22px; height:22px; border-radius:50%; background:#f59e0b;"></div>
+                    <div style="width:22px; height:22px; border-radius:50%; background:#10b981;"></div>
                 </div>
-                <div style="background:#111827; padding:12px 30px; border-radius:14px; width:650px; font-size:28px; color:#38bdf8; font-weight:700;">
-                    ⚡ {scene.get("window_url", "System Status").replace('/', '')}
+                <div style="background:rgba(255,255,255,0.1); padding:12px 30px; border-radius:14px; width:700px; font-size:28px; color:{theme['hl_color']}; font-weight:700;">
+                    ⚡ {scene.get("window_url", "System Protection").replace('/', '')}
                 </div>
             </div>
             {content_inside}
         </div>
         """
 
-    # SCENE 9: FINAL RESULT SHOWCASE
     elif layout == "result_safe":
-        p1_vis = "visible" if step_stage >= 2 else "hidden"
-        p2_vis = "visible" if step_stage >= 3 else "hidden"
+        p1_vis = "pop-scale" if step_stage >= 2 else "hidden"
+        p2_vis = "pop-scale" if step_stage >= 4 else "hidden"
         body_html = f"""
         <div style="display:flex; justify-content:space-between; align-items:center; height:100%;">
             <div class="top-title" style="max-width:520px;">{heading_html}</div>
-            <div class="phone-frame" style="width:480px; height:820px; border-color:#3b82f6; align-items:center; justify-content:space-between; text-align:center; padding:55px 30px; box-shadow:0 0 60px rgba(59,130,246,0.35);">
-                <div style="font-size:26px; color:#93c5fd;">System Status</div>
-                <div style="width:155px; height:155px; border-radius:50%; border:4px solid #3b82f6; display:flex; align-items:center; justify-content:center; font-size:80px;">
+            <div class="phone-frame" style="width:490px; height:810px; align-items:center; justify-content:space-between; text-align:center; padding:55px 30px;">
+                <div style="font-size:28px; color:{theme['hl_color']}; font-weight:700;">System Protected</div>
+                <div style="width:165px; height:165px; border-radius:50%; background:{theme['btn_bg']}; border:4px solid #ffffff; display:flex; align-items:center; justify-content:center; font-size:84px; box-shadow:0 0 50px {theme['glow']}; transform:scale({scale_active});">
                     🛡️
                 </div>
                 <div>
-                    <div style="font-size:40px; font-weight:700; margin-bottom:14px;">{scene.get("phone_status_title", "100% Active").replace('/', '')}</div>
+                    <div style="font-size:42px; font-weight:700; margin-bottom:14px;">{scene.get("phone_status_title", "100% Active").replace('/', '')}</div>
                 </div>
-                <div class="{p2_vis}" style="background:#2563eb; color:#ffffff; padding:16px 35px; border-radius:18px; font-size:30px; font-weight:700; width:92%;">
+                <div class="{p1_vis}" style="background:{theme['btn_bg']}; border:2px solid #fff; color:#ffffff; padding:18px 35px; border-radius:20px; font-size:31px; font-weight:700; width:94%;">
                     {scene.get("phone_badge", "✓ সম্পূর্ণ নিরাপদ").replace('/', '')}
                 </div>
                 <div style="display:flex; justify-content:space-around; width:100%;">
-                    <div style="width:82px; height:82px; border-radius:50%; background:#1e293b; display:flex; align-items:center; justify-content:center; font-size:34px;">⚙️</div>
-                    <div style="width:82px; height:82px; border-radius:50%; background:#2563eb; display:flex; align-items:center; justify-content:center; font-size:34px;">✓</div>
+                    <div style="width:84px; height:84px; border-radius:50%; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; font-size:36px;">⚙️</div>
+                    <div style="width:84px; height:84px; border-radius:50%; background:{theme['btn_bg']}; display:flex; align-items:center; justify-content:center; font-size:36px;">✓</div>
                 </div>
             </div>
-            <div style="display:flex; flex-direction:column; gap:30px; width:460px;">
-                <div class="{p1_vis}" style="background:#e11d48; padding:20px 38px; border-radius:40px; font-size:32px; font-weight:700; text-align:center; box-shadow:0 12px 30px rgba(225,29,72,0.45);">
+            <div style="display:flex; flex-direction:column; gap:32px; width:470px;">
+                <div class="{p1_vis}" style="background:linear-gradient(90deg, #e11d48, #f43f5e); padding:22px 38px; border-radius:45px; font-size:33px; font-weight:700; text-align:center; box-shadow:0 12px 35px rgba(244,63,94,0.5);">
                     {scene.get("status_pill_1", "সমস্যা চিরতরে বন্ধ").replace('/', '')}
                 </div>
-                <div class="{p2_vis}" style="background:#2563eb; padding:20px 38px; border-radius:40px; font-size:32px; font-weight:700; text-align:center; box-shadow:0 12px 30px rgba(37,99,235,0.45);">
+                <div class="{p2_vis}" style="background:{theme['btn_bg']}; border:2px solid #fff; padding:22px 38px; border-radius:45px; font-size:33px; font-weight:700; text-align:center; box-shadow:0 12px 35px {theme['glow']};">
                     {scene.get("status_pill_2", "শতভাগ কার্যকর").replace('/', '')}
                 </div>
             </div>
         </div>
         """
 
-    # SCENE 10: OUTRO SUMMARY + COMMENT & SHARE CTA
     else:
         cards = scene.get("cards", ["Setting 1", "Setting 2", "Setting 3"])
         while len(cards) < 3:
@@ -837,111 +944,121 @@ def build_scene_frame_html(scene, step_stage):
         icons = ["1️⃣", "2️⃣", "3️⃣"]
         for i in range(3):
             c_html += f"""
-            <div class="glass-card" style="flex:1; text-align:center; padding:38px 25px;">
-                <div style="width:76px; height:76px; border-radius:50%; background:rgba(37,99,235,0.2); color:#3b82f6; font-size:38px; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">{icons[i]}</div>
-                <div style="font-size:32px; font-weight:700;">{cards[i].replace('/', '')}</div>
+            <div class="glass-card" style="flex:1; text-align:center; padding:38px 25px; transform:scale({scale_active if step_stage == i else 1.0});">
+                <div style="width:80px; height:80px; border-radius:50%; background:{theme['btn_bg']}; font-size:40px; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; box-shadow:0 0 25px {theme['glow']};">{icons[i]}</div>
+                <div style="font-size:33px; font-weight:700;">{cards[i].replace('/', '')}</div>
             </div>
             """
         q_html = format_heading(scene.get("question", "আপনার ফোনে এই settings চালু ছিল কি?"), scene.get("highlight_word", "settings"))
-        btn1_vis = "visible" if step_stage >= 1 else "hidden"
-        btn2_vis = "visible" if step_stage >= 2 else "hidden"
-        thx_vis = "visible" if step_stage >= 3 else "hidden"
+        btn1_vis = "pop-scale" if step_stage >= 2 else "hidden"
+        btn2_vis = "pop-scale" if step_stage >= 3 else "hidden"
+        thx_vis = "visible" if step_stage >= 4 else "hidden"
 
         body_html = f"""
-        <div style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; height:100%; padding:30px 0;">
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; height:100%; padding:25px 0;">
             <div style="display:flex; gap:35px; width:100%;">{c_html}</div>
-            <div style="font-size:58px; font-weight:700; text-align:center;">{q_html}</div>
+            <div style="font-size:60px; font-weight:700; text-align:center;">{q_html}</div>
             <div style="display:flex; gap:40px;">
-                <div class="glass-card {btn1_vis}" style="padding:20px 55px; border-radius:50px; font-size:36px; font-weight:700;">
+                <div class="glass-card {btn1_vis}" style="padding:22px 55px; border-radius:50px; font-size:36px; font-weight:700;">
                     💬 Comment এ জানান
                 </div>
-                <div class="{btn2_vis}" style="background:#2563eb; padding:20px 60px; border-radius:50px; font-size:36px; font-weight:700; box-shadow:0 15px 40px rgba(37,99,235,0.5);">
+                <div class="{btn2_vis}" style="background:{theme['btn_bg']}; border:3px solid #fff; padding:22px 60px; border-radius:50px; font-size:36px; font-weight:700; box-shadow:0 15px 40px {theme['glow']};">
                     🔗 Share করুন
                 </div>
             </div>
-            <div class="{thx_vis}" style="color:#94a3b8; font-size:34px; font-weight:600;">ধন্যবাদ</div>
+            <div class="{thx_vis}" style="color:{theme['hl_color']}; font-size:36px; font-weight:700;">ধন্যবাদ</div>
         </div>
         """
 
-    return f"<!DOCTYPE html><html><head><meta charset='UTF-8'><style>{common_css}</style></head><body>{body_html}</body></html>"
+    return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'><style>{common_css}</style></head>
+    <body><div class="bg-orb-1"></div><div class="bg-orb-2"></div><div class="content-wrap">{body_html}</div></body></html>"""
 
 def add_soft_bgm(voice_sfx_video, final_output):
     total_dur = get_audio_duration(voice_sfx_video)
     bgm_file = "soft_bgm.mp3"
     subprocess.run([
         "ffmpeg", "-y", "-f", "lavfi",
-        "-i", f"aevalsrc='0.10*sin(2*PI*110*t)*(0.6+0.4*sin(2*PI*0.2*t)) + 0.08*sin(2*PI*164.81*t) + 0.06*sin(2*PI*220*t)':s=44100:d={total_dur + 2}",
-        "-af", "lowpass=f=700,afade=t=in:ss=0:d=2", bgm_file
+        "-i", f"aevalsrc='0.08*sin(2*PI*110*t)*(0.6+0.4*sin(2*PI*0.2*t)) + 0.06*sin(2*PI*164.81*t) + 0.05*sin(2*PI*220*t)':s=44100:d={total_dur + 2}",
+        "-af", "lowpass=f=650,afade=t=in:ss=0:d=2", bgm_file
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+    # normalize=0 দেওয়া হয়েছে যাতে ব্যাকগ্রাউন্ড মিউজিকের কারণে ভয়েস কখনোই না কমে
     subprocess.run([
         "ffmpeg", "-y", "-i", voice_sfx_video, "-i", bgm_file,
-        "-filter_complex", "[0:a]volume=1.0[main];[1:a]volume=0.07[bgm];[main][bgm]amix=inputs=2:duration=first[aout]",
+        "-filter_complex", "[0:a]volume=1.0[main];[1:a]volume=0.05[bgm];[main][bgm]amix=inputs=2:duration=first:normalize=0[aout]",
         "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", final_output
     ], check=True)
 
-# ================= RENDER SCENES WITH SYNCHRONIZED MOTION SFX =================
-async def render_video_scenes(scenes):
+# ================= RENDER SCENES WITH ZERO-DUCKING SFX & 6-STAGE MOTION =================
+async def render_video_scenes(scenes, theme_idx):
     generate_sfx_files()
     segment_files = []
+    theme = COLOR_THEMES[theme_idx % len(COLOR_THEMES)]
+    print(f"আজকের ভিডিওর কালার থিম: {theme['name']}")
+
+    sfx_cycle = ["sfx_pop.wav", "sfx_blip.wav", "sfx_click.wav", "sfx_chime.wav", "sfx_alert.wav"]
 
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         page = await browser.new_page(viewport={"width": 1920, "height": 1080})
 
         for idx, scene in enumerate(scenes, 1):
-            print(f"রেন্ডার হচ্ছে অ্যানিমেটেড দৃশ্য {idx}/{len(scenes)} ({scene.get('layout')})...")
+            print(f"রেন্ডার হচ্ছে ৬-ধাপের মোশন দৃশ্য {idx}/{len(scenes)} ({scene.get('layout')})...")
             voice_file = f"voice_{idx}.mp3"
             await create_human_voice(scene["narration"], voice_file)
             dur = get_audio_duration(voice_file)
-            step_dur = max(dur / 4.0, 0.9)
+            step_dur = max(dur / 6.0, 0.65)
 
             imgs = []
-            for st in range(4):
+            for st in range(6):
                 html_path = f"temp_{idx}_{st}.html"
                 img_path = f"frame_{idx}_{st}.png"
                 with open(html_path, "w", encoding="utf-8") as f:
-                    f.write(build_scene_frame_html(scene, st))
+                    f.write(build_scene_frame_html(scene, st, theme))
                 await page.goto(f"file://{os.path.abspath(html_path)}", wait_until="networkidle")
                 await page.screenshot(path=img_path)
                 imgs.append(img_path)
 
             concat_txt = f"sub_{idx}.txt"
             with open(concat_txt, "w") as sf:
-                for st in range(4):
+                for st in range(6):
                     sf.write(f"file '{imgs[st]}'\nduration {step_dur:.3f}\n")
-                sf.write(f"file '{imgs[3]}'\n")
+                sf.write(f"file '{imgs[5]}'\n")
 
             raw_vid = f"raw_vid_{idx}.mp4"
             subprocess.run([
                 "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", concat_txt,
-                "-c:v", "libx264", "-r", "30", "-preset", "fast", "-crf", "21", "-pix_fmt", "yuv420p", raw_vid
+                "-c:v", "libx264", "-r", "30", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", raw_vid
             ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+            # প্রতি দৃশ্যে ৪-৫ রকমের ভিন্ন ভিন্ন সাউন্ড ইফেক্ট নির্বাচন (একঘেয়েমি দূর করতে)
             layout = scene.get("layout", "step_guide")
-            sfx2 = "sfx_click.wav" if layout in ["step_guide", "toggle_guide"] else "sfx_pop.wav"
-            sfx3 = "sfx_alert.wav" if layout in ["impact_meter", "visual_proof", "result_safe"] else "sfx_click.wav"
+            sfx_a = "sfx_whoosh.wav"
+            sfx_b = sfx_cycle[(idx + 0) % len(sfx_cycle)]
+            sfx_c = "sfx_click.wav" if layout in ["step_guide", "toggle_guide"] else sfx_cycle[(idx + 2) % len(sfx_cycle)]
+            sfx_d = "sfx_alert.wav" if layout in ["impact_meter", "visual_proof"] else "sfx_chime.wav"
 
-            d1_ms = int(step_dur * 1000)
-            d2_ms = int(step_dur * 2000)
-            d3_ms = int(step_dur * 3000)
+            d1_ms = int(step_dur * 1200)
+            d2_ms = int(step_dur * 2800)
+            d3_ms = int(step_dur * 4200)
 
             seg_video = f"seg_{idx}.mp4"
+            # CRITICAL FIX: normalize=0 দেওয়া হয়েছে যাতে সাউন্ড ইফেক্ট বাজলে ভয়েসের ভলিউম একটুও না কমে!
             mix_cmd = [
                 "ffmpeg", "-y",
                 "-i", raw_vid,
                 "-i", voice_file,
-                "-i", "sfx_whoosh.wav",
-                "-i", "sfx_pop.wav",
-                "-i", sfx2,
-                "-i", sfx3,
+                "-i", sfx_a,
+                "-i", sfx_b,
+                "-i", sfx_c,
+                "-i", sfx_d,
                 "-filter_complex",
-                f"[1:a]volume=1.35[v];"
-                f"[2:a]adelay=40|40,volume=0.42[s0];"
-                f"[3:a]adelay={d1_ms}|{d1_ms},volume=0.48[s1];"
-                f"[4:a]adelay={d2_ms}|{d2_ms},volume=0.55[s2];"
-                f"[5:a]adelay={d3_ms}|{d3_ms},volume=0.52[s3];"
-                f"[v][s0][s1][s2][s3]amix=inputs=5:duration=first:dropout_transition=0[aout]",
+                f"[1:a]volume=1.0[v];"
+                f"[2:a]adelay=30|30,volume=0.18[s0];"
+                f"[3:a]adelay={d1_ms}|{d1_ms},volume=0.20[s1];"
+                f"[4:a]adelay={d2_ms}|{d2_ms},volume=0.22[s2];"
+                f"[5:a]adelay={d3_ms}|{d3_ms},volume=0.20[s3];"
+                f"[v][s0][s1][s2][s3]amix=inputs=5:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[aout]",
                 "-map", "0:v", "-map", "[aout]",
                 "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", seg_video
             ]
@@ -973,17 +1090,19 @@ def send_to_telegram(video_path, caption):
 async def main():
     history = load_history()
 
-    print("১. ১০০টি টপিক ব্যাংক থেকে নতুন স্ক্রিপ্ট ও ১০-দৃশ্যের গ্রাফিক্স তৈরি হচ্ছে...")
+    print("১. নতুন টপিক ও ১০-দৃশ্যের উজ্জ্বল ইনফোগ্রাফিক স্ক্রিপ্ট তৈরি হচ্ছে...")
     data, used_idx = generate_content(history)
     print(f"আজকের টপিক (#{used_idx + 1}):", data["topic_title"])
 
-    print("২. মোশন গ্রাফিক্স, সাউন্ড ইফেক্ট (Whoosh/Pop/Click) ও ভয়েস রেন্ডার হচ্ছে...")
-    await render_video_scenes(data["scenes"])
+    print("২. উজ্জ্বল কালার থিম, ৬-ধাপের মোশন ও ভলিউম-ড্রপ ছাড়া সাউন্ড রেন্ডার হচ্ছে...")
+    await render_video_scenes(data["scenes"], used_idx)
 
     print("৩. টেলিগ্রামে পাঠানো হচ্ছে...")
     send_to_telegram("final_video.mp4", data["fb_caption"])
 
     history["used_topics"].append(data["topic_title"])
+    if used_idx not in history["used_indices"]:
+        history["used_indices"].append(used_idx)
     history["last_index"] = used_idx
     save_history(history)
     print("সম্পন্ন!")
