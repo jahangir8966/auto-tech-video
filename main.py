@@ -197,7 +197,6 @@ def load_history():
         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
             if "used_indices" not in data:
-                # আগে ব্যবহৃত ইনডেক্সগুলো রিকভার করা যাতে কখনো রিপিট না হয়
                 last_idx = data.get("last_index", -1)
                 data["used_indices"] = list(range(last_idx + 1)) if last_idx >= 0 else []
             return data
@@ -212,7 +211,7 @@ def save_history(history):
 def generate_sfx_files():
     sr = 44100
     
-    # 1. WHOOSH SFX (স্লাইড ট্রানজিশন সাউন্ড)
+    # 1. WHOOSH SFX
     with wave.open("sfx_whoosh.wav", "w") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         frames = bytearray()
@@ -225,7 +224,7 @@ def generate_sfx_files():
             frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 11000)))
         wf.writeframes(frames)
 
-    # 2. SOFT POP SFX (কার্ড ভেসে ওঠার সাউন্ড)
+    # 2. SOFT POP SFX
     with wave.open("sfx_pop.wav", "w") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         frames = bytearray()
@@ -238,7 +237,7 @@ def generate_sfx_files():
             frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 12000)))
         wf.writeframes(frames)
 
-    # 3. CRISP CLICK SFX (বাটন চাপার সাউন্ড)
+    # 3. CRISP CLICK SFX
     with wave.open("sfx_click.wav", "w") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         frames = bytearray()
@@ -250,7 +249,7 @@ def generate_sfx_files():
             frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 13000)))
         wf.writeframes(frames)
 
-    # 4. CHIME / DING SFX (সুইচ অন বা সাকসেস সাউন্ড)
+    # 4. CHIME / DING SFX
     with wave.open("sfx_chime.wav", "w") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         frames = bytearray()
@@ -262,7 +261,7 @@ def generate_sfx_files():
             frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 11500)))
         wf.writeframes(frames)
 
-    # 5. DIGITAL BLIP SFX (স্টেপ হাইলাইট সাউন্ড)
+    # 5. DIGITAL BLIP SFX
     with wave.open("sfx_blip.wav", "w") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         frames = bytearray()
@@ -275,7 +274,7 @@ def generate_sfx_files():
             frames.extend(struct.pack('<h', int(max(-1, min(1, val)) * 11000)))
         wf.writeframes(frames)
 
-    # 6. ALERT / THUD SFX (স্ট্যাম্প বা ওয়ার্নিং সাউন্ড)
+    # 6. ALERT / THUD SFX
     with wave.open("sfx_alert.wav", "w") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
         frames = bytearray()
@@ -295,7 +294,6 @@ def generate_content(history):
     if len(used_indices) >= len(TOPICS_100):
         used_indices = []
 
-    # যে টপিক আগে কখনো পোস্ট হয়নি সেটি সিলেক্ট করা
     next_idx = 0
     for i in range(len(TOPICS_100)):
         if i not in used_indices:
@@ -310,13 +308,14 @@ def generate_content(history):
     আজকের মূল বিষয়: "{selected_category}"।
     আগের ব্যবহৃত পোস্ট (এগুলোর সাথে যেন একদমই না মেলে): [{past_topics_str}]
 
-    তোমার কাজ হলো আজকের বিষয়ের ওপর প্রায় ২ মিনিটের একটি চরম তথ্যপূর্ণ, স্ট্যান্ডার্ড মোশন-ইনফোগ্রাফিক ভিডিওর জন্য ১০টি দৃশ্যের (10 scenes) ভিজ্যুয়াল ডেটা এবং প্রাণবন্ত ভয়েসওভার তৈরি করা।
+    তোমার কাজ হলো আজকের বিষয়ের ওপর প্রায় ২ মিনিটের একটি চরম তথ্যপূর্ণ, স্ট্যান্ডার্ড মোশন-ইনফোগ্রাফিক ভিডিওর জন্য ১০টি দৃশ্যের (10 scenes) ভিজ্যুয়াল ডেটা এবং একদম বাংলাদেশি মানুষের স্বাভাবিক কথ্য ঢঙের ভয়েসওভার তৈরি করা।
 
-    কঠোর নিয়মাবলি:
+    ভয়েসওভার ও ক্যাপশনের কঠোর নিয়মাবলি:
     ১. কোনো ভূমিকা ছাড়া সরাসরি দর্শকের সাথে কথা বলার মতো শক্তিশালী হুক দিয়ে শুরু করবে।
     ২. "এটা কি শুধুই... নাকি...?" ধরনের বাক্য বা এম-ড্যাশ (—) একদমই ব্যবহার করবে না।
     ৩. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ)। কিন্তু `scenes` এর ভেতরে কোথাও কোনো '/' চিহ্ন দেবে না।
-    ৪. `narration` লেখার সময় বানান শতভাগ শুদ্ধ রাখবে (যেমন: 'অপশন' লিখবে, কখনোই 'অপোশন' লিখবে না)।
+    ৪. অত্যন্ত জরুরি (বাংলাদেশি বাচনভঙ্গি): `narration` লেখার সময় কলকাতার টিভি সিরিয়ালের মতো বা বইয়ের কৃত্রিম ভাষা (যেমন: "সুরক্ষা কবচ", "বলয়ে নিয়ে আসে", "অনুগ্রহপূর্বক") একদমই লিখবে না! বাংলাদেশের একজন স্মার্ট মানুষ বাস্তবে যেভাবে কথা বলে (যেমন: "খেয়াল করে দেখুন", "খুব সহজেই", "এখনই অন করে দিন", "একদম নিরাপদ থাকবে"), ঠিক সেভাবে প্রাঞ্জল বাংলাদেশি বাংলায় লিখবে।
+    ৫. উচ্চারণ নিখুঁত রাখার জন্য ইংরেজি শব্দের বাংলা বানান একদম ধ্বনিগতভাবে লিখবে: যেমন 'এ আই' (AI কে একসাথে এআই না লিখে স্পেস দিয়ে 'এ আই' লিখবে যাতে 'এয়াই' উচ্চারণ না হয়), 'ট্যাগিং' (কখনোই ট্যাজিং লিখবে না), 'অপশন' (কখনোই অপোশন লিখবে না), 'সেটিংস', 'প্রাইভেসি', 'ডাউনলোড', 'ফাঁদ' (চন্দ্রবিন্দু অবশ্যই দেবে)।
 
     অবশ্যই নিচের ১০টি দৃশ্যের কাঠামো মেনে JSON আউটপুট দেবে:
     {{
@@ -327,7 +326,7 @@ def generate_content(history):
           "layout": "hook_problem",
           "heading": "প্রথম দৃশ্যের আকর্ষণীয় হেডলাইন (৪-৬ শব্দের মধ্যে)",
           "highlight_word": "হেডলাইনের যে শব্দটি হাইলাইট হবে",
-          "theme_icon": "📞 বা 📸 বা 🔋 বা 🚀 বা 🔒 (টপিকের সাথে মানানসই ১টি ইমোজি)",
+          "theme_icon": "📞 বা 📸 বা 🔋 বা 🚀 বা 🔒",
           "phone_top_label": "Incoming Call / Camera Mode / System Alert",
           "phone_main_title": "Unknown Caller / Low Quality / Battery Drain",
           "phone_sub_text": "+ *** *** **** বা ফোনের মূল সমস্যা সংক্ষেপে",
@@ -336,7 +335,7 @@ def generate_content(history):
             {{"tag": "সমস্যা ২ / ঝুঁকি", "title": "দ্বিতীয় পপ-আপ কার্ডের মূল লেখা", "sub": "নিচের লাল সতর্কবার্তা"}}
           ],
           "pill_badge": "ভয়ংকর ফাঁদ! / আসল কারণ!",
-          "narration": "প্রথম দৃশ্যের প্রাণবন্ত ভয়েসওভার (২৫-৩৫ শব্দ, সব শুদ্ধ বাংলা উচ্চারণে, কোনো স্ল্যাশ ছাড়া)।"
+          "narration": "প্রথম দৃশ্যের স্বাভাবিক বাংলাদেশি ভয়েসওভার (২৫-৩৫ শব্দ)।"
         }},
         {{
           "layout": "impact_meter",
@@ -358,7 +357,7 @@ def generate_content(history):
           "highlight_word": "৩টি",
           "left_tag": "বাম পাশের সমস্যা যা ব্লক হবে",
           "right_tag": "ডান পাশের সমস্যা যা দূর হবে",
-          "bottom_pill": "নিচের ব্যাজের লেখা (যেমন: প্রতারক আর ধোঁকা দিতেই পারবে না / ফোন হবে সুপার ফাস্ট)",
+          "bottom_pill": "নিচের ব্যাজের লেখা",
           "narration": "তৃতীয় দৃশ্যের ভয়েসওভার (২৫-৩৫ শব্দ)।"
         }},
         {{
@@ -403,10 +402,10 @@ def generate_content(history):
           "layout": "visual_proof",
           "heading": "সেটিংসটি চালু করার ফলে কী ঘটে তার হেডলাইন",
           "highlight_word": "হাইলাইট শব্দ",
-          "window_url": "সুরক্ষা বা ফিচারের নাম (যেমন: Security Shield Active / 4K 60fps Enabled)",
+          "window_url": "সুরক্ষা বা ফিচারের নাম",
           "alert_icon": "⚠️ বা ✅",
           "alert_title": "বড় মেসেজ (যেমন: Dangerous Action Blocked / Ultra HD Active)",
-          "alert_sub": "নিচের সাবটাইটেল (যেমন: আপনার ফোন সাথে সাথেই আটকে দিয়েছে)",
+          "alert_sub": "নিচের সাবটাইটেল",
           "narration": "সপ্তম দৃশ্যের ভয়েসওভার: এটি চালু করার পর কীভাবে আপনার ফোন সাথে সাথে কাজ করবে তার বিবরণ।"
         }},
         {{
@@ -426,7 +425,7 @@ def generate_content(history):
         }},
         {{
           "layout": "result_safe",
-          "heading": "চূড়ান্ত ফলাফলের হেডলাইন (যেমন: এখন থেকে আপনার ফোন...)",
+          "heading": "চূড়ান্ত ফলাফলের হেডলাইন",
           "highlight_word": "আপনার ফোন",
           "phone_status_title": "ফোনের স্ট্যাটাস (যেমন: Protected / Optimized)",
           "phone_badge": "🚫 Action Blocked / ✨ 100% Smooth",
@@ -461,7 +460,7 @@ def generate_content(history):
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
-                    temperature=0.75
+                    temperature=0.72
                 ),
             )
             return json.loads(response.text), next_idx
@@ -470,95 +469,57 @@ def generate_content(history):
             continue
     raise Exception("All Gemini models failed!")
 
-# ================= NATURAL BANGLADESHI VOICE GENERATOR =================
+# ================= PURE BANGLADESHI DEEP NATURAL VOICE GENERATOR =================
+def fix_bangla_pronunciation(text):
+    """
+    বাংলাদেশি সঠিক উচ্চারণ নিশ্চিত করতে ভুল বানান ও যুক্তশব্দ সংশোধন
+    """
+    replacements = {
+        "/": "",
+        "*": "",
+        "এআই": "এ আই",
+        "AI": "এ আই",
+        "ট্যাজিং": "ট্যাগিং",
+        "tagging": "ট্যাগিং",
+        "অপোশন": "অপশন",
+        "ফাদ": "ফাঁদ",
+        "বাচার": "বাঁচার",
+        "কবচ": "ব্যবস্থা",
+        "বলয়ে": "সুরক্ষায়"
+    }
+    for old, new in replacements.items():
+        text = text.replace(old, new)
+    return re.sub(r'\s+', ' ', text).strip()
+
 async def create_human_voice(text, output_file):
-    # ভুল বানান সংশোধন (যেমন: অপোশন -> অপশন)
-    clean_text = text.replace("/", "").replace("*", "").replace("অপোশন", "অপশন").strip()
+    clean_text = fix_bangla_pronunciation(text)
     raw_audio = f"raw_{output_file}"
-    used_gemini_audio = False
 
-    try:
-        client = genai.Client(api_key=GEMINI_API_KEY)
-        tts_models = []
-        try:
-            for m in client.models.list():
-                m_name = m.name.replace("models/", "")
-                if "tts" in m_name.lower():
-                    tts_models.append(m_name)
-        except Exception:
-            pass
-        for default_tts in ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.0-flash-tts']:
-            if default_tts not in tts_models:
-                tts_models.append(default_tts)
+    # সরাসরি খাঁটি বাংলাদেশি নেটিভ মেল ভয়েস (bn-BD-PradeepNeural) একটানা পূর্ণাঙ্গ ফ্লোতে জেনারেট করা হচ্ছে।
+    # বাক্য টুকরো করে কাটা হচ্ছে না, ফলে মানুষের মতো এক নিঃশ্বাসে ও স্বাভাবিক ছন্দে কথা বলবে!
+    comm = edge_tts.Communicate(
+        clean_text,
+        "bn-BD-PradeepNeural",
+        pitch="+0Hz",
+        rate="+6%",
+        volume="+10%"
+    )
+    await comm.save(raw_audio)
 
-        tts_prompt = (
-            "Read the following Bengali script in a natural, engaging, warm Bangladeshi male voice, "
-            "like a top-tier professional tech documentary narrator. Use natural pitch variation, "
-            "clear articulation, and conversational pacing:\n\n"
-            f"{clean_text}"
-        )
-        for tm in tts_models:
-            try:
-                res = client.models.generate_content(
-                    model=tm,
-                    contents=tts_prompt,
-                    config=types.GenerateContentConfig(
-                        response_modalities=["AUDIO"],
-                        speech_config=types.SpeechConfig(
-                            voice_config=types.VoiceConfig(
-                                prebuilt_voice_config=types.PrebuiltVoiceConfig(
-                                    voice_name="Charon"
-                                )
-                            )
-                        )
-                    )
-                )
-                audio_bytes = res.candidates[0].content.parts[0].inline_data.data
-                wav_path = f"gem_{output_file}.wav"
-                with wave.open(wav_path, "wb") as wf:
-                    wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(24000)
-                    wf.writeframes(audio_bytes)
-                raw_audio = wav_path
-                used_gemini_audio = True
-                break
-            except Exception:
-                continue
-    except Exception:
-        pass
-
-    if not used_gemini_audio:
-        clauses = [c.strip() for c in re.split(r'(?<=[।?!,])\s+', clean_text) if c.strip()]
-        if not clauses:
-            clauses = [clean_text]
-
-        part_files = []
-        for i, cl in enumerate(clauses):
-            if "?" in cl or "!" in cl:
-                rate, pitch, vol = "+12%", "+1Hz", "+12%"
-            elif i == 0:
-                rate, pitch, vol = "+10%", "+0Hz", "+10%"
-            elif i % 2 == 1:
-                rate, pitch, vol = "+6%", "-1Hz", "+8%"
-            else:
-                rate, pitch, vol = "+9%", "+0Hz", "+10%"
-
-            p_file = f"cl_{i}_{output_file}"
-            comm = edge_tts.Communicate(cl, "bn-BD-PradeepNeural", pitch=pitch, rate=rate, volume=vol)
-            await comm.save(p_file)
-            part_files.append(p_file)
-
-        list_file = f"cl_list_{output_file}.txt"
-        with open(list_file, "w") as f:
-            for p in part_files:
-                f.write(f"file '{p}'\n")
-        subprocess.run([
-            "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", list_file, "-c", "copy", raw_audio
-        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
-    # ভয়েসের লাউডনেস সবসময় ১০০% সমান ও স্পষ্ট রাখার স্টুডিও ফিল্টার
+    # অডিওটিকে রোবটিক না করে ন্যাচারাল ভারী পুরুষ কণ্ঠ (Warm Deep Baritone) দেওয়ার জন্য:
+    # ১. asetrate=24000*0.955 ও atempo=1/0.955 দিয়ে ফরমেন্ট ৪.৫% গভীর করা হয়েছে (গলার কণ্ঠ প্রাকৃতিকভাবে মোটা ও ভরাট হয়)
+    # ২. চেস্ট রেজোন্যান্স (130Hz) বুস্ট এবং স্টুডিও ব্রডকাস্ট কমপ্রেসর দেওয়া হয়েছে
     subprocess.run([
         "ffmpeg", "-y", "-i", raw_audio,
-        "-af", "highpass=f=80,equalizer=f=150:width_type=h:width=100:g=3,equalizer=f=3500:width_type=h:width=1000:g=2.5,acompressor=threshold=-14dB:ratio=2.5:makeup=4dB,volume=1.6",
+        "-af", (
+            "asetrate=24000*0.955,aresample=24000,atempo=1.047,"
+            "highpass=f=65,"
+            "equalizer=f=130:width_type=h:width=90:g=4.5,"
+            "equalizer=f=280:width_type=h:width=120:g=2.0,"
+            "equalizer=f=3400:width_type=h:width=1000:g=2.0,"
+            "acompressor=threshold=-15dB:ratio=2.4:attack=15:release=180:makeup=4dB,"
+            "volume=1.5"
+        ),
         output_file
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -582,13 +543,9 @@ def format_heading(text, hl):
     return " ".join(words)
 
 def build_scene_frame_html(scene, step_stage, theme):
-    """
-    step_stage = 0, 1, 2, 3, 4, 5 (৬-ধাপের স্মুথ মোশন, ফ্লোটিং অ্যানিমেশন ও উজ্জ্বল কালার থিম)
-    """
     layout = scene.get("layout", "step_guide")
     heading_html = format_heading(scene.get("heading", ""), scene.get("highlight_word", ""))
 
-    # প্রতি ফ্রেমে ব্যাকগ্রাউন্ড অরব ও এলিমেন্টের পজিশন পরিবর্তন (যাতে ভিডিও সবসময় সচল দেখায়)
     orb_offset_x = step_stage * 28
     orb_offset_y = (step_stage % 3) * 18
     phone_float_y = -6 if (step_stage % 2 == 1) else 6
@@ -982,7 +939,6 @@ def add_soft_bgm(voice_sfx_video, final_output):
         "-af", "lowpass=f=650,afade=t=in:ss=0:d=2", bgm_file
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    # normalize=0 দেওয়া হয়েছে যাতে ব্যাকগ্রাউন্ড মিউজিকের কারণে ভয়েস কখনোই না কমে
     subprocess.run([
         "ffmpeg", "-y", "-i", voice_sfx_video, "-i", bgm_file,
         "-filter_complex", "[0:a]volume=1.0[main];[1:a]volume=0.05[bgm];[main][bgm]amix=inputs=2:duration=first:normalize=0[aout]",
@@ -1031,7 +987,6 @@ async def render_video_scenes(scenes, theme_idx):
                 "-c:v", "libx264", "-r", "30", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", raw_vid
             ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-            # প্রতি দৃশ্যে ৪-৫ রকমের ভিন্ন ভিন্ন সাউন্ড ইফেক্ট নির্বাচন (একঘেয়েমি দূর করতে)
             layout = scene.get("layout", "step_guide")
             sfx_a = "sfx_whoosh.wav"
             sfx_b = sfx_cycle[(idx + 0) % len(sfx_cycle)]
@@ -1043,7 +998,6 @@ async def render_video_scenes(scenes, theme_idx):
             d3_ms = int(step_dur * 4200)
 
             seg_video = f"seg_{idx}.mp4"
-            # CRITICAL FIX: normalize=0 দেওয়া হয়েছে যাতে সাউন্ড ইফেক্ট বাজলে ভয়েসের ভলিউম একটুও না কমে!
             mix_cmd = [
                 "ffmpeg", "-y",
                 "-i", raw_vid,
@@ -1094,7 +1048,7 @@ async def main():
     data, used_idx = generate_content(history)
     print(f"আজকের টপিক (#{used_idx + 1}):", data["topic_title"])
 
-    print("২. উজ্জ্বল কালার থিম, ৬-ধাপের মোশন ও ভলিউম-ড্রপ ছাড়া সাউন্ড রেন্ডার হচ্ছে...")
+    print("২. খাঁটি বাংলাদেশি ভারী কণ্ঠ, ৬-ধাপের মোশন ও সাউন্ড ইফেক্ট রেন্ডার হচ্ছে...")
     await render_video_scenes(data["scenes"], used_idx)
 
     print("৩. টেলিগ্রামে পাঠানো হচ্ছে...")
