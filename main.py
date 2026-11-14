@@ -9,7 +9,6 @@ import requests
 import subprocess
 from google import genai
 from google.genai import types
-import edge_tts
 from playwright.async_api import async_playwright
 
 GEMINI_API_KEY = "AQ.Ab8RN6IPEYrK9gvGVL18GI7P-H8DjQZcKDo1qSvwRHlaWA80Zg"
@@ -201,17 +200,6 @@ def save_history(history):
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(history, f, ensure_ascii=False, indent=2)
 
-def get_working_text_model(client):
-    models_to_try = ['gemini-3.0-flash', 'gemini-3-flash-preview', 'gemini-flash-latest']
-    try:
-        for m in client.models.list():
-            m_name = m.name.replace("models/", "")
-            if "gemini" in m_name and "flash" in m_name and "tts" not in m_name and m_name not in models_to_try:
-                models_to_try.append(m_name)
-    except Exception:
-        pass
-    return models_to_try
-
 # ================= PURE PYTHON PCM AUDIO MIXER & SFX ENGINE =================
 def make_sfx_samples(kind):
     sr = SAMPLE_RATE
@@ -340,7 +328,7 @@ def generate_content(history):
     ১. কোনো ভূমিকা ছাড়া সরাসরি দর্শকের সাথে কথা বলার মতো শক্তিশালী হুক দিয়ে শুরু করবে।
     ২. "এটা কি শুধুই... নাকি...?" ধরনের বাক্য বা এম-ড্যাশ (—) একদমই ব্যবহার করবে না।
     ৩. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ)। কিন্তু `scenes` এর ভেতরে কোথাও কোনো '/' চিহ্ন দেবে না।
-    ৪. `narration` লেখার সময় বাংলাদেশের একজন স্মার্ট মানুষের স্বাভাবিক কথ্য প্রমিত ভাষা ব্যবহার করবে।
+    ৪. `narration` লেখার সময় বাংলাদেশের একজন স্মার্ট মানুষের স্বাভাবিক কথ্য প্রমিত ভাষা ব্যবহার করবে। ইংরেজি শব্দগুলো স্বাভাবিক বাংলায় লিখবে।
 
     অবশ্যই নিচের ১০টি দৃশ্যের কাঠামো মেনে JSON আউটপুট দেবে:
     {{
@@ -469,7 +457,16 @@ def generate_content(history):
     }}
     """
 
-    for model_name in get_working_text_model(client):
+    models_to_try = ['gemini-3.0-flash', 'gemini-3-flash-preview', 'gemini-flash-latest']
+    try:
+        for m in client.models.list():
+            m_name = m.name.replace("models/", "")
+            if "gemini" in m_name and "flash" in m_name and "tts" not in m_name and "native" not in m_name and m_name not in models_to_try:
+                models_to_try.append(m_name)
+    except Exception:
+        pass
+
+    for model_name in models_to_try:
         try:
             response = client.models.generate_content(
                 model=model_name,
@@ -485,182 +482,133 @@ def generate_content(history):
             continue
     raise Exception("All Gemini models failed!")
 
-# ================= AI UNIVERSAL PHONETIC NORMALIZER (FOR ALL WORDS) =================
-def ai_universal_phonetic_normalizer(narrations_list):
+# ================= GOOGLE VIDS / AI STUDIO NATIVE LIVE AUDIO ENGINE =================
+async def discover_live_audio_model(client):
     """
-    শুধু ৪-৫টি শব্দ নয়, স্ক্রিপ্টের ভেতরে থাকা সকল বাংলা ও ইংরেজি শব্দের উচ্চারণ
-    ১০০% শুদ্ধ বাংলাদেশি উচ্চারণে রূপান্তর করার জন্য AI Phonetic Engine + সার্বজনীন ব্যাকরণ রুল।
+    আপনার GEMINI_API_KEY তে সচল থাকা Google Vids / AI Studio-এর
+    আসল Native Audio Live মডেলটি স্বয়ংক্রিয়ভাবে খুঁজে বের করবে।
     """
-    client = genai.Client(api_key=GEMINI_API_KEY)
-    norm_prompt = f"""
-    নিচের ১০টি বাংলা ভয়েসওভার স্ক্রিপ্টকে এমনভাবে ফোনেটিক (উচ্চারণবান্ধব) বাংলায় রূপান্তর করো যেন যেকোনো ভয়েস জেনারেটর পড়লে ১০০% শুদ্ধ বাংলাদেশি মানুষের মতো উচ্চারণ হয় এবং একটি শব্দও ভুল না পড়ে।
-
-    সকল শব্দের জন্য কঠোর ফোনেটিক নিয়মাবলি:
-    ১. বিশেষ্য বা ইংরেজি শব্দের সাথে 'ের', 'ে', 'কে' বিভক্তি যুক্ত থাকলে সেগুলো আলাদা করে লিখবে (কারণ একসাথে লিখলে ভয়েস ইঞ্জিন ভুল উচ্চারণ করে):
-       - যেমন: 'নগদের' -> 'নগদ এর', 'বিকাশের' -> 'বিকাশ এর', 'রকেটের' -> 'রকেট এর', 'সিমের' -> 'সিম এর', 'অ্যাপের' -> 'অ্যাপ এর', 'ফোনের' -> 'ফোন এর', 'মেসেজের' -> 'মেসেজ এর', 'লিংকে' -> 'লিংক এ', 'সেটিংসে' -> 'সেটিংস এ', 'হোয়াটসঅ্যাপে' -> 'হোয়াটস অ্যাপ এ'।
-    ২. সকল ইংরেজি সংক্ষিপ্ত শব্দ (Acronyms) ও সংখ্যাকে স্পেস দিয়ে উচ্চারণ অনুযায়ী বাংলায় লিখবে:
-       - যেমন: 'AI' বা 'এআই' -> 'এ আই', 'OTP' বা 'ওটিপি' -> 'ও টি পি', 'NID' বা 'এনআইডি' -> 'এন আই ডি', 'DNS' -> 'ডি এন এস', 'SIM' -> 'সিম', 'HD' -> 'এইচ ডি', '4K' -> 'ফোর কে', '60fps' -> 'সিক্সটি এফ পি এস', '.5x' -> 'পয়েন্ট ফাইভ এক্স', '3' -> 'তিন', '100%' -> 'শতভাগ'।
-    ৩. যুক্তবর্ণ বা ইংরেজি টেক শব্দের সিলেবল যেন গিলে না ফেলে সেজন্য স্পষ্ট বানান লিখবে:
-       - যেমন: 'ডেভেলপার' -> 'ডেভেলোপার', 'স্যাম্পল' -> 'স্যাম পল', 'ট্যাগিং' -> 'ট্যাগিং', 'অপশন' -> 'অপশন' (কখনোই অপোশন বা অপশোন লিখবে না), 'পারমিশন' -> 'পারমিশন', 'ফাঁদ' ও 'বাঁচার' এ অবশ্যই চন্দ্রবিন্দু রাখবে।
-    ৪. কথায় প্রাণবন্ত ভাব ও স্বাভাবিক শ্বাস বিরতি আনার জন্য লম্বা বাক্যের মাঝখানে সঠিক জায়গায় কমা (,) ব্যবহার করবে।
-
-    ইনপুট লিস্ট:
-    {json.dumps(narrations_list, ensure_ascii=False)}
-
-    আউটপুট হিসেবে শুধুমাত্র ফোনেটিকভাবে সংশোধিত ১০টি স্ট্রিংয়ের একটি JSON Array দাও:
-    ["সংশোধিত ১", "সংশোধিত ২", ...]
-    """
-
-    rewritten = narrations_list
-    for model_name in get_working_text_model(client):
-        try:
-            res = client.models.generate_content(
-                model=model_name,
-                contents=norm_prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=0.2
-                ),
-            )
-            parsed = json.loads(res.text)
-            if isinstance(parsed, list) and len(parsed) == len(narrations_list):
-                rewritten = parsed
-                print("AI Universal Phonetic Normalizer applied successfully!")
-                break
-        except Exception as e:
-            print(f"Phonetic normalizer model {model_name} skipped: {e}")
-            continue
-
-    # সার্বজনীন রেগুলার এক্সপ্রেশন ও ফোনেটিক গার্ড (যাতে AI কিছু মিস করলেও ১০০% ঠিক হয়ে যায়)
-    final_cleaned = []
-    suffix_fixes = {
-        "/": "", "*": "", "—": ", ", "-": " ",
-        "অপোশন": "অপশন", "অপশোন": "অপশন", "অপশোনে": "অপশনে",
-        "নগদের": "নগদ এর", "নগদে": "নগদ এ",
-        "বিকাশের": "বিকাশ এর", "বিকাশে": "বিকাশ এ",
-        "রকেটের": "রকেট এর", "রকেটে": "রকেট এ",
-        "হোয়াটসঅ্যাপে": "হোয়াটস অ্যাপ এ", "হোয়াটসঅ্যাপের": "হোয়াটস অ্যাপ এর", "হোয়াটসঅ্যাপ": "হোয়াটস অ্যাপ",
-        "মেসেঞ্জারে": "মেসেঞ্জার এ", "মেসেঞ্জারের": "মেসেঞ্জার এর",
-        "ফেসবুকের": "ফেসবুক এর", "ফেসবুকে": "ফেসবুক এ",
-        "সিমের": "সিম এর", "সিমে": "সিম এ",
-        "অ্যাপের": "অ্যাপ এর", "অ্যাপে": "অ্যাপ এ",
-        "লিঙ্কে": "লিংক এ", "লিংকে": "লিংক এ",
-        "সেটিংসে": "সেটিংস এ", "সেটিংসের": "সেটিংস এর",
-        "ডেভেলপার": "ডেভেলোপার", "ডেভেল্পার": "ডেভেলোপার",
-        "স্যাম্পল": "স্যাম পল", "ট্যাজিং": "ট্যাগিং",
-        "এআই": "এ আই", "AI": "এ আই", "ওটিপি": "ও টি পি", "OTP": "ও টি পি",
-        "এনআইডি": "এন আই ডি", "NID": "এন আই ডি", "ডিএনএস": "ডি এন এস", "DNS": "ডি এন এস",
-        "ফাদ": "ফাঁদ", "বাচার": "বাঁচার", "পাচ": "পাঁচ"
-    }
-    for text in rewritten:
-        for old, new in suffix_fixes.items():
-            text = text.replace(old, new)
-        text = re.sub(r'\s+', ' ', text).strip()
-        final_cleaned.append(text)
-
-    return final_cleaned
-
-# ================= LATEST GEMINI 3.0 AUDIO + EXPRESSIVE BANGLA VOICE ENGINE =================
-async def generate_all_scene_voices(scenes):
-    raw_narrations = [s.get("narration", "") for s in scenes]
-    # সকল শব্দের উচ্চারণ AI Normalizer দিয়ে ১০০% শুদ্ধ করে নেওয়া
-    cleaned_narrations = ai_universal_phonetic_normalizer(raw_narrations)
-
-    # সাবটাইটেল বা গ্রাফিক্সে কোথাও ব্যবহৃত হলে সেট করে রাখা
-    for idx, s in enumerate(scenes):
-        s["narration"] = cleaned_narrations[idx]
-
-    voice_files = [f"voice_{i+1}.wav" for i in range(len(scenes))]
-    client = genai.Client(api_key=GEMINI_API_KEY)
-
-    # ১. আপনার একাউন্টে সচল থাকা লেটেস্ট Gemini 3.0 / TTS মডেল খুঁজে বের করা
-    tts_models = ['gemini-3.0-flash-tts', 'gemini-3.0-flash', 'gemini-2.5-flash-tts', 'gemini-2.5-flash-preview-tts']
+    candidates = [
+        "gemini-2.5-flash-native-audio-preview-12-2025",
+        "gemini-2.5-flash-native-audio-preview-09-2025",
+        "gemini-2.0-flash-live-001",
+        "gemini-live-2.5-flash-preview"
+    ]
     try:
         for m in client.models.list():
             m_name = m.name.replace("models/", "")
-            if ("tts" in m_name.lower() or "audio" in m_name.lower()) and m_name not in tts_models:
-                tts_models.insert(0, m_name)
-    except Exception:
-        pass
+            methods = getattr(m, "supported_generation_methods", []) or []
+            if ("bidiGenerateContent" in methods or "native-audio" in m_name or "live" in m_name) and m_name not in candidates:
+                candidates.insert(0, m_name)
+    except Exception as e:
+        print("Model discovery list warning:", e)
 
-    working_gemini_tts = None
-    for tm in tts_models:
-        try:
-            test_res = client.models.generate_content(
-                model=tm,
-                contents="Read in a natural Bangladeshi male voice: আসসালামু আলাইকুম।",
-                config=types.GenerateContentConfig(
-                    response_modalities=["AUDIO"],
-                    speech_config=types.SpeechConfig(
-                        voice_config=types.VoiceConfig(
-                            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Charon")
-                        )
-                    )
-                )
+    config = types.LiveConnectConfig(
+        response_modalities=["AUDIO"],
+        speech_config=types.SpeechConfig(
+            voice_config=types.VoiceConfig(
+                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Orus")
             )
-            if test_res.candidates and test_res.candidates[0].content.parts[0].inline_data.data:
-                working_gemini_tts = tm
-                print(f"Found active Gemini Native Audio Model: {tm}")
-                break
-        except Exception:
+        ),
+        system_instruction=types.Content(
+            parts=[types.Part.from_text(text="You are a professional voiceover narrator. Repeat the user's exact Bengali text word-for-word without adding or removing anything, in a natural, rich Bangladeshi male voice.")]
+        )
+    )
+
+    for mod in candidates:
+        try:
+            async with client.aio.live.connect(model=mod, config=config) as session:
+                print(f"✅ Connected to Google Vids / AI Studio Native Audio Model: {mod}")
+                return mod
+        except Exception as e:
+            print(f"Live model {mod} unavailable: {e}")
             continue
 
-    # ২. প্রতিটি দৃশ্যের ভয়েস জেনারেট করা
-    for i, clean_text in enumerate(cleaned_narrations):
-        generated = False
-        if working_gemini_tts:
-            for attempt in range(2):
-                try:
-                    tts_prompt = (
-                        "Speak the following Bengali script in a natural, deep, authoritative Bangladeshi male voice "
-                        "with engaging storytelling inflection and clear pronunciation:\n\n"
-                        f"{clean_text}"
-                    )
-                    res = client.models.generate_content(
-                        model=working_gemini_tts,
-                        contents=tts_prompt,
-                        config=types.GenerateContentConfig(
-                            response_modalities=["AUDIO"],
-                            speech_config=types.SpeechConfig(
-                                voice_config=types.VoiceConfig(
-                                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Charon")
-                                )
-                            )
-                        )
-                    )
-                    audio_bytes = res.candidates[0].content.parts[0].inline_data.data
-                    raw_gem = f"raw_gem_{i}.wav"
-                    with wave.open(raw_gem, "wb") as wf:
-                        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SAMPLE_RATE)
-                        wf.writeframes(audio_bytes)
+    raise RuntimeError("No Gemini Live Native Audio model available on this API key!")
 
-                    subprocess.run([
-                        "ffmpeg", "-y", "-i", raw_gem,
-                        "-af", "highpass=f=70,equalizer=f=130:width_type=h:width=100:g=3.0,acompressor=threshold=-15dB:ratio=2.2:makeup=4dB",
-                        "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", voice_files[i]
-                    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                    generated = True
-                    await asyncio.sleep(2)
-                    break
-                except Exception as e:
-                    await asyncio.sleep(5)
+async def generate_google_vids_voice(client, live_model, text, out_wav):
+    """
+    Google Vids / AI Studio-এর 'Orus' ভয়েস দিয়ে একদম মানুষের মতো আসল ভয়েসওভার তৈরি
+    """
+    clean_text = text.replace("/", "").replace("*", "").strip()
 
-        if not generated:
-            # ফোনেটিকভাবে ১০০% পরিশোধিত টেক্সট দিয়ে স্মুথ ও ভরাট বাংলাদেশি ভয়েস তৈরি
-            temp_mp3 = f"temp_v_{i}.mp3"
-            comm = edge_tts.Communicate(
-                clean_text,
-                "bn-BD-PradeepNeural",
-                pitch="-1Hz",
-                rate="+7%",
-                volume="+15%"
+    config = types.LiveConnectConfig(
+        response_modalities=["AUDIO"],
+        speech_config=types.SpeechConfig(
+            voice_config=types.VoiceConfig(
+                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Orus")
             )
-            await comm.save(temp_mp3)
-            subprocess.run([
-                "ffmpeg", "-y", "-i", temp_mp3,
-                "-af", "highpass=f=75,equalizer=f=135:width_type=h:width=100:g=3.2,equalizer=f=3300:width_type=h:width=1000:g=2.2,acompressor=threshold=-14dB:ratio=2.2:makeup=4dB",
-                "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", voice_files[i]
-            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        ),
+        system_instruction=types.Content(
+            parts=[types.Part.from_text(
+                text=(
+                    "You are a professional Bangladeshi tech documentary voiceover artist. "
+                    "Read the exact Bengali text provided by the user word-for-word. "
+                    "Do NOT reply, do NOT greet, do NOT add extra words, and do NOT skip any words. "
+                    "Speak with a natural, warm, authoritative Bangladeshi male tone and clear pronunciation."
+                )
+            )]
+        )
+    )
+
+    pcm_chunks = bytearray()
+    async with client.aio.live.connect(model=live_model, config=config) as session:
+        await session.send_client_content(
+            turns=types.Content(
+                role="user",
+                parts=[types.Part.from_text(text=f"Read this exact text now:\n{clean_text}")]
+            ),
+            turn_complete=True
+        )
+        async for response in session.receive():
+            server_content = response.server_content
+            if server_content is not None:
+                model_turn = server_content.model_turn
+                if model_turn is not None:
+                    for part in model_turn.parts:
+                        if part.inline_data and part.inline_data.data:
+                            pcm_chunks.extend(part.inline_data.data)
+                if server_content.turn_complete:
+                    break
+
+    if len(pcm_chunks) < 2000:
+        raise RuntimeError(f"Empty audio returned from Gemini Live for text: {clean_text[:30]}")
+
+    raw_live_wav = f"raw_{out_wav}"
+    with wave.open(raw_live_wav, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SAMPLE_RATE)
+        wf.writeframes(pcm_chunks)
+
+    # স্টুডিও ব্রডকাস্ট ইকুয়ালাইজার ও কমপ্রেসর দিয়ে ফাইনাল পলিশ
+    subprocess.run([
+        "ffmpeg", "-y", "-i", raw_live_wav,
+        "-af", "highpass=f=65,equalizer=f=130:width_type=h:width=100:g=2.5,acompressor=threshold=-16dB:ratio=2.2:makeup=3.5dB",
+        "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", out_wav
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+async def generate_all_scene_voices(scenes):
+    # Live API ব্যবহারের জন্য v1alpha ভার্সন নিশ্চিত করা
+    client = genai.Client(api_key=GEMINI_API_KEY, http_options={"api_version": "v1alpha"})
+    live_model = await discover_live_audio_model(client)
+
+    voice_files = []
+    for i, scene in enumerate(scenes):
+        out_wav = f"voice_{i+1}.wav"
+        text = scene.get("narration", "")
+        print(f"🎙️ Google Vids ভয়েস (Orus) তৈরি হচ্ছে দৃশ্য {i+1}/{len(scenes)}...")
+        for attempt in range(3):
+            try:
+                await generate_google_vids_voice(client, live_model, text, out_wav)
+                break
+            except Exception as e:
+                print(f"Retrying scene {i+1} voice (attempt {attempt+1}): {e}")
+                await asyncio.sleep(2)
+                if attempt == 2:
+                    raise
+        voice_files.append(out_wav)
+        await asyncio.sleep(0.8)
 
     return voice_files
 
@@ -1067,7 +1015,7 @@ def build_scene_frame_html(scene, step_stage, theme):
     return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'><style>{common_css}</style></head>
     <body><div class="bg-orb-1"></div><div class="bg-orb-2"></div><div class="content-wrap">{body_html}</div></body></html>"""
 
-# ================= RENDER SCENES WITH PHONETIC VOICE, BGM & SFX =================
+# ================= RENDER SCENES WITH GOOGLE VIDS LIVE AUDIO =================
 async def render_video_scenes(scenes, theme_idx):
     segment_files = []
     theme = COLOR_THEMES[theme_idx % len(COLOR_THEMES)]
@@ -1156,7 +1104,7 @@ async def main():
     data, used_idx = generate_content(history)
     print(f"আজকের টপিক (#{used_idx + 1}):", data["topic_title"])
 
-    print("২. AI Universal Phonetic Normalizer ও ভয়েস রেন্ডার হচ্ছে...")
+    print("২. Google Vids / AI Studio Native Audio (Orus) ভয়েস রেন্ডার হচ্ছে...")
     await render_video_scenes(data["scenes"], used_idx)
 
     print("৩. টেলিগ্রামে পাঠানো হচ্ছে...")
