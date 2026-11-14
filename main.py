@@ -461,7 +461,7 @@ def generate_content(history):
     try:
         for m in client.models.list():
             m_name = m.name.replace("models/", "")
-            if "gemini" in m_name and "flash" in m_name and "tts" not in m_name and "native" not in m_name and m_name not in models_to_try:
+            if "gemini" in m_name and "flash" in m_name and "tts" not in m_name and "native" not in m_name and "live" not in m_name and m_name not in models_to_try:
                 models_to_try.append(m_name)
     except Exception:
         pass
@@ -485,8 +485,7 @@ def generate_content(history):
 # ================= GOOGLE VIDS / AI STUDIO NATIVE LIVE AUDIO ENGINE =================
 async def discover_live_audio_model(client):
     """
-    আপনার GEMINI_API_KEY তে সচল থাকা Google Vids / AI Studio-এর
-    আসল Native Audio Live মডেলটি স্বয়ংক্রিয়ভাবে খুঁজে বের করবে।
+    translate মডেল বাদ দিয়ে শুধুমাত্র আসল Native Audio মডেল খুঁজে বের করবে
     """
     candidates = [
         "gemini-2.5-flash-native-audio-preview-12-2025",
@@ -498,6 +497,8 @@ async def discover_live_audio_model(client):
         for m in client.models.list():
             m_name = m.name.replace("models/", "")
             methods = getattr(m, "supported_generation_methods", []) or []
+            if "translate" in m_name.lower():
+                continue
             if ("bidiGenerateContent" in methods or "native-audio" in m_name or "live" in m_name) and m_name not in candidates:
                 candidates.insert(0, m_name)
     except Exception as e:
@@ -509,26 +510,26 @@ async def discover_live_audio_model(client):
             voice_config=types.VoiceConfig(
                 prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name="Orus")
             )
-        ),
-        system_instruction=types.Content(
-            parts=[types.Part.from_text(text="You are a professional voiceover narrator. Repeat the user's exact Bengali text word-for-word without adding or removing anything, in a natural, rich Bangladeshi male voice.")]
         )
     )
 
     for mod in candidates:
         try:
             async with client.aio.live.connect(model=mod, config=config) as session:
-                print(f"✅ Connected to Google Vids / AI Studio Native Audio Model: {mod}")
-                return mod
+                await session.send(input="হ্যালো", end_of_turn=True)
+                async for resp in session.receive():
+                    if resp.server_content:
+                        print(f"✅ Active Google Vids Native Audio Model: {mod}")
+                        return mod
         except Exception as e:
-            print(f"Live model {mod} unavailable: {e}")
+            print(f"Live model {mod} skipped: {e}")
             continue
 
-    raise RuntimeError("No Gemini Live Native Audio model available on this API key!")
+    raise RuntimeError("No working Gemini Live Native Audio model found!")
 
 async def generate_google_vids_voice(client, live_model, text, out_wav):
     """
-    Google Vids / AI Studio-এর 'Orus' ভয়েস দিয়ে একদম মানুষের মতো আসল ভয়েসওভার তৈরি
+    Google Vids / AI Studio-এর 'Orus' ভয়েস দিয়ে দ্রুত ও নির্ভুল ভয়েসওভার তৈরি
     """
     clean_text = text.replace("/", "").replace("*", "").strip()
 
@@ -542,10 +543,10 @@ async def generate_google_vids_voice(client, live_model, text, out_wav):
         system_instruction=types.Content(
             parts=[types.Part.from_text(
                 text=(
-                    "You are a professional Bangladeshi tech documentary voiceover artist. "
+                    "You are a professional Bangladeshi tech voiceover artist. "
                     "Read the exact Bengali text provided by the user word-for-word. "
-                    "Do NOT reply, do NOT greet, do NOT add extra words, and do NOT skip any words. "
-                    "Speak with a natural, warm, authoritative Bangladeshi male tone and clear pronunciation."
+                    "Do NOT reply, do NOT greet, do NOT add or skip any words. "
+                    "Speak in a natural, warm, authoritative Bangladeshi male voice."
                 )
             )]
         )
@@ -553,13 +554,7 @@ async def generate_google_vids_voice(client, live_model, text, out_wav):
 
     pcm_chunks = bytearray()
     async with client.aio.live.connect(model=live_model, config=config) as session:
-        await session.send_client_content(
-            turns=types.Content(
-                role="user",
-                parts=[types.Part.from_text(text=f"Read this exact text now:\n{clean_text}")]
-            ),
-            turn_complete=True
-        )
+        await session.send(input=f"Read this exact Bengali text:\n{clean_text}", end_of_turn=True)
         async for response in session.receive():
             server_content = response.server_content
             if server_content is not None:
@@ -572,7 +567,7 @@ async def generate_google_vids_voice(client, live_model, text, out_wav):
                     break
 
     if len(pcm_chunks) < 2000:
-        raise RuntimeError(f"Empty audio returned from Gemini Live for text: {clean_text[:30]}")
+        raise RuntimeError(f"Empty audio returned for: {clean_text[:30]}")
 
     raw_live_wav = f"raw_{out_wav}"
     with wave.open(raw_live_wav, "wb") as wf:
@@ -581,7 +576,6 @@ async def generate_google_vids_voice(client, live_model, text, out_wav):
         wf.setframerate(SAMPLE_RATE)
         wf.writeframes(pcm_chunks)
 
-    # স্টুডিও ব্রডকাস্ট ইকুয়ালাইজার ও কমপ্রেসর দিয়ে ফাইনাল পলিশ
     subprocess.run([
         "ffmpeg", "-y", "-i", raw_live_wav,
         "-af", "highpass=f=65,equalizer=f=130:width_type=h:width=100:g=2.5,acompressor=threshold=-16dB:ratio=2.2:makeup=3.5dB",
@@ -589,7 +583,6 @@ async def generate_google_vids_voice(client, live_model, text, out_wav):
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 async def generate_all_scene_voices(scenes):
-    # Live API ব্যবহারের জন্য v1alpha ভার্সন নিশ্চিত করা
     client = genai.Client(api_key=GEMINI_API_KEY, http_options={"api_version": "v1alpha"})
     live_model = await discover_live_audio_model(client)
 
