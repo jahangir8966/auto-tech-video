@@ -22,63 +22,63 @@ SAMPLE_RATE = 24000
 COLOR_THEMES = [
     {
         "name": "Cyber Cyan & Blue",
-        "bg": "radial-gradient(circle at 20% 20%, #0ea5e9 0%, #1e3a8a 42%, #090d1e 95%)",
-        "card_bg": "rgba(15, 23, 42, 0.85)",
+        "bg": "radial-gradient(circle at 20% 20%, #0284c7 0%, #1e3a8a 45%, #070b19 95%)",
+        "card_bg": "rgba(10, 18, 38, 0.90)",
         "card_border": "#38bdf8",
         "primary": "#00f2fe",
         "btn_bg": "linear-gradient(135deg, #0284c7, #2563eb)",
         "hl_color": "#fde047",
-        "glow": "rgba(56, 189, 248, 0.55)"
+        "glow": "rgba(56, 189, 248, 0.65)"
     },
     {
         "name": "Royal Purple & Magenta",
-        "bg": "radial-gradient(circle at 20% 20%, #a855f7 0%, #4c1d95 45%, #0f0720 95%)",
-        "card_bg": "rgba(28, 12, 54, 0.85)",
-        "card_border": "#e879f9",
+        "bg": "radial-gradient(circle at 20% 20%, #9333ea 0%, #4c1d95 45%, #0d051c 95%)",
+        "card_bg": "rgba(24, 10, 48, 0.90)",
+        "card_border": "#f0abfc",
         "primary": "#f472b6",
         "btn_bg": "linear-gradient(135deg, #9333ea, #db2777)",
         "hl_color": "#fde047",
-        "glow": "rgba(232, 121, 249, 0.55)"
+        "glow": "rgba(240, 171, 252, 0.65)"
     },
     {
         "name": "Emerald Neon & Teal",
-        "bg": "radial-gradient(circle at 20% 20%, #10b981 0%, #064e3b 45%, #041311 95%)",
-        "card_bg": "rgba(6, 36, 30, 0.85)",
-        "card_border": "#34d399",
+        "bg": "radial-gradient(circle at 20% 20%, #059669 0%, #064e3b 45%, #03110f 95%)",
+        "card_bg": "rgba(5, 30, 25, 0.90)",
+        "card_border": "#6ee7b7",
         "primary": "#2dd4bf",
         "btn_bg": "linear-gradient(135deg, #059669, #0d9488)",
         "hl_color": "#fef08a",
-        "glow": "rgba(52, 211, 153, 0.55)"
+        "glow": "rgba(110, 231, 183, 0.65)"
     },
     {
         "name": "Crimson Sunset & Gold",
-        "bg": "radial-gradient(circle at 20% 20%, #f43f5e 0%, #7f1d1d 45%, #180609 95%)",
-        "card_bg": "rgba(45, 10, 20, 0.85)",
-        "card_border": "#fb923c",
+        "bg": "radial-gradient(circle at 20% 20%, #e11d48 0%, #7f1d1d 45%, #140407 95%)",
+        "card_bg": "rgba(40, 8, 16, 0.90)",
+        "card_border": "#fdba74",
         "primary": "#fbbf24",
         "btn_bg": "linear-gradient(135deg, #ea580c, #e11d48)",
-        "hl_color": "#38bdf8",
-        "glow": "rgba(251, 146, 60, 0.55)"
+        "hl_color": "#7dd3fc",
+        "glow": "rgba(253, 186, 116, 0.65)"
     },
     {
         "name": "Electric Indigo & Coral",
-        "bg": "radial-gradient(circle at 20% 20%, #6366f1 0%, #312e81 45%, #090919 95%)",
-        "card_bg": "rgba(23, 21, 58, 0.85)",
-        "card_border": "#818cf8",
+        "bg": "radial-gradient(circle at 20% 20%, #4f46e5 0%, #312e81 45%, #070714 95%)",
+        "card_bg": "rgba(18, 16, 48, 0.90)",
+        "card_border": "#a5b4fc",
         "primary": "#38bdf8",
         "btn_bg": "linear-gradient(135deg, #4f46e5, #0284c7)",
-        "hl_color": "#fbbf24",
-        "glow": "rgba(129, 140, 248, 0.55)"
+        "hl_color": "#fde047",
+        "glow": "rgba(165, 180, 252, 0.65)"
     },
     {
         "name": "Deep Ocean & Neon Lime",
-        "bg": "radial-gradient(circle at 20% 20%, #0284c7 0%, #0f172a 50%, #020617 95%)",
-        "card_bg": "rgba(15, 29, 58, 0.85)",
-        "card_border": "#22d3ee",
-        "primary": "#a3e635",
+        "bg": "radial-gradient(circle at 20% 20%, #0369a1 0%, #0f172a 50%, #020617 95%)",
+        "card_bg": "rgba(12, 24, 48, 0.90)",
+        "card_border": "#67e8f9",
+        "primary": "#bef264",
         "btn_bg": "linear-gradient(135deg, #0891b2, #16a34a)",
-        "hl_color": "#a3e635",
-        "glow": "rgba(34, 211, 238, 0.55)"
+        "hl_color": "#bef264",
+        "glow": "rgba(103, 232, 249, 0.65)"
     }
 ]
 
@@ -322,30 +322,33 @@ def generate_content(history):
     আজকের মূল বিষয়: "{selected_category}"।
     আগের ব্যবহৃত পোস্ট: [{past_topics_str}]
 
-    তোমার কাজ হলো আজকের বিষয়ের ওপর প্রায় ২ মিনিটের একটি চরম তথ্যপূর্ণ, স্ট্যান্ডার্ড মোশন-ইনফোগ্রাফিক ভিডিওর জন্য ১০টি দৃশ্যের (10 scenes) ভিজ্যুয়াল ডেটা এবং একদম বাংলাদেশি মানুষের স্বাভাবিক কথ্য ঢঙের ভয়েসওভার তৈরি করা।
+    তোমার কাজ হলো আজকের বিষয়ের ওপর প্রায় ২ মিনিটের একটি চরম তথ্যপূর্ণ, স্ট্যান্ডার্ড মোশন-ইনফোগ্রাফিক ভিডিওর জন্য থাম্বনেইল শিরোনাম ও ১০টি দৃশ্যের (10 scenes) ভিজ্যুয়াল ডেটা এবং বাংলাদেশি মানুষের স্বাভাবিক কথ্য ঢঙের ভয়েসওভার তৈরি করা।
 
-    ভয়েসওভার ও ক্যাপশনের কঠোর নিয়মাবলি:
+    কঠোর নিয়মাবলি:
     ১. কোনো ভূমিকা ছাড়া সরাসরি দর্শকের সাথে কথা বলার মতো শক্তিশালী হুক দিয়ে শুরু করবে।
     ২. "এটা কি শুধুই... নাকি...?" ধরনের বাক্য বা এম-ড্যাশ (—) একদমই ব্যবহার করবে না।
-    ৩. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ)। কিন্তু `scenes` এর ভেতরে কোথাও কোনো '/' চিহ্ন দেবে না।
-    ৪. `narration` লেখার সময় বাংলাদেশের একজন স্মার্ট মানুষের স্বাভাবিক কথ্য প্রমিত ভাষা ব্যবহার করবে। ইংরেজি শব্দগুলো স্বাভাবিক বাংলায় লিখবে।
+    ৩. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ)। কিন্তু `thumbnail_title` বা `scenes` এর ভেতরে কোথাও কোনো '/' চিহ্ন দেবে না।
+    ৪. গ্রাফিক্সের লেখাগুলো যাতে বড় ও স্পষ্ট দেখায়, সেজন্য প্রতিটি হেডলাইন ও কার্ডের লেখা সংক্ষিপ্ত ও জোরালো (৩-৫ শব্দের মধ্যে) রাখবে।
 
-    অবশ্যই নিচের ১০টি দৃশ্যের কাঠামো মেনে JSON আউটপুট দেবে:
+    অবশ্যই নিচের কাঠামো মেনে JSON আউটপুট দেবে:
     {{
       "topic_title": "টপিকের নাম",
+      "thumbnail_badge": "সতর্কতা / গোপন ট্রিকস / জরুরি টিপস (২ শব্দের মধ্যে)",
+      "thumbnail_title": "থাম্বনেইলের জন্য বড় ও আকর্ষণীয় শিরোনাম (৫-৭ শব্দের মধ্যে, কোনো '/' চিহ্ন ছাড়া)",
+      "thumbnail_highlight": "থাম্বনেইল শিরোনামের যে ২টি শব্দ হলুদ রঙে হাইলাইট হবে",
       "fb_caption": "ফেসবুক পোস্টের ক্যাপশন (শক্তিশালী হুক + 1️⃣, 2️⃣, 3️⃣ সেটিংস → চিহ্নসহ + 📤 বোনাস + কমেন্ট করার আহ্বান + হ্যাশট্যাগ)।",
       "scenes": [
         {{
           "layout": "hook_problem",
-          "heading": "প্রথম দৃশ্যের আকর্ষণীয় হেডলাইন (৪-৬ শব্দের মধ্যে)",
+          "heading": "প্রথম দৃশ্যের আকর্ষণীয় হেডলাইন (৪-৫ শব্দের মধ্যে)",
           "highlight_word": "হেডলাইনের যে শব্দটি হাইলাইট হবে",
           "theme_icon": "📞 বা 📸 বা 🔋 বা 🚀 বা 🔒",
           "phone_top_label": "Incoming Call / Camera Mode / System Alert",
           "phone_main_title": "Unknown Caller / Low Quality / Battery Drain",
-          "phone_sub_text": "+ *** *** **** বা ফোনের মূল সমস্যা সংক্ষেপে",
+          "phone_sub_text": "+ *** *** **** বা মূল সমস্যা সংক্ষেপে",
           "pop_cards": [
-            {{"tag": "সমস্যা ১ / সতর্কতা", "title": "প্রথম পপ-আপ কার্ডের মূল লেখা", "sub": "নিচের লাল সতর্কবার্তা"}},
-            {{"tag": "সমস্যা ২ / ঝুঁকি", "title": "দ্বিতীয় পপ-আপ কার্ডের মূল লেখা", "sub": "নিচের লাল সতর্কবার্তা"}}
+            {{"tag": "সমস্যা ১", "title": "প্রথম পপ-আপ কার্ডের মূল লেখা", "sub": "লাল সতর্কবার্তা"}},
+            {{"tag": "সমস্যা ২", "title": "দ্বিতীয় পপ-আপ কার্ডের মূল লেখা", "sub": "লাল সতর্কবার্তা"}}
           ],
           "pill_badge": "ভয়ংকর ফাঁদ! / আসল কারণ!",
           "narration": "প্রথম দৃশ্যের স্বাভাবিক বাংলাদেশি ভয়েসওভার (২৫-৩৫ শব্দ)।"
@@ -355,13 +358,13 @@ def generate_content(history):
           "heading": "ফলাফল বা ক্ষতির হেডলাইন",
           "highlight_word": "হাইলাইট শব্দ",
           "meters": [
-            {{"label": "১ম মিটারের নাম (যেমন: বিকাশ / Video Quality)", "status": "ফাঁকা! / ঘোলা!"}},
-            {{"label": "২য় মিটারের নাম (যেমন: নগদ / Frame Rate)", "status": "ঝুঁকিতে! / ডাউন!"}},
-            {{"label": "৩য় মিটারের নাম (যেমন: Bank Account / Battery)", "status": "হ্যাকড! / ড্রেইন!"}}
+            {{"label": "১ম মিটার (যেমন: বিকাশ / Video Quality)", "status": "ফাঁকা! / ঘোলা!"}},
+            {{"label": "২য় মিটার (যেমন: নগদ / Frame Rate)", "status": "ঝুঁকিতে! / ডাউন!"}},
+            {{"label": "৩য় মিটার (যেমন: Bank Account / Battery)", "status": "হ্যাকড! / ড্রেইন!"}}
           ],
           "stamp_text": "একদম ফাঁকা! / মারাত্মক ক্ষতি!",
           "right_box_icon": "🕵️‍♂️ বা ⚠️ বা 📱",
-          "right_box_title": "ডান পাশের বক্সের নাম (যেমন: AI Hacker / Default Mode)",
+          "right_box_title": "ডান পাশের বক্সের নাম",
           "narration": "দ্বিতীয় দৃশ্যের ভয়েসওভার (২৫-৩৫ শব্দ)।"
         }},
         {{
@@ -378,12 +381,12 @@ def generate_content(history):
           "step_badge": "১ নম্বর",
           "heading": "প্রথম সেটিংসের নাম",
           "steps_left": [
-            "প্রথম ধাপ (কোথায় ঢুকবেন)",
-            "দ্বিতীয় ধাপ (কোন মেনুতে যাবেন)",
-            "তৃতীয় ধাপ (কোন অপশনে ক্লিক করবেন)"
+            "প্রথম ধাপ",
+            "দ্বিতীয় ধাপ",
+            "তৃতীয় ধাপ"
           ],
           "phone_title": "Settings / অ্যাপের নাম",
-          "phone_items": ["অপশন ১", "অপশন ২", "অপশন ৩ (যেখানে ক্লিক হবে)"],
+          "phone_items": ["অপশন ১", "অপশন ২", "অপশন ৩"],
           "target_index": 2,
           "action_type": "click",
           "narration": "চতুর্থ দৃশ্যের ভয়েসওভার: এক নম্বরে রয়েছে... কোত্থেকে কোথায় ক্লিক করতে হবে তা স্পষ্ট করে বলা।"
@@ -406,7 +409,7 @@ def generate_content(history):
             "তৃতীয় ধাপ"
           ],
           "phone_title": "Settings Menu",
-          "phone_items": ["অপশন ১", "অপশন ২ (যেখানে ক্লিক হবে)", "অপশন ৩"],
+          "phone_items": ["অপশন ১", "অপশন ২", "অপশন ৩"],
           "target_index": 1,
           "action_type": "click",
           "narration": "ষষ্ঠ দৃশ্যের ভয়েসওভার: দুই নম্বরে আছে... কীভাবে ফোনের সেটিংস থেকে এই অপশনে যেতে হবে তার বিবরণ।"
@@ -417,7 +420,7 @@ def generate_content(history):
           "highlight_word": "হাইলাইট শব্দ",
           "window_url": "সুরক্ষা বা ফিচারের নাম",
           "alert_icon": "⚠️ বা ✅",
-          "alert_title": "বড় মেসেজ (যেমন: Dangerous Action Blocked / Ultra HD Active)",
+          "alert_title": "বড় মেসেজ",
           "alert_sub": "নিচের সাবটাইটেল",
           "narration": "সপ্তম দৃশ্যের ভয়েসওভার: এটি চালু করার পর কীভাবে আপনার ফোন সাথে সাথে কাজ করবে তার বিবরণ।"
         }},
@@ -428,7 +431,7 @@ def generate_content(history):
           "steps_left": [
             "প্রথম ধাপ",
             "দ্বিতীয় ধাপ",
-            "তৃতীয় ধাপ (যেটি অন করবেন)"
+            "তৃতীয় ধাপ"
           ],
           "phone_title": "Settings",
           "phone_items": ["অপশন ১", "অপশন ২", "টার্গেট সুইচ অপশন"],
@@ -440,8 +443,8 @@ def generate_content(history):
           "layout": "result_safe",
           "heading": "চূড়ান্ত ফলাফলের হেডলাইন",
           "highlight_word": "আপনার ফোন",
-          "phone_status_title": "ফোনের স্ট্যাটাস (যেমন: Protected / Optimized)",
-          "phone_badge": "🚫 Action Blocked / ✨ 100% Smooth",
+          "phone_status_title": "100% Protected",
+          "phone_badge": "✓ সম্পূর্ণ নিরাপদ",
           "status_pill_1": "ডান পাশের ব্যাজ ১",
           "status_pill_2": "ডান পাশের ব্যাজ ২",
           "narration": "নবম দৃশ্যের ভয়েসওভার: ব্যস! এই তিনটি সেটিংস করার পর আপনার ফোন কীভাবে সম্পূর্ণ নিরাপদ বা স্মুথ হয়ে যাবে।"
@@ -482,11 +485,8 @@ def generate_content(history):
             continue
     raise Exception("All Gemini models failed!")
 
-# ================= GOOGLE VIDS / AI STUDIO NATIVE LIVE AUDIO ENGINE =================
+# ================= GOOGLE VIDS / AI STUDIO NATIVE LIVE AUDIO (DEEP BARITONE) =================
 async def discover_live_audio_model(client):
-    """
-    translate মডেল বাদ দিয়ে শুধুমাত্র আসল Native Audio মডেল খুঁজে বের করবে
-    """
     candidates = [
         "gemini-2.5-flash-native-audio-preview-12-2025",
         "gemini-2.5-flash-native-audio-preview-09-2025",
@@ -528,9 +528,6 @@ async def discover_live_audio_model(client):
     raise RuntimeError("No working Gemini Live Native Audio model found!")
 
 async def generate_google_vids_voice(client, live_model, text, out_wav):
-    """
-    Google Vids / AI Studio-এর 'Orus' ভয়েস দিয়ে দ্রুত ও নির্ভুল ভয়েসওভার তৈরি
-    """
     clean_text = text.replace("/", "").replace("*", "").strip()
 
     config = types.LiveConnectConfig(
@@ -543,10 +540,10 @@ async def generate_google_vids_voice(client, live_model, text, out_wav):
         system_instruction=types.Content(
             parts=[types.Part.from_text(
                 text=(
-                    "You are a professional Bangladeshi tech voiceover artist. "
+                    "You are a professional Bangladeshi tech voiceover artist with a very deep, heavy, rich bass male voice. "
                     "Read the exact Bengali text provided by the user word-for-word. "
                     "Do NOT reply, do NOT greet, do NOT add or skip any words. "
-                    "Speak in a natural, warm, authoritative Bangladeshi male voice."
+                    "Speak in a deep, bold, authoritative Bangladeshi male voice."
                 )
             )]
         )
@@ -554,7 +551,7 @@ async def generate_google_vids_voice(client, live_model, text, out_wav):
 
     pcm_chunks = bytearray()
     async with client.aio.live.connect(model=live_model, config=config) as session:
-        await session.send(input=f"Read this exact Bengali text:\n{clean_text}", end_of_turn=True)
+        await session.send(input=f"Read this exact Bengali text in a deep heavy male voice:\n{clean_text}", end_of_turn=True)
         async for response in session.receive():
             server_content = response.server_content
             if server_content is not None:
@@ -576,9 +573,16 @@ async def generate_google_vids_voice(client, live_model, text, out_wav):
         wf.setframerate(SAMPLE_RATE)
         wf.writeframes(pcm_chunks)
 
+    # কণ্ঠটিকে আরও মোটা ও গম্ভীর করার জন্য স্টুডিও লো-বেস রেজোন্যান্স (100Hz + 185Hz বুস্ট)
     subprocess.run([
         "ffmpeg", "-y", "-i", raw_live_wav,
-        "-af", "highpass=f=65,equalizer=f=130:width_type=h:width=100:g=2.5,acompressor=threshold=-16dB:ratio=2.2:makeup=3.5dB",
+        "-af", (
+            "highpass=f=55,"
+            "equalizer=f=100:width_type=h:width=80:g=5.5,"
+            "equalizer=f=185:width_type=h:width=110:g=3.5,"
+            "equalizer=f=3200:width_type=h:width=1000:g=1.5,"
+            "acompressor=threshold=-16dB:ratio=2.4:makeup=4.0dB"
+        ),
         "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", out_wav
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -590,7 +594,7 @@ async def generate_all_scene_voices(scenes):
     for i, scene in enumerate(scenes):
         out_wav = f"voice_{i+1}.wav"
         text = scene.get("narration", "")
-        print(f"🎙️ Google Vids ভয়েস (Orus) তৈরি হচ্ছে দৃশ্য {i+1}/{len(scenes)}...")
+        print(f"🎙️ Deep Male Voice (Orus) তৈরি হচ্ছে দৃশ্য {i+1}/{len(scenes)}...")
         for attempt in range(3):
             try:
                 await generate_google_vids_voice(client, live_model, text, out_wav)
@@ -609,7 +613,7 @@ def get_wav_duration(wav_path):
     with wave.open(wav_path, "rb") as wf:
         return wf.getnframes() / float(wf.getframerate())
 
-# ================= VIBRANT MULTI-THEME UI & 6-STAGE MOTION BUILDER =================
+# ================= EXTRA LARGE & BRIGHT TYPOGRAPHY + THUMBNAIL BUILDER =================
 def format_heading(text, hl):
     text = text.replace("/", "")
     hl = hl.replace("/", "")
@@ -620,6 +624,71 @@ def format_heading(text, hl):
         words[0] = f'<span class="hl-word">{words[0]}</span>'
     return " ".join(words)
 
+def build_thumbnail_cover_html(data, theme):
+    """
+    ভিডিওর একদম শুরুতে (Thumbnail / Cover Frame) বড় ও চোখধাঁধানো উজ্জ্বল টেক্সট
+    যাতে ফেসবুকে থাম্বনেইলটি বিশাল এবং এক নজরে পড়ার মতো হয়।
+    """
+    title_html = format_heading(
+        data.get("thumbnail_title", data.get("topic_title", "গুরুত্বপূর্ণ টেক সতর্কতা")),
+        data.get("thumbnail_highlight", "")
+    )
+    badge = data.get("thumbnail_badge", "জরুরি সতর্কতা").replace("/", "")
+    icon = data.get("scenes", [{}])[0].get("theme_icon", "⚠️")
+
+    return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap');
+        * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+        body {{
+            width: 1920px; height: 1080px;
+            background: {theme["bg"]};
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            color: #ffffff; overflow: hidden; position: relative;
+            padding: 80px 110px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }}
+        .glow-ring {{
+            position: absolute; width: 900px; height: 900px; border-radius: 50%;
+            background: {theme["glow"]}; filter: blur(160px); opacity: 0.6; z-index: 0;
+        }}
+        .cover-box {{
+            position: relative; z-index: 2; width: 100%; height: 100%;
+            background: rgba(8, 13, 28, 0.78); border: 6px solid {theme["card_border"]};
+            border-radius: 48px; padding: 70px 90px;
+            display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+            box-shadow: 0 30px 90px rgba(0,0,0,0.85), 0 0 60px {theme["glow"]};
+        }}
+        .top-badge {{
+            background: linear-gradient(90deg, #e11d48, #f43f5e);
+            border: 3px solid #ffffff; padding: 18px 55px; border-radius: 60px;
+            font-size: 48px; font-weight: 700; letter-spacing: 1px;
+            box-shadow: 0 15px 40px rgba(244,63,94,0.65);
+        }}
+        .main-thumb-title {{
+            font-size: 96px; font-weight: 700; line-height: 1.22;
+            text-shadow: 0 8px 30px rgba(0,0,0,0.85);
+            margin: 20px 0;
+        }}
+        .hl-word {{
+            color: {theme["hl_color"]};
+            text-shadow: 0 0 35px rgba(253, 224, 71, 0.65);
+        }}
+        .bottom-pill {{
+            background: {theme["btn_bg"]}; border: 3px solid #ffffff;
+            padding: 20px 65px; border-radius: 60px; font-size: 46px; font-weight: 700;
+            box-shadow: 0 15px 45px {theme["glow"]};
+        }}
+    </style></head>
+    <body>
+        <div class="glow-ring"></div>
+        <div class="cover-box">
+            <div class="top-badge">{icon} {badge}</div>
+            <div class="main-thumb-title">{title_html}</div>
+            <div class="bottom-pill">👉 এখনই জেনে নিন বিস্তারিত</div>
+        </div>
+    </body></html>"""
+
 def build_scene_frame_html(scene, step_stage, theme):
     layout = scene.get("layout", "step_guide")
     heading_html = format_heading(scene.get("heading", ""), scene.get("highlight_word", ""))
@@ -627,70 +696,71 @@ def build_scene_frame_html(scene, step_stage, theme):
     orb_offset_x = step_stage * 32
     orb_offset_y = (step_stage % 3) * 22
     phone_float_y = -8 if (step_stage % 2 == 1) else 8
-    scale_active = 1.05 if (step_stage in [2, 4]) else 1.0
+    scale_active = 1.04 if (step_stage in [2, 4]) else 1.0
 
+    # মোবাইলে স্পষ্ট দেখার জন্য সব ফন্ট সাইজ এবং ব্রাইটনেস অনেক বাড়ানো হয়েছে
     common_css = f"""
-        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&family=Inter:wght@600;700&display=swap');
         * {{ box-sizing: border-box; margin: 0; padding: 0; }}
         body {{
             width: 1920px; height: 1080px;
             background: {theme["bg"]};
             font-family: 'Hind Siliguri', 'Inter', 'Noto Sans Bengali', sans-serif;
             color: #ffffff; overflow: hidden; position: relative;
-            padding: 70px 100px;
+            padding: 55px 80px;
         }}
         .bg-orb-1 {{
-            position: absolute; width: 650px; height: 650px; border-radius: 50%;
-            background: {theme["glow"]}; filter: blur(130px); opacity: 0.45;
+            position: absolute; width: 700px; height: 700px; border-radius: 50%;
+            background: {theme["glow"]}; filter: blur(130px); opacity: 0.55;
             top: {-120 + orb_offset_y}px; right: {-100 + orb_offset_x}px; z-index: 0;
         }}
         .bg-orb-2 {{
-            position: absolute; width: 550px; height: 550px; border-radius: 50%;
-            background: {theme["primary"]}; filter: blur(150px); opacity: 0.25;
+            position: absolute; width: 600px; height: 600px; border-radius: 50%;
+            background: {theme["primary"]}; filter: blur(150px); opacity: 0.35;
             bottom: {-150 - orb_offset_y}px; left: {80 + orb_offset_x}px; z-index: 0;
         }}
         .content-wrap {{ position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }}
-        .hl-word {{ color: {theme["hl_color"]}; text-shadow: 0 0 25px rgba(250, 204, 21, 0.45); }}
-        .top-title {{ font-size: 58px; font-weight: 700; line-height: 1.25; margin-bottom: 30px; letter-spacing: -0.5px; text-shadow: 0 6px 20px rgba(0,0,0,0.5); }}
+        .hl-word {{ color: {theme["hl_color"]}; text-shadow: 0 0 30px rgba(253, 224, 71, 0.65); }}
+        .top-title {{ font-size: 74px; font-weight: 700; line-height: 1.22; margin-bottom: 28px; letter-spacing: -0.5px; text-shadow: 0 6px 24px rgba(0,0,0,0.65); }}
         .badge-header {{
-            display: inline-flex; align-items: center; gap: 24px;
-            background: {theme["card_bg"]}; border: 3px solid {theme["card_border"]};
-            padding: 14px 38px 14px 18px; border-radius: 24px; margin-bottom: 35px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.5), 0 0 25px {theme["glow"]};
+            display: inline-flex; align-items: center; gap: 26px;
+            background: {theme["card_bg"]}; border: 4px solid {theme["card_border"]};
+            padding: 16px 42px 16px 20px; border-radius: 26px; margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 30px {theme["glow"]};
             align-self: flex-start;
         }}
         .badge-pill {{
-            background: {theme["btn_bg"]}; color: #fff; font-weight: 700; font-size: 32px;
-            padding: 10px 28px; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+            background: {theme["btn_bg"]}; color: #fff; font-weight: 700; font-size: 40px;
+            padding: 12px 32px; border-radius: 18px; box-shadow: 0 6px 18px rgba(0,0,0,0.4);
         }}
-        .badge-text {{ font-size: 42px; font-weight: 700; color: #ffffff; }}
+        .badge-text {{ font-size: 52px; font-weight: 700; color: #ffffff; }}
         .phone-frame {{
-            width: 480px; height: 810px; background: rgba(8, 13, 26, 0.94);
-            border: 6px solid {theme["card_border"]}; border-radius: 54px;
-            padding: 40px 28px; display: flex; flex-direction: column; gap: 20px;
-            box-shadow: 0 30px 70px rgba(0,0,0,0.8), 0 0 40px {theme["glow"]};
+            width: 550px; height: 830px; background: rgba(8, 13, 26, 0.96);
+            border: 7px solid {theme["card_border"]}; border-radius: 56px;
+            padding: 40px 30px; display: flex; flex-direction: column; gap: 22px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.85), 0 0 45px {theme["glow"]};
             position: relative; transform: translateY({phone_float_y}px);
         }}
         .glass-card {{
-            background: {theme["card_bg"]}; border: 2.5px solid {theme["card_border"]};
-            border-radius: 26px; padding: 26px 34px;
-            box-shadow: 0 20px 45px rgba(0,0,0,0.5), 0 0 25px rgba(255,255,255,0.06);
+            background: {theme["card_bg"]}; border: 3px solid {theme["card_border"]};
+            border-radius: 28px; padding: 28px 36px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.55), 0 0 28px rgba(255,255,255,0.08);
         }}
         .hidden {{ opacity: 0; transform: translateY(30px) scale(0.92); }}
         .visible {{ opacity: 1; transform: translateY(0) scale(1.0); }}
         .pop-scale {{ opacity: 1; transform: scale({scale_active}); }}
         .cursor-ring {{
-            width: 62px; height: 62px; border-radius: 50%;
-            background: rgba(255, 255, 255, 0.4); border: 4px solid #ffffff;
-            box-shadow: 0 0 30px #ffffff, 0 0 60px {theme["primary"]};
-            display: inline-flex; align-items: center; justify-content: center;
+            width: 72px; height: 72px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45); border: 5px solid #ffffff;
+            box-shadow: 0 0 35px #ffffff, 0 0 65px {theme["primary"]};
+            display: inline-flex; align-items: center; justify-content: center; font-size: 36px;
         }}
         .toggle-switch {{
-            width: 82px; height: 44px; background: #334155; border-radius: 30px;
-            padding: 5px; display: flex; align-items: center; border: 2px solid rgba(255,255,255,0.2);
+            width: 96px; height: 52px; background: #334155; border-radius: 34px;
+            padding: 6px; display: flex; align-items: center; border: 2px solid rgba(255,255,255,0.3); flex-shrink: 0;
         }}
-        .toggle-switch.on {{ background: {theme["btn_bg"]}; justify-content: flex-end; box-shadow: 0 0 20px {theme["glow"]}; }}
-        .toggle-knob {{ width: 32px; height: 32px; background: #fff; border-radius: 50%; }}
+        .toggle-switch.on {{ background: {theme["btn_bg"]}; justify-content: flex-end; box-shadow: 0 0 25px {theme["glow"]}; }}
+        .toggle-knob {{ width: 38px; height: 38px; background: #fff; border-radius: 50%; }}
     """
 
     body_html = ""
@@ -705,33 +775,33 @@ def build_scene_frame_html(scene, step_stage, theme):
 
         body_html = f"""
         <div class="top-title">{heading_html}</div>
-        <div style="display:flex; align-items:center; gap:90px; flex:1;">
-            <div class="phone-frame" style="height:760px; justify-content:space-between; align-items:center; text-align:center; padding:50px 30px;">
-                <div style="color:#cbd5e1; font-size:26px; font-weight:600;">{scene.get("phone_top_label", "System Status").replace('/', '')}</div>
-                <div style="width:160px; height:160px; border-radius:50%; background:rgba(255,255,255,0.08); border:4px solid {theme["primary"]}; display:flex; align-items:center; justify-content:center; font-size:78px; box-shadow:0 0 45px {theme["glow"]}; transform:scale({scale_active});">
+        <div style="display:flex; align-items:center; gap:75px; flex:1;">
+            <div class="phone-frame" style="height:770px; justify-content:space-between; align-items:center; text-align:center; padding:50px 30px;">
+                <div style="color:#e2e8f0; font-size:32px; font-weight:700;">{scene.get("phone_top_label", "System Status").replace('/', '')}</div>
+                <div style="width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,0.1); border:5px solid {theme["primary"]}; display:flex; align-items:center; justify-content:center; font-size:90px; box-shadow:0 0 50px {theme["glow"]}; transform:scale({scale_active});">
                     {scene.get("theme_icon", "📱")}
                 </div>
                 <div>
-                    <div style="font-size:38px; font-weight:700; margin-bottom:10px;">{scene.get("phone_main_title", "Alert").replace('/', '')}</div>
-                    <div style="color:#94a3b8; font-size:26px;">{scene.get("phone_sub_text", "Check Settings").replace('/', '')}</div>
+                    <div style="font-size:46px; font-weight:700; margin-bottom:12px;">{scene.get("phone_main_title", "Alert").replace('/', '')}</div>
+                    <div style="color:#cbd5e1; font-size:32px; font-weight:600;">{scene.get("phone_sub_text", "Check Settings").replace('/', '')}</div>
                 </div>
                 <div style="display:flex; justify-content:space-around; width:100%; padding:0 25px;">
-                    <div style="width:86px; height:86px; border-radius:50%; background:#ef4444; display:flex; align-items:center; justify-content:center; font-size:36px; box-shadow:0 0 25px rgba(239,68,68,0.6);">✕</div>
-                    <div style="width:86px; height:86px; border-radius:50%; background:{theme["btn_bg"]}; display:flex; align-items:center; justify-content:center; font-size:36px; box-shadow:0 0 25px {theme["glow"]};">✓</div>
+                    <div style="width:94px; height:94px; border-radius:50%; background:#ef4444; display:flex; align-items:center; justify-content:center; font-size:42px; box-shadow:0 0 30px rgba(239,68,68,0.7);">✕</div>
+                    <div style="width:94px; height:94px; border-radius:50%; background:{theme["btn_bg"]}; display:flex; align-items:center; justify-content:center; font-size:42px; box-shadow:0 0 30px {theme["glow"]};">✓</div>
                 </div>
             </div>
-            <div style="display:flex; flex-direction:column; gap:32px; flex:1;">
-                <div class="glass-card {c1_vis}" style="max-width:740px;">
-                    <div style="color:{theme["primary"]}; font-size:27px; font-weight:700; margin-bottom:8px;">⚡ {cards[0].get('tag','').replace('/', '')}</div>
-                    <div style="font-size:37px; font-weight:700; margin-bottom:8px;">{cards[0].get('title','').replace('/', '')}</div>
-                    <div style="color:{theme["hl_color"]}; font-size:30px; font-weight:600;">{cards[0].get('sub','').replace('/', '')}</div>
+            <div style="display:flex; flex-direction:column; gap:34px; flex:1;">
+                <div class="glass-card {c1_vis}" style="max-width:950px;">
+                    <div style="color:{theme["primary"]}; font-size:34px; font-weight:700; margin-bottom:10px;">⚡ {cards[0].get('tag','').replace('/', '')}</div>
+                    <div style="font-size:46px; font-weight:700; margin-bottom:10px; line-height:1.25;">{cards[0].get('title','').replace('/', '')}</div>
+                    <div style="color:{theme["hl_color"]}; font-size:36px; font-weight:700;">{cards[0].get('sub','').replace('/', '')}</div>
                 </div>
-                <div class="glass-card {c2_vis}" style="max-width:740px;">
-                    <div style="color:{theme["primary"]}; font-size:27px; font-weight:700; margin-bottom:8px;">🔔 {cards[1].get('tag','').replace('/', '')}</div>
-                    <div style="font-size:37px; font-weight:700; margin-bottom:8px;">{cards[1].get('title','').replace('/', '')}</div>
-                    <div style="color:{theme["hl_color"]}; font-size:30px; font-weight:600;">{cards[1].get('sub','').replace('/', '')}</div>
+                <div class="glass-card {c2_vis}" style="max-width:950px;">
+                    <div style="color:{theme["primary"]}; font-size:34px; font-weight:700; margin-bottom:10px;">🔔 {cards[1].get('tag','').replace('/', '')}</div>
+                    <div style="font-size:46px; font-weight:700; margin-bottom:10px; line-height:1.25;">{cards[1].get('title','').replace('/', '')}</div>
+                    <div style="color:{theme["hl_color"]}; font-size:36px; font-weight:700;">{cards[1].get('sub','').replace('/', '')}</div>
                 </div>
-                <div class="{p_vis}" style="align-self:flex-end; margin-right:100px; background:linear-gradient(90deg, #e11d48, #f43f5e); padding:18px 46px; border-radius:45px; font-size:36px; font-weight:700; box-shadow:0 12px 35px rgba(244,63,94,0.65);">
+                <div class="{p_vis}" style="align-self:flex-start; background:linear-gradient(90deg, #e11d48, #f43f5e); border:3px solid #fff; padding:20px 52px; border-radius:50px; font-size:44px; font-weight:700; box-shadow:0 12px 35px rgba(244,63,94,0.7);">
                     ⚠️ {scene.get("pill_badge", "জরুরি সতর্কতা!").replace('/', '')}
                 </div>
             </div>
@@ -754,14 +824,14 @@ def build_scene_frame_html(scene, step_stage, theme):
                 continue
             bar_w = "14%" if drained else "88%"
             bar_col = "#ff2a5f" if drained else theme["primary"]
-            st_txt = f'<span style="color:{theme["hl_color"]}; font-weight:700;">{m.get("status", "ডাউন!").replace("/", "")}</span>' if drained else '<span style="color:#cbd5e1;">Active</span>'
+            st_txt = f'<span style="color:{theme["hl_color"]}; font-weight:700;">{m.get("status", "ডাউন!").replace("/", "")}</span>' if drained else '<span style="color:#e2e8f0;">Active</span>'
             m_html += f"""
-            <div class="glass-card" style="width:560px; padding:22px 32px; transform:scale({scale_active if idx == step_stage else 1.0});">
-                <div style="display:flex; justify-content:space-between; font-size:35px; font-weight:700; margin-bottom:14px;">
+            <div class="glass-card" style="width:680px; padding:26px 36px; transform:scale({scale_active if idx == step_stage else 1.0});">
+                <div style="display:flex; justify-content:space-between; font-size:42px; font-weight:700; margin-bottom:16px;">
                     <span>{m.get("label", "Status").replace("/", "")}</span>{st_txt}
                 </div>
-                <div style="width:100%; height:16px; background:rgba(0,0,0,0.45); border-radius:10px; overflow:hidden;">
-                    <div style="width:{bar_w}; height:100%; background:{bar_col}; border-radius:10px; box-shadow:0 0 15px {bar_col};"></div>
+                <div style="width:100%; height:20px; background:rgba(0,0,0,0.5); border-radius:12px; overflow:hidden;">
+                    <div style="width:{bar_w}; height:100%; background:{bar_col}; border-radius:12px; box-shadow:0 0 18px {bar_col};"></div>
                 </div>
             </div>
             """
@@ -771,17 +841,13 @@ def build_scene_frame_html(scene, step_stage, theme):
         <div style="display:flex; justify-content:space-between; align-items:center; flex:1;">
             <div style="display:flex; flex-direction:column; gap:24px;">
                 {m_html}
-                <div class="{stamp_vis}" style="margin-top:16px; background:rgba(225,29,72,0.2); border:5px solid #ff2a5f; color:#ffffff; font-size:56px; font-weight:700; padding:12px 45px; border-radius:22px; display:inline-block; transform:rotate(-3deg); box-shadow:0 0 40px rgba(255,42,95,0.6); text-align:center;">
+                <div class="{stamp_vis}" style="margin-top:16px; background:rgba(225,29,72,0.28); border:6px solid #ff2a5f; color:#ffffff; font-size:66px; font-weight:700; padding:14px 50px; border-radius:24px; display:inline-block; transform:rotate(-3deg); box-shadow:0 0 45px rgba(255,42,95,0.7); text-align:center;">
                     {scene.get("stamp_text", "মারাত্মক ঝুঁকি!").replace('/', '')}
                 </div>
             </div>
-            <svg width="380" height="200" style="position:absolute; left:640px; top:420px;">
-                <line x1="0" y1="50" x2="350" y2="110" stroke="{theme["hl_color"]}" stroke-width="7" stroke-dasharray="18,12"/>
-                <circle cx="350" cy="110" r="14" fill="{theme["hl_color"]}"/>
-            </svg>
-            <div class="glass-card" style="width:480px; height:430px; margin-right:50px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:25px; border-color:{theme["hl_color"]}; box-shadow:0 0 55px {theme["glow"]}; transform:scale({scale_active});">
-                <div style="font-size:115px;">{scene.get("right_box_icon", "⚠️")}</div>
-                <div style="font-size:40px; font-weight:700; color:#ffffff; text-align:center;">{scene.get("right_box_title", "System Risk").replace('/', '')}</div>
+            <div class="glass-card" style="width:520px; height:460px; margin-right:30px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; border-color:{theme["hl_color"]}; box-shadow:0 0 60px {theme["glow"]}; transform:scale({scale_active});">
+                <div style="font-size:135px;">{scene.get("right_box_icon", "⚠️")}</div>
+                <div style="font-size:48px; font-weight:700; color:#ffffff; text-align:center;">{scene.get("right_box_title", "System Risk").replace('/', '')}</div>
             </div>
         </div>
         """
@@ -793,16 +859,16 @@ def build_scene_frame_html(scene, step_stage, theme):
         body_html = f"""
         <div class="top-title" style="text-align:center;">{heading_html}</div>
         <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; position:relative;">
-            <div class="{d_vis}" style="position:absolute; left:120px; top:220px; background:rgba(225,29,72,0.35); border:3px solid #fb7185; padding:18px 38px; border-radius:45px; font-size:33px; font-weight:700; color:#fff; box-shadow:0 10px 30px rgba(225,29,72,0.4);">
+            <div class="{d_vis}" style="position:absolute; left:60px; top:200px; background:rgba(225,29,72,0.45); border:4px solid #fb7185; padding:22px 44px; border-radius:50px; font-size:40px; font-weight:700; color:#fff; box-shadow:0 10px 35px rgba(225,29,72,0.5);">
                 ✕ {scene.get("left_tag", "Problem 1").replace('/', '')}
             </div>
-            <div class="{d_vis}" style="position:absolute; right:120px; top:260px; background:rgba(225,29,72,0.35); border:3px solid #fb7185; padding:18px 38px; border-radius:45px; font-size:33px; font-weight:700; color:#fff; box-shadow:0 10px 30px rgba(225,29,72,0.4);">
+            <div class="{d_vis}" style="position:absolute; right:60px; top:240px; background:rgba(225,29,72,0.45); border:4px solid #fb7185; padding:22px 44px; border-radius:50px; font-size:40px; font-weight:700; color:#fff; box-shadow:0 10px 35px rgba(225,29,72,0.5);">
                 ✕ {scene.get("right_tag", "Problem 2").replace('/', '')}
             </div>
-            <div style="width:300px; height:350px; background:{theme["btn_bg"]}; clip-path:polygon(50% 0%, 100% 20%, 100% 65%, 50% 100%, 0% 65%, 0% 20%); display:flex; align-items:center; justify-content:center; box-shadow:0 0 90px {theme["glow"]}; transform:scale({scale_active});">
-                <span class="{chk_vis}" style="font-size:135px; color:#fff; font-weight:700;">✓</span>
+            <div style="width:320px; height:370px; background:{theme["btn_bg"]}; clip-path:polygon(50% 0%, 100% 20%, 100% 65%, 50% 100%, 0% 65%, 0% 20%); display:flex; align-items:center; justify-content:center; box-shadow:0 0 95px {theme["glow"]}; transform:scale({scale_active});">
+                <span class="{chk_vis}" style="font-size:150px; color:#fff; font-weight:700;">✓</span>
             </div>
-            <div class="{b_vis}" style="margin-top:55px; background:{theme["btn_bg"]}; border:3px solid #ffffff; padding:20px 60px; border-radius:50px; font-size:38px; font-weight:700; box-shadow:0 15px 45px {theme["glow"]};">
+            <div class="{b_vis}" style="margin-top:50px; background:{theme["btn_bg"]}; border:4px solid #ffffff; padding:22px 68px; border-radius:55px; font-size:46px; font-weight:700; box-shadow:0 15px 45px {theme["glow"]};">
                 ✨ {scene.get("bottom_pill", "১০০% কার্যকর সমাধান").replace('/', '')}
             </div>
         </div>
@@ -819,11 +885,11 @@ def build_scene_frame_html(scene, step_stage, theme):
             if idx > step_stage:
                 continue
             is_curr = (idx == min(step_stage, len(steps) - 1))
-            box_style = f"background:{theme['btn_bg']}; border:3px solid #ffffff; color:#fff; font-weight:700; box-shadow:0 0 35px {theme['glow']}; transform:scale({scale_active});" if is_curr else f"background:{theme['card_bg']}; border:2px solid {theme['card_border']}; color:#e2e8f0;"
+            box_style = f"background:{theme['btn_bg']}; border:4px solid #ffffff; color:#fff; font-weight:700; box-shadow:0 0 38px {theme['glow']}; transform:scale({scale_active});" if is_curr else f"background:{theme['card_bg']}; border:2.5px solid {theme['card_border']}; color:#f1f5f9;"
             icon = "👆" if is_curr else "✓"
             steps_html += f"""
-            <div style="padding:24px 34px; border-radius:24px; font-size:35px; display:flex; align-items:center; gap:22px; {box_style}">
-                <span style="background:rgba(0,0,0,0.35); color:#fff; width:48px; height:48px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:26px;">{icon}</span>
+            <div style="padding:26px 36px; border-radius:26px; font-size:42px; font-weight:700; display:flex; align-items:center; gap:24px; {box_style}">
+                <span style="background:rgba(0,0,0,0.4); color:#fff; width:56px; height:56px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:30px; flex-shrink:0;">{icon}</span>
                 <span>{st.replace('/', '')}</span>
             </div>
             """
@@ -831,7 +897,7 @@ def build_scene_frame_html(scene, step_stage, theme):
         phone_items_html = ""
         for idx, it in enumerate(items[:4]):
             is_target = (idx == t_idx and step_stage >= 3)
-            row_bg = f"background:{theme['btn_bg']}; border:3px solid #ffffff; box-shadow:0 0 25px {theme['glow']}; transform:scale({scale_active});" if is_target else "background:rgba(255,255,255,0.06); border:2px solid rgba(255,255,255,0.15);"
+            row_bg = f"background:{theme['btn_bg']}; border:4px solid #ffffff; box-shadow:0 0 30px {theme['glow']}; transform:scale({scale_active});" if is_target else "background:rgba(255,255,255,0.08); border:2px solid rgba(255,255,255,0.2);"
             right_el = ""
             if act_type == "toggle":
                 on_cls = "on" if (idx == t_idx and step_stage >= 4) else ""
@@ -840,7 +906,7 @@ def build_scene_frame_html(scene, step_stage, theme):
                 right_el = '<div class="cursor-ring">👆</div>'
 
             phone_items_html += f"""
-            <div style="padding:26px 28px; border-radius:22px; font-size:31px; font-weight:700; display:flex; justify-content:space-between; align-items:center; {row_bg}">
+            <div style="padding:28px 30px; border-radius:24px; font-size:38px; font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:15px; {row_bg}">
                 <span>{it.replace('/', '')}</span>
                 {right_el}
             </div>
@@ -851,13 +917,13 @@ def build_scene_frame_html(scene, step_stage, theme):
             <span class="badge-pill">{scene.get("step_badge", "১ নম্বর").replace('/', '')}</span>
             <span class="badge-text">{scene.get("heading", "").replace('/', '')}</span>
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:80px; flex:1;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:65px; flex:1;">
             <div style="flex:1; display:flex; flex-direction:column; gap:24px;">
                 {steps_html}
-                <div style="color:#cbd5e1; font-size:27px; margin-top:12px;">💡 ফোনভেদে menu এর নাম একটু আলাদা হতে পারে</div>
+                <div style="color:#e2e8f0; font-size:32px; font-weight:600; margin-top:10px;">💡 ফোনভেদে menu এর নাম একটু আলাদা হতে পারে</div>
             </div>
-            <div class="phone-frame" style="width:520px; height:750px;">
-                <div style="font-size:36px; font-weight:700; padding-bottom:20px; border-bottom:2px solid rgba(255,255,255,0.15); display:flex; justify-content:space-between; color:{theme['hl_color']};">
+            <div class="phone-frame" style="width:580px; height:760px;">
+                <div style="font-size:42px; font-weight:700; padding-bottom:20px; border-bottom:2px solid rgba(255,255,255,0.2); display:flex; justify-content:space-between; color:{theme['hl_color']};">
                     <span>📱 {scene.get("phone_title", "Settings").replace('/', '')}</span>
                     <span>⋮</span>
                 </div>
@@ -875,27 +941,27 @@ def build_scene_frame_html(scene, step_stage, theme):
         t2_vis = "pop-scale" if step_stage >= 3 else "hidden"
 
         body_html = f"""
-        <div style="display:flex; justify-content:space-between; align-items:center; height:100%; gap:80px;">
-            <div class="phone-frame" style="width:520px; height:810px;">
-                <div style="font-size:36px; font-weight:700; padding-bottom:20px; border-bottom:2px solid rgba(255,255,255,0.15); color:{theme['hl_color']};">
+        <div style="display:flex; justify-content:space-between; align-items:center; height:100%; gap:70px;">
+            <div class="phone-frame" style="width:560px; height:810px;">
+                <div style="font-size:42px; font-weight:700; padding-bottom:20px; border-bottom:2px solid rgba(255,255,255,0.2); color:{theme['hl_color']};">
                     ⚙️ {scene.get("phone_title", "Settings").replace('/', '')}
                 </div>
-                <div style="background:rgba(255,255,255,0.08); border:2px solid {theme['card_border']}; padding:26px; border-radius:22px; display:flex; justify-content:space-between; align-items:center; font-size:30px; font-weight:700;">
+                <div style="background:rgba(255,255,255,0.1); border:3px solid {theme['card_border']}; padding:28px; border-radius:24px; display:flex; justify-content:space-between; align-items:center; font-size:36px; font-weight:700; gap:14px;">
                     <span>{toggles[0].replace('/', '')}</span>
                     <div class="toggle-switch {t1_on}"><div class="toggle-knob"></div></div>
                 </div>
-                <div style="background:rgba(255,255,255,0.08); border:2px solid {theme['card_border']}; padding:26px; border-radius:22px; display:flex; justify-content:space-between; align-items:center; font-size:30px; font-weight:700;">
+                <div style="background:rgba(255,255,255,0.1); border:3px solid {theme['card_border']}; padding:28px; border-radius:24px; display:flex; justify-content:space-between; align-items:center; font-size:36px; font-weight:700; gap:14px;">
                     <span>{toggles[1].replace('/', '')}</span>
                     <div class="toggle-switch {t2_on}"><div class="toggle-knob"></div></div>
                 </div>
             </div>
-            <div style="flex:1; display:flex; flex-direction:column; gap:35px;">
+            <div style="flex:1; display:flex; flex-direction:column; gap:36px;">
                 <div class="top-title" style="margin-bottom:10px;">{heading_html}</div>
-                <div class="glass-card" style="display:flex; justify-content:space-between; align-items:center; font-size:38px; font-weight:700; transform:scale({scale_active});">
+                <div class="glass-card" style="display:flex; justify-content:space-between; align-items:center; font-size:44px; font-weight:700; gap:20px; transform:scale({scale_active});">
                     <span>{toggles[0].replace('/', '')}</span>
                     <div class="toggle-switch {t1_on}" style="transform:scale(1.25);"><div class="toggle-knob"></div></div>
                 </div>
-                <div class="glass-card {t2_vis}" style="display:flex; justify-content:space-between; align-items:center; font-size:38px; font-weight:700;">
+                <div class="glass-card {t2_vis}" style="display:flex; justify-content:space-between; align-items:center; font-size:44px; font-weight:700; gap:20px;">
                     <span>{toggles[1].replace('/', '')}</span>
                     <div class="toggle-switch {t2_on}" style="transform:scale(1.25);"><div class="toggle-knob"></div></div>
                 </div>
@@ -905,32 +971,32 @@ def build_scene_frame_html(scene, step_stage, theme):
 
     elif layout in ["visual_proof", "browser_warning"]:
         is_active = step_stage >= 2
-        bg_col = theme["btn_bg"] if is_active else "rgba(15, 23, 42, 0.9)"
+        bg_col = theme["btn_bg"] if is_active else "rgba(15, 23, 42, 0.92)"
         if "⚠️" in scene.get("alert_icon", "⚠️") and is_active:
             bg_col = "linear-gradient(135deg, #e11d48 0%, #881337 100%)"
         content_inside = f"""
-            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:430px; text-align:center; transform:scale({scale_active});">
-                <div style="font-size:115px; margin-bottom:15px;">{scene.get("alert_icon", "🛡️")}</div>
-                <div style="font-size:58px; font-weight:700; margin-bottom:12px;">{scene.get("alert_title", "Feature Active").replace('/', '')}</div>
-                <div style="font-size:36px; color:#fef08a; font-weight:600;">{scene.get("alert_sub", "সফলভাবে চালু হয়েছে").replace('/', '')}</div>
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:450px; text-align:center; padding:0 40px; transform:scale({scale_active});">
+                <div style="font-size:130px; margin-bottom:16px;">{scene.get("alert_icon", "🛡️")}</div>
+                <div style="font-size:68px; font-weight:700; margin-bottom:14px;">{scene.get("alert_title", "Feature Active").replace('/', '')}</div>
+                <div style="font-size:44px; color:#fef08a; font-weight:700;">{scene.get("alert_sub", "সফলভাবে চালু হয়েছে").replace('/', '')}</div>
             </div>
         """ if is_active else """
-            <div style="padding:55px; display:flex; flex-direction:column; gap:28px;">
-                <div style="width:50%; height:32px; background:rgba(255,255,255,0.12); border-radius:14px;"></div>
-                <div style="width:80%; height:32px; background:rgba(255,255,255,0.12); border-radius:14px;"></div>
-                <div style="width:65%; height:32px; background:rgba(255,255,255,0.12); border-radius:14px;"></div>
+            <div style="padding:55px; display:flex; flex-direction:column; gap:30px;">
+                <div style="width:55%; height:36px; background:rgba(255,255,255,0.16); border-radius:14px;"></div>
+                <div style="width:85%; height:36px; background:rgba(255,255,255,0.16); border-radius:14px;"></div>
+                <div style="width:70%; height:36px; background:rgba(255,255,255,0.16); border-radius:14px;"></div>
             </div>
         """
         body_html = f"""
         <div class="top-title">{heading_html}</div>
-        <div style="width:1480px; height:640px; margin:0 auto; background:{bg_col}; border:4px solid #ffffff; border-radius:32px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,0.8), 0 0 50px {theme['glow']};">
-            <div style="background:rgba(0,0,0,0.55); padding:22px 35px; display:flex; align-items:center; gap:30px; border-bottom:2px solid rgba(255,255,255,0.2);">
-                <div style="display:flex; gap:12px;">
-                    <div style="width:22px; height:22px; border-radius:50%; background:#ef4444;"></div>
-                    <div style="width:22px; height:22px; border-radius:50%; background:#f59e0b;"></div>
-                    <div style="width:22px; height:22px; border-radius:50%; background:#10b981;"></div>
+        <div style="width:1580px; height:660px; margin:0 auto; background:{bg_col}; border:5px solid #ffffff; border-radius:34px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,0.85), 0 0 55px {theme['glow']};">
+            <div style="background:rgba(0,0,0,0.6); padding:24px 38px; display:flex; align-items:center; gap:30px; border-bottom:2px solid rgba(255,255,255,0.25);">
+                <div style="display:flex; gap:14px;">
+                    <div style="width:24px; height:24px; border-radius:50%; background:#ef4444;"></div>
+                    <div style="width:24px; height:24px; border-radius:50%; background:#f59e0b;"></div>
+                    <div style="width:24px; height:24px; border-radius:50%; background:#10b981;"></div>
                 </div>
-                <div style="background:rgba(255,255,255,0.1); padding:12px 30px; border-radius:14px; width:700px; font-size:28px; color:{theme['hl_color']}; font-weight:700;">
+                <div style="background:rgba(255,255,255,0.12); padding:14px 34px; border-radius:16px; width:820px; font-size:34px; color:{theme['hl_color']}; font-weight:700;">
                     ⚡ {scene.get("window_url", "System Protection").replace('/', '')}
                 </div>
             </div>
@@ -942,29 +1008,29 @@ def build_scene_frame_html(scene, step_stage, theme):
         p1_vis = "pop-scale" if step_stage >= 2 else "hidden"
         p2_vis = "pop-scale" if step_stage >= 4 else "hidden"
         body_html = f"""
-        <div style="display:flex; justify-content:space-between; align-items:center; height:100%;">
-            <div class="top-title" style="max-width:520px;">{heading_html}</div>
-            <div class="phone-frame" style="width:490px; height:810px; align-items:center; justify-content:space-between; text-align:center; padding:55px 30px;">
-                <div style="font-size:28px; color:{theme['hl_color']}; font-weight:700;">System Protected</div>
-                <div style="width:165px; height:165px; border-radius:50%; background:{theme['btn_bg']}; border:4px solid #ffffff; display:flex; align-items:center; justify-content:center; font-size:84px; box-shadow:0 0 50px {theme['glow']}; transform:scale({scale_active});">
+        <div style="display:flex; justify-content:space-between; align-items:center; height:100%; gap:40px;">
+            <div class="top-title" style="max-width:560px;">{heading_html}</div>
+            <div class="phone-frame" style="width:520px; height:810px; align-items:center; justify-content:space-between; text-align:center; padding:55px 30px;">
+                <div style="font-size:34px; color:{theme['hl_color']}; font-weight:700;">System Protected</div>
+                <div style="width:180px; height:180px; border-radius:50%; background:{theme['btn_bg']}; border:5px solid #ffffff; display:flex; align-items:center; justify-content:center; font-size:94px; box-shadow:0 0 55px {theme['glow']}; transform:scale({scale_active});">
                     🛡️
                 </div>
                 <div>
-                    <div style="font-size:42px; font-weight:700; margin-bottom:14px;">{scene.get("phone_status_title", "100% Active").replace('/', '')}</div>
+                    <div style="font-size:48px; font-weight:700; margin-bottom:14px;">{scene.get("phone_status_title", "100% Active").replace('/', '')}</div>
                 </div>
-                <div class="{p1_vis}" style="background:{theme['btn_bg']}; border:2px solid #fff; color:#ffffff; padding:18px 35px; border-radius:20px; font-size:31px; font-weight:700; width:94%;">
+                <div class="{p1_vis}" style="background:{theme['btn_bg']}; border:3px solid #fff; color:#ffffff; padding:20px 35px; border-radius:22px; font-size:38px; font-weight:700; width:95%;">
                     {scene.get("phone_badge", "✓ সম্পূর্ণ নিরাপদ").replace('/', '')}
                 </div>
                 <div style="display:flex; justify-content:space-around; width:100%;">
-                    <div style="width:84px; height:84px; border-radius:50%; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; font-size:36px;">⚙️</div>
-                    <div style="width:84px; height:84px; border-radius:50%; background:{theme['btn_bg']}; display:flex; align-items:center; justify-content:center; font-size:36px;">✓</div>
+                    <div style="width:90px; height:90px; border-radius:50%; background:rgba(255,255,255,0.14); display:flex; align-items:center; justify-content:center; font-size:40px;">⚙️</div>
+                    <div style="width:90px; height:90px; border-radius:50%; background:{theme['btn_bg']}; display:flex; align-items:center; justify-content:center; font-size:40px;">✓</div>
                 </div>
             </div>
-            <div style="display:flex; flex-direction:column; gap:32px; width:470px;">
-                <div class="{p1_vis}" style="background:linear-gradient(90deg, #e11d48, #f43f5e); padding:22px 38px; border-radius:45px; font-size:33px; font-weight:700; text-align:center; box-shadow:0 12px 35px rgba(244,63,94,0.5);">
+            <div style="display:flex; flex-direction:column; gap:36px; width:540px;">
+                <div class="{p1_vis}" style="background:linear-gradient(90deg, #e11d48, #f43f5e); border:3px solid #fff; padding:26px 40px; border-radius:50px; font-size:40px; font-weight:700; text-align:center; box-shadow:0 12px 35px rgba(244,63,94,0.6);">
                     {scene.get("status_pill_1", "সমস্যা চিরতরে বন্ধ").replace('/', '')}
                 </div>
-                <div class="{p2_vis}" style="background:{theme['btn_bg']}; border:2px solid #fff; padding:22px 38px; border-radius:45px; font-size:33px; font-weight:700; text-align:center; box-shadow:0 12px 35px {theme['glow']};">
+                <div class="{p2_vis}" style="background:{theme['btn_bg']}; border:3px solid #fff; padding:26px 40px; border-radius:50px; font-size:40px; font-weight:700; text-align:center; box-shadow:0 12px 35px {theme['glow']};">
                     {scene.get("status_pill_2", "শতভাগ কার্যকর").replace('/', '')}
                 </div>
             </div>
@@ -979,9 +1045,9 @@ def build_scene_frame_html(scene, step_stage, theme):
         icons = ["1️⃣", "2️⃣", "3️⃣"]
         for i in range(3):
             c_html += f"""
-            <div class="glass-card" style="flex:1; text-align:center; padding:38px 25px; transform:scale({scale_active if step_stage == i else 1.0});">
-                <div style="width:80px; height:80px; border-radius:50%; background:{theme['btn_bg']}; font-size:40px; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; box-shadow:0 0 25px {theme['glow']};">{icons[i]}</div>
-                <div style="font-size:33px; font-weight:700;">{cards[i].replace('/', '')}</div>
+            <div class="glass-card" style="flex:1; text-align:center; padding:42px 26px; transform:scale({scale_active if step_stage == i else 1.0});">
+                <div style="width:94px; height:94px; border-radius:50%; background:{theme['btn_bg']}; font-size:48px; display:flex; align-items:center; justify-content:center; margin:0 auto 24px; box-shadow:0 0 30px {theme['glow']};">{icons[i]}</div>
+                <div style="font-size:40px; font-weight:700; line-height:1.3;">{cards[i].replace('/', '')}</div>
             </div>
             """
         q_html = format_heading(scene.get("question", "আপনার ফোনে এই settings চালু ছিল কি?"), scene.get("highlight_word", "settings"))
@@ -990,26 +1056,27 @@ def build_scene_frame_html(scene, step_stage, theme):
         thx_vis = "visible" if step_stage >= 4 else "hidden"
 
         body_html = f"""
-        <div style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; height:100%; padding:25px 0;">
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:space-between; height:100%; padding:20px 0;">
             <div style="display:flex; gap:35px; width:100%;">{c_html}</div>
-            <div style="font-size:60px; font-weight:700; text-align:center;">{q_html}</div>
-            <div style="display:flex; gap:40px;">
-                <div class="glass-card {btn1_vis}" style="padding:22px 55px; border-radius:50px; font-size:36px; font-weight:700;">
+            <div style="font-size:70px; font-weight:700; text-align:center; line-height:1.25;">{q_html}</div>
+            <div style="display:flex; gap:45px;">
+                <div class="glass-card {btn1_vis}" style="padding:24px 60px; border-radius:55px; font-size:42px; font-weight:700;">
                     💬 Comment এ জানান
                 </div>
-                <div class="{btn2_vis}" style="background:{theme['btn_bg']}; border:3px solid #fff; padding:22px 60px; border-radius:50px; font-size:36px; font-weight:700; box-shadow:0 15px 40px {theme['glow']};">
+                <div class="{btn2_vis}" style="background:{theme['btn_bg']}; border:4px solid #fff; padding:24px 65px; border-radius:55px; font-size:42px; font-weight:700; box-shadow:0 15px 40px {theme['glow']};">
                     🔗 Share করুন
                 </div>
             </div>
-            <div class="{thx_vis}" style="color:{theme['hl_color']}; font-size:36px; font-weight:700;">ধন্যবাদ</div>
+            <div class="{thx_vis}" style="color:{theme['hl_color']}; font-size:44px; font-weight:700;">ধন্যবাদ</div>
         </div>
         """
 
     return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'><style>{common_css}</style></head>
     <body><div class="bg-orb-1"></div><div class="bg-orb-2"></div><div class="content-wrap">{body_html}</div></body></html>"""
 
-# ================= RENDER SCENES WITH GOOGLE VIDS LIVE AUDIO =================
-async def render_video_scenes(scenes, theme_idx):
+# ================= RENDER SCENES WITH THUMBNAIL COVER & DEEP GOOGLE VIDS VOICE =================
+async def render_video_scenes(data, theme_idx):
+    scenes = data["scenes"]
     segment_files = []
     theme = COLOR_THEMES[theme_idx % len(COLOR_THEMES)]
     print(f"আজকের ভিডিওর কালার থিম: {theme['name']}")
@@ -1021,6 +1088,31 @@ async def render_video_scenes(scenes, theme_idx):
         browser = await p.chromium.launch()
         page = await browser.new_page(viewport={"width": 1920, "height": 1080})
 
+        # ০. ভিডিওর শুরুতে ০.৬ সেকেন্ডের বড় ও উজ্জ্বল থাম্বনেইল কভার ফ্রেম তৈরি করা
+        with open("thumb_cover.html", "w", encoding="utf-8") as f:
+            f.write(build_thumbnail_cover_html(data, theme))
+        await page.goto(f"file://{os.path.abspath('thumb_cover.html')}", wait_until="networkidle")
+        await page.screenshot(path="thumb_cover.png")
+
+        cover_wav = "cover_audio.wav"
+        cover_samples = int(SAMPLE_RATE * 0.6)
+        whoosh_s = make_sfx_samples("whoosh")
+        c_buf = [0] * cover_samples
+        for j, sv in enumerate(whoosh_s):
+            if j < cover_samples:
+                c_buf[j] = sv
+        with wave.open(cover_wav, "wb") as wf:
+            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SAMPLE_RATE)
+            wf.writeframes(b"".join(struct.pack("<h", max(-32700, min(32700, x))) for x in c_buf))
+
+        subprocess.run([
+            "ffmpeg", "-y", "-loop", "1", "-i", "thumb_cover.png", "-i", cover_wav,
+            "-c:v", "libx264", "-r", "30", "-preset", "fast", "-crf", "20",
+            "-c:a", "aac", "-b:a", "192k", "-pix_fmt", "yuv420p", "-shortest", "seg_0.mp4"
+        ], check=True)
+        segment_files.append("seg_0.mp4")
+
+        # ১ থেকে ১০ দৃশ্য রেন্ডার করা
         for idx, scene in enumerate(scenes, 1):
             print(f"রেন্ডার হচ্ছে দৃশ্য {idx}/{len(scenes)} ({scene.get('layout')})...")
             voice_wav = voice_files[idx - 1]
@@ -1093,12 +1185,12 @@ def send_to_telegram(video_path, caption):
 async def main():
     history = load_history()
 
-    print("১. নতুন টপিক ও ১০-দৃশ্যের উজ্জ্বল ইনফোগ্রাফিক স্ক্রিপ্ট তৈরি হচ্ছে...")
+    print("১. নতুন টপিক, বড় থাম্বনেইল ও ১০-দৃশ্যের ইনফোগ্রাফিক স্ক্রিপ্ট তৈরি হচ্ছে...")
     data, used_idx = generate_content(history)
     print(f"আজকের টপিক (#{used_idx + 1}):", data["topic_title"])
 
-    print("২. Google Vids / AI Studio Native Audio (Orus) ভয়েস রেন্ডার হচ্ছে...")
-    await render_video_scenes(data["scenes"], used_idx)
+    print("২. মোটা ও ভরাট কণ্ঠের Google Vids ভয়েস (Orus) এবং বড় টেক্সট রেন্ডার হচ্ছে...")
+    await render_video_scenes(data, used_idx)
 
     print("৩. টেলিগ্রামে পাঠানো হচ্ছে...")
     send_to_telegram("final_video.mp4", data["fb_caption"])
