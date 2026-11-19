@@ -84,7 +84,6 @@ COLOR_THEMES = [
     }
 ]
 
-# ভিডিও ও ফটো পোস্টের জন্য ১০০+ ইউনিক টপিক ব্যাংক
 VIDEO_TOPICS = [
     "এআই দিয়ে হুবহু কণ্ঠ ক্লোন করে পরিবারকে ফোন দিয়ে বিকাশ বা নগদে টাকা হাতিয়ে নেওয়ার নতুন ফাঁদ ও বাঁচার ৩টি সেটিংস",
     "দামি DSLR ক্যামেরা ছাড়াই সাধারণ ফোনের প্রো মোড দিয়ে ব্যাকগ্রাউন্ড ব্লার ও সিনেম্যাটিক ফটো তোলার গোপন সেটিংস",
@@ -112,7 +111,7 @@ PHOTO_POST_CATEGORIES = [
     {
         "type": "latest_tech_news",
         "badge": "🔥 ব্রেকিং টেক ও AI আপডেট",
-        "instruction": "গুগল সার্চ ব্যবহার করে আজকের বা এই সপ্তাহের Artificial Intelligence (AI), স্মার্টফোন, গুগল, ওপেনএআই বা প্রযুক্তির দুনিয়ার সবচেয়ে আলোচিত ও লেটেস্ট একটি খবর বের করো এবং সহজ বাংলায় আকর্ষণীয় ফটো কার্ড ও পোস্ট লেখো।"
+        "instruction": "গুগল সার্চ ব্যবহার করে সাম্প্রতিক Artificial Intelligence (AI), স্মার্টফোন, গুগল, ওপেনএআই বা প্রযুক্তির দুনিয়ার সবচেয়ে আলোচিত ও নতুন একটি খবর বের করো এবং সহজ বাংলায় আকর্ষণীয় ফটো কার্ড ও পোস্ট লেখো।"
     },
     {
         "type": "ai_career_income",
@@ -151,6 +150,25 @@ def save_history(history):
     history["used_topics"] = history["used_topics"][-300:]
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(history, f, ensure_ascii=False, indent=2)
+
+def get_available_flash_models(client):
+    models_to_try = ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-flash-latest']
+    try:
+        for m in client.models.list():
+            m_name = m.name.replace("models/", "")
+            if "gemini" in m_name and "flash" in m_name and "tts" not in m_name and "native" not in m_name and "live" not in m_name and m_name not in models_to_try:
+                models_to_try.append(m_name)
+    except Exception:
+        pass
+    return models_to_try
+
+def extract_json_safely(raw_text):
+    clean = re.sub(r'^```(?:json)?\s*|\s*```$', '', raw_text.strip(), flags=re.MULTILINE)
+    start = clean.find('{')
+    end = clean.rfind('}')
+    if start != -1 and end != -1:
+        clean = clean[start:end+1]
+    return json.loads(clean)
 
 # ================= PURE PYTHON PCM AUDIO MIXER & SFX ENGINE =================
 def make_sfx_samples(kind):
@@ -344,12 +362,12 @@ def generate_reels_content(history):
     তোমার কাজ হলো: ৩৫ থেকে ৪৫ সেকেন্ডের একটি সুপার ফাস্ট-পেসড, ভাইরাল মোবাইল ভার্সন রিলস ভিডিওর জন্য **মাত্র ৬টি দৃশ্যের (6 scenes)** ডেটা ও ক্যাপশন তৈরি করা।
 
     কঠোর নিয়মাবলি:
-    ১. মোট ভিডিও যেন ৩৫ থেকে ৪৫ সেকেন্ডের মধ্যে শেষ হয়, তাই প্রতিটি দৃশ্যের `narration` হবে একদম সংক্ষিপ্ত, পাঞ্চি ও জোরালো (**মাত্র ১৫ থেকে ২০ শব্দের মধ্যে**, যেন ৫-৭ সেকেন্ডে বলা শেষ হয়)।
+    ১. মোট ভিডিও যেন ৩৫ থেকে ৪৫ সেকেন্ডের মধ্যে শেষ হয়, তাই প্রতিটি দৃশ্যের `narration` হবে একদম সংক্ষিপ্ত, পাঞ্চি ও জোরালো (**মাত্র ১৫ থেকে ২০ শব্দের মধ্যে**)।
     ২. প্রথম লাইনেই দর্শককে আটকে ফেলার মতো কৌতূহলপূর্ণ হুক দেবে।
     ৩. "এটা কি শুধুই... নাকি...?" বা এম-ড্যাশ (—) ব্যবহার করবে না।
     ৪. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ, আ/য়, টা/কা, ইন/কা/ম, ড/লা/র)। কিন্তু `scenes` এর ভেতরে কোথাও '/' দেবে না।
 
-    নিচের JSON ফরম্যাটে আউটপুট দাও (ঠিক ৬টি সিন):
+    অবশ্যই নিচের JSON ফরম্যাটে আউটপুট দাও (ঠিক ৬টি সিন):
     {{
       "topic_title": "শিরোনাম",
       "fb_caption": "ফেসবুক রিলসের জন্য আকর্ষণীয় ক্যাপশন (শক্তিশালী হুক + 1️⃣, 2️⃣, 3️⃣ সংক্ষিপ্ত পয়েন্ট + কমেন্ট প্রশ্ন + হ্যাশট্যাগ)।",
@@ -410,22 +428,20 @@ def generate_reels_content(history):
     }}
     """
 
-    for model_name in ['gemini-3.0-flash', 'gemini-3-flash-preview', 'gemini-flash-latest']:
+    for model_name in get_available_flash_models(client):
         try:
             res = client.models.generate_content(
                 model=model_name,
                 contents=prompt,
                 config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.8)
             )
-            return json.loads(res.text), next_idx
-        except Exception:
+            return extract_json_safely(res.text), next_idx
+        except Exception as e:
+            print(f"Reels model {model_name} failed: {e}")
             continue
     raise Exception("Failed to generate Reels content")
 
 def build_vertical_reels_html(scene, dur, theme):
-    """
-    1080x1920 মোবাইল ভার্টিক্যাল রিলস লেআউট — বিশাল ফন্ট ও স্মুথ CSS অ্যানিমেশন
-    """
     layout = scene.get("layout", "hook_card")
     heading_html = format_heading(scene.get("heading", ""), scene.get("highlight_word", ""))
     t1 = round(dur * 0.12, 2)
@@ -615,8 +631,7 @@ def generate_photo_post_content(history):
     ১. ফটো কার্ডের লেখা (`card_headline`, `bullet_1`, `bullet_2`, `bullet_3`) একদম স্পষ্ট ও সংক্ষিপ্ত রাখবে এবং সেখানে কোনো '/' চিহ্ন দেবে না।
     ২. `fb_post_text` লেখার সময় সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, আ/য়, টা/কা, ইন/কা/ম, ড/লা/র)।
     ৩. "এটা কি শুধুই... নাকি...?" বা এম-ড্যাশ (—) ব্যবহার করবে না।
-
-    নিচের JSON ফরম্যাটে আউটপুট দাও:
+    ৪. কোনো বাড়তি কথা না লিখে শুধুমাত্র নিচের বিশুদ্ধ JSON ফরম্যাটে আউটপুট দাও:
     {{
       "topic_title": "পোস্টের মূল বিষয়",
       "badge_text": "{cat['badge']}",
@@ -631,26 +646,33 @@ def generate_photo_post_content(history):
     }}
     """
 
-    # সর্বশেষ টেক ও এআই নিউজের জন্য Google Search Grounding সক্রিয় করা
     use_search = (cat["type"] == "latest_tech_news")
-    config = types.GenerateContentConfig(
-        response_mime_type="application/json",
-        temperature=0.75,
-        tools=[{"google_search": {}}] if use_search else None
-    )
+    if use_search:
+        config = types.GenerateContentConfig(temperature=0.75, tools=[{"google_search": {}}])
+    else:
+        config = types.GenerateContentConfig(response_mime_type="application/json", temperature=0.75)
 
-    for model_name in ['gemini-3.0-flash', 'gemini-3-flash-preview', 'gemini-flash-latest']:
+    for model_name in get_available_flash_models(client):
         try:
             res = client.models.generate_content(model=model_name, contents=prompt, config=config)
-            return json.loads(res.text)
-        except Exception:
+            return extract_json_safely(res.text)
+        except Exception as e:
+            print(f"Photo post model {model_name} failed: {e}")
             continue
+
+    # যদি সার্চ টুলসহ কোনো মডেলে সমস্যা হয়, তবে সার্চ ছাড়াই ফলব্যাক হিসেবে জেনারেট করবে
+    fallback_config = types.GenerateContentConfig(response_mime_type="application/json", temperature=0.75)
+    for model_name in get_available_flash_models(client):
+        try:
+            res = client.models.generate_content(model=model_name, contents=prompt, config=fallback_config)
+            return extract_json_safely(res.text)
+        except Exception as e:
+            print(f"Fallback photo post model {model_name} failed: {e}")
+            continue
+
     raise Exception("Failed to generate Photo Post content")
 
 def build_photo_card_html(data, theme):
-    """
-    1080x1350 হাই-রেজোলিউশন ফেসবুক/ইনস্টাগ্রাম পোর্ট্রেট ফটো কার্ড
-    """
     hl_title = format_heading(data.get("card_headline", ""), data.get("highlight_word", ""))
     return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
     <style>
@@ -727,7 +749,6 @@ async def run_photo_post_pipeline(history):
         await page.screenshot(path="post_card.png")
         await browser.close()
 
-    # টেলিগ্রামে ফটো + ক্যাপশন পাঠানো
     requests.post(
         f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto",
         data={"chat_id": TELEGRAM_CHAT_ID, "caption": data["fb_post_text"][:1000]},
@@ -748,7 +769,6 @@ async def main():
     force_type = os.environ.get("FORCE_TYPE", "auto").strip()
     counter = history.get("post_counter", 0)
 
-    # দিনে ৭টি পোস্টের মধ্যে ২ বার মোবাইল রিলস ভিডিও (counter % 7 == 1 এবং 4) এবং ৫ বার ফটো কার্ড পোস্ট
     if force_type == "reels_video":
         mode = "reels"
     elif force_type == "photo_post":
