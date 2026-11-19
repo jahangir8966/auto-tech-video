@@ -1,10 +1,22 @@
-name: Auto Tech Video Generator
+name: Auto Tech Content Generator (7 Daily Posts)
 
 on:
   schedule:
-    # প্রতিদিন বাংলাদেশ সময় সন্ধ্যা ৭:০০ টায় (13:00 UTC) অটো রান হবে
+    # বাংলাদেশ সময় অনুযায়ী দিনে ৭ বার (প্রতি ২.৫ ঘণ্টা পরপর) রান হবে:
+    # সকাল ৯:০০, সকাল ১১:৩০, দুপুর ২:০০, বিকেল ৪:৩০, সন্ধ্যা ৭:০০, রাত ৯:৩০, রাত ১১:৩০
+    - cron: '0 3 * * *'
+    - cron: '30 5 * * *'
+    - cron: '0 8 * * *'
+    - cron: '30 10 * * *'
     - cron: '0 13 * * *'
+    - cron: '30 15 * * *'
+    - cron: '30 17 * * *'
   workflow_dispatch:
+    inputs:
+      post_type:
+        description: 'পোস্টের ধরন বেছে নিন (auto / reels_video / photo_post)'
+        required: false
+        default: 'auto'
 
 permissions:
   contents: write
@@ -29,10 +41,12 @@ jobs:
 
       - name: Install Python Dependencies
         run: |
-          pip install google-genai edge-tts requests playwright
+          pip install google-genai requests playwright
           playwright install --with-deps chromium
 
       - name: Run Generator Script
+        env:
+          FORCE_TYPE: ${{ github.event.inputs.post_type || 'auto' }}
         run: python main.py
 
       - name: Save Topic History
@@ -40,5 +54,5 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add history.json
-          git diff --staged --quiet || git commit -m "Update topic history"
+          git diff --staged --quiet || git commit -m "Update post history"
           git push
