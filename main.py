@@ -3,6 +3,7 @@ import re
 import json
 import wave
 import math
+import base64
 import struct
 import random
 import asyncio
@@ -20,7 +21,7 @@ TELEGRAM_CHAT_ID = "5582076880"
 HISTORY_FILE = "history.json"
 SAMPLE_RATE = 24000
 
-# ৬টি উজ্জ্বল কালার থিম
+# ৬টি উজ্জ্বল কালার থিম (রিলস ভিডিওর জন্য)
 COLOR_THEMES = [
     {
         "name": "Cyber Cyan & Electric Blue",
@@ -61,26 +62,6 @@ COLOR_THEMES = [
         "btn_bg": "linear-gradient(135deg, #ea580c, #e11d48)",
         "hl_color": "#7dd3fc",
         "glow": "rgba(253, 186, 116, 0.65)"
-    },
-    {
-        "name": "Electric Indigo & Sky",
-        "bg": "radial-gradient(circle at 20% 20%, #4f46e5 0%, #312e81 45%, #070714 95%)",
-        "card_bg": "rgba(18, 16, 48, 0.92)",
-        "card_border": "#a5b4fc",
-        "primary": "#38bdf8",
-        "btn_bg": "linear-gradient(135deg, #4f46e5, #0284c7)",
-        "hl_color": "#fde047",
-        "glow": "rgba(165, 180, 252, 0.65)"
-    },
-    {
-        "name": "Deep Ocean & Neon Lime",
-        "bg": "radial-gradient(circle at 20% 20%, #0369a1 0%, #0f172a 50%, #020617 95%)",
-        "card_bg": "rgba(12, 24, 48, 0.92)",
-        "card_border": "#67e8f9",
-        "primary": "#bef264",
-        "btn_bg": "linear-gradient(135deg, #0891b2, #16a34a)",
-        "hl_color": "#bef264",
-        "glow": "rgba(103, 232, 249, 0.65)"
     }
 ]
 
@@ -96,43 +77,55 @@ VIDEO_TOPICS = [
     "ফোনের ক্যামেরার এক্সপোজার, আইএসও এবং শাটার স্পিড নিয়ন্ত্রণ করে রাতের অন্ধকারেও ঝকঝকে ছবি তোলার উপায়",
     "জটিল আইনি চুক্তিপত্র বা বড় পিডিএফ বইয়ের সারসংক্ষেপ ও ভুলত্রুটি এআই দিয়ে ৩০ সেকেন্ডে বের করার উপায়",
     "কোনো কোডিং ছাড়াই শুধু এআই দিয়ে ওয়েবসাইট ও অ্যাপ তৈরি করে ক্লায়েন্টদের কাছে বিক্রি করে ইনকামের উপায়",
-    "এটিএম বুথ বা শপিং মলে কার্ড পাঞ্চ করার সময় কোন ছোট বিষয়টি খেয়াল না করলে কার্ডের তথ্য কপি হতে পারে",
     "সমুদ্রের তলদেশ দিয়ে সাবমেরিন কেবলের মাধ্যমে কীভাবে পুরো পৃথিবীর ইন্টারনেট আমাদের ফোনে আসে",
     "পুরাতন স্লো হয়ে যাওয়া ল্যাপটপ কোনো টাকা খরচ না করে উইন্ডোজের ৩টি গোপন কমান্ড দিয়ে সুপার ফাস্ট করার উপায়",
     "ইলন মাস্কের স্টারলিংক স্যাটেলাইট ইন্টারনেট কীভাবে কোনো টাওয়ার ছাড়াই দুর্গম গ্রামে হাই-স্পিড ইন্টারনেট দিচ্ছে",
-    "ফোনের ব্যাকগ্রাউন্ড থেকে রিসেন্ট অ্যাপ বারবার ক্লিয়ার করলে ব্যাটারি বাঁচে নাকি উল্টো আরও বেশি চার্জ শেষ হয়",
-    "প্রম্পট ইঞ্জিনিয়ারিং কী এবং শুধু সঠিক নির্দেশনা লেখা শিখে দেশি-বিদেশি কোম্পানিতে চাকরি পাওয়ার উপায়",
-    "হোয়াটসঅ্যাপ ও মেসেঞ্জারে ছবি বা ভিডিও পাঠালে ঘোলা হয়ে যাওয়া বন্ধ করে অরিজিনাল এইচডি কোয়ালিটিতে পাঠানোর সেটিংস",
-    "ফ্রি পাবলিক ওয়াইফাই ব্যবহার করে ব্যাংকিং অ্যাপ বা ফেসবুকে লগইন করলে হ্যাকাররা কীভাবে ডেটা চুরি করে",
-    "রাতে সারারাত ফোন চার্জে লাগিয়ে রাখলে আসলেই কি ব্যাটারি নষ্ট হয় নাকি ফোনের চিপ চার্জ আটকে দেয়"
+    "প্রম্পট ইঞ্জিনিয়ারিং কী এবং শুধু সঠিক নির্দেশনা লেখা শিখে দেশি-বিদেশি কোম্পানিতে চাকরি পাওয়ার উপায়"
 ]
 
-PHOTO_POST_CATEGORIES = [
+# ম্যাগাজিন-স্টাইল নিউজ কার্ড ও কুইক ফ্যাক্ট কার্ডের বিষয়বস্তু
+EDITORIAL_CARD_TOPICS = [
     {
-        "type": "latest_tech_news",
-        "badge": "🔥 ব্রেকিং টেক ও AI আপডেট",
-        "instruction": "গুগল সার্চ ব্যবহার করে সাম্প্রতিক Artificial Intelligence (AI), স্মার্টফোন, গুগল, ওপেনএআই বা প্রযুক্তির দুনিয়ার সবচেয়ে আলোচিত ও নতুন একটি খবর বের করো এবং সহজ বাংলায় আকর্ষণীয় ফটো কার্ড ও পোস্ট লেখো।"
+        "style": "magazine_light",
+        "category": "প্রযুক্তি ও উদ্ভাবন",
+        "prompt_hint": "পানি ভেঙে তৈরি হাইড্রোজেন জ্বালানি বা পরিবেশবান্ধব নতুন কোনো প্রযুক্তি উদ্ভাবন নিয়ে সংবাদ-ধাঁচের কার্ড (যেমন: জল ভেঙে তৈরি হাইড্রোজেনেই রান্না, এলপিজির বিকল্প হিসেবে নতুন চুলা)।"
     },
     {
-        "type": "ai_career_income",
-        "badge": "💼 AI ক্যারিয়ার ও ইনকাম",
-        "instruction": "এআই কাজে লাগিয়ে ঘরে বসে টাকা ইনকাম, ফ্রিল্যান্সিং বা এআই দক্ষ ব্যক্তিদের দেশি-বিদেশি রিমোট চাকরির সুযোগ নিয়ে একটি প্র্যাকটিক্যাল এবং অনুপ্রেরণাদায়ক ফটো কার্ড ও বিস্তারিত গাইড পোস্ট লেখো।"
+        "style": "magazine_dark",
+        "category": "কোয়ান্টাম কম্পিউটিং ও AI",
+        "prompt_hint": "কোয়ান্টাম কম্পিউটারের তথ্য সংরক্ষণ, সুপারকম্পিউটার বা লেটেস্ট AI চিপের যুগান্তকারী আবিষ্কার নিয়ে সংবাদ-ধাঁচের কার্ড।"
     },
     {
-        "type": "ai_complex_hack",
-        "badge": "🧠 AI সিক্রেট ও জটিল কাজ সমাধান",
-        "instruction": "এআই দিয়ে মানুষের খুঁটিনাটি জটিল কাজ (যেমন: এক্সেল অটোমেশন, কোডিং, রিসার্চ, প্রেজেন্টেশন, ভাষা শিক্ষা বা ব্যবসার হিসাব) মাত্র কয়েক মিনিটে সমাধান করার ১টি দারুণ ফ্রি টুল ও প্রম্পটসহ ফটো কার্ড তৈরি করো।"
+        "style": "quick_fact_light",
+        "category": "মহাকাশ ও বিজ্ঞান",
+        "prompt_hint": "মহাকাশে আগুন কীভাবে জ্বলে, ব্ল্যাক হোল বা মহাকাশ স্টেশনের অবাক করা কোনো বৈজ্ঞানিক তথ্য ৩-৪ লাইনের সহজ ব্যাখ্যাসহ।"
     },
     {
-        "type": "mobile_dslr_tips",
-        "badge": "📸 মোবাইল DSLR ফটোগ্রাফি",
-        "instruction": "সাধারণ স্মার্টফোনের ক্যামেরা দিয়ে প্রফেশনাল DSLR-এর মতো ব্যাকগ্রাউন্ড ব্লার, নাইট ফটোগ্রাফি বা সিনেম্যাটিক ভিডিও করার গোপন সেটিংস ও টিপস নিয়ে ফটো কার্ড তৈরি করো।"
+        "style": "magazine_dark",
+        "category": "AI ক্যারিয়ার ও ভবিষ্যৎ",
+        "prompt_hint": "এআই অটোমেশন ও রিমোট জবের নতুন বিপ্লব—কীভাবে সাধারণ মানুষ এআই দক্ষতা শিখে বিশ্ববাজারে চাকরি পাচ্ছে তা নিয়ে সংবাদ কার্ড।"
     },
     {
-        "type": "engagement_debate",
-        "badge": "💬 আজকের টেক আড্ডা ও মতামত",
-        "instruction": "প্রযুক্তি, এআই বা স্মার্টফোন ব্যবহার নিয়ে দর্শকদের মধ্যে তুমুল আলোচনা ও কমেন্ট তৈরি করার মতো একটি বুদ্ধিদীপ্ত প্রশ্ন বা ডিবেট টপিক নিয়ে ফটো কার্ড ও পোস্ট তৈরি করো।"
+        "style": "quick_fact_light",
+        "category": "প্রকৃতি ও জীববিজ্ঞান",
+        "prompt_hint": "প্রকৃতির অদ্ভুত কোনো বৈজ্ঞানিক রহস্য (যেমন: প্রজাপতি পা দিয়ে স্বাদ নেয় বা অক্টোপাসের তিনটি হৃদপিণ্ড) নিয়ে সহজ ব্যাখ্যা ও ছবি।"
+    },
+    {
+        "style": "magazine_light",
+        "category": "মোবাইল ক্যামেরা প্রযুক্তি",
+        "prompt_hint": "স্মার্টফোনের সেন্সর কীভাবে DSLR ক্যামেরার মতো আলো ও ব্যাকগ্রাউন্ড ব্লার তৈরি করে তার পেছনের অপটিক্যাল বিজ্ঞান।"
     }
+]
+
+# বিস্তারিত স্টোরিটেলিং টেক্সট পোস্টের বিষয়বস্তু (ছবি ছাড়া দীর্ঘ তথ্যবহুল পোস্ট)
+LONG_TEXT_TOPICS = [
+    "পৃথিবীতে পরিচিত সব জীবের গঠন নির্দিষ্ট আণবিক বিন্যাসের ওপর নির্ভরশীল—বিজ্ঞানীদের আলোচিত 'মিরর লাইফ' (Mirror Life) এবং অণুর কাইরালিটি (Chirality) রহস্য",
+    "মানবসভ্যতা যদি কোনোদিন ধ্বংসের মুখে পড়ে, তবে ভবিষ্যতের পৃথিবীর মানুষ কীভাবে জানবে আমাদের সাথে কী ঘটেছিল? অস্ট্রেলিয়ার তাসমানিয়ায় তৈরি 'আর্থস ব্ল্যাক বক্স' (Earth's Black Box) প্রকল্পের বিস্তারিত গল্প",
+    "কাচ সাধারণত তাপের কুপরিবাহী হলেও বিজ্ঞানীরা যখন কাচকে টেনে মাত্র একটি পরমাণুর সমান সরু সংযোগে পরিণত করলেন, তখন কোয়ান্টাম পদার্থবিদ্যার নিয়মে কী অদ্ভুত ঘটনা ঘটল",
+    "বড় কোনো গবেষণাগার বা দামি সুপারকম্পিউটার ছাড়াই সাধারণ স্মার্টফোন ও মেধা কাজে লাগিয়ে কীভাবে তরুণ গবেষক ও ফ্রিল্যান্সাররা আন্তর্জাতিক স্বীকৃতি ও ক্যারিয়ার গড়ছেন",
+    "এআই (AI) যুগে সাধারণ কেরানি বা কপি-পেস্ট কাজগুলো হারিয়ে গেলেও কেন 'ক্রিটিক্যাল থিংকিং' এবং 'AI টুলস পরিচালনায় দক্ষ' ব্যক্তিদের চাহিদা ও বেতন দ্বিগুণ হচ্ছে",
+    "সমুদ্রের তলদেশ দিয়ে বিছানো অপটিক্যাল ফাইবার কেবল কীভাবে আলোর গতিতে মহাদেশ থেকে মহাদেশে ইন্টারনেট পৌঁছে দেয় এবং হাঙর বা জাহাজের নোঙরে তা ছিঁড়ে গেলে কীভাবে মেরামত করা হয়",
+    "একটি সাধারণ স্মার্টফোনের ভেতরে থাকা জাইরোস্কোপ, লিডার (LiDAR) এবং কম্পিউটেশনাল ফটোগ্রাফি চিপ কীভাবে চোখের পলকে লাখ লাখ হিসাব কষে একটি সাধারণ ছবিকে ডিএসএলআর-এর মতো নিখুঁত করে তোলে"
 ]
 
 def load_history():
@@ -170,6 +163,44 @@ def extract_json_safely(raw_text):
         clean = clean[start:end+1]
     return json.loads(clean)
 
+# ================= AI REALISTIC IMAGE GENERATOR (IMAGEN 3) =================
+def generate_ai_illustration(client, image_prompt, out_path):
+    """
+    সংবাদ বা বিজ্ঞান কার্ডের নিচের অংশের জন্য একদম রিয়েলিস্টিক ছবি তৈরি করে।
+    """
+    imagen_models = ['imagen-3.0-generate-002', 'imagen-3.0-fast-generate-001']
+    try:
+        for m in client.models.list():
+            m_name = m.name.replace("models/", "")
+            if "imagen" in m_name.lower() and m_name not in imagen_models:
+                imagen_models.insert(0, m_name)
+    except Exception:
+        pass
+
+    for im_model in imagen_models:
+        try:
+            result = client.models.generate_images(
+                model=im_model,
+                prompt=f"{image_prompt}, photorealistic editorial science magazine photography, ultra detailed, dramatic studio lighting, 4k, no text, no watermark",
+                config=types.GenerateImagesConfig(
+                    number_of_images=1,
+                    output_mime_type="image/jpeg",
+                    aspect_ratio="16:9"
+                )
+            )
+            if result.generated_images:
+                img_bytes = result.generated_images[0].image.image_bytes
+                with open(out_path, "wb") as f:
+                    f.write(img_bytes)
+                print(f"✅ AI Illustration generated using {im_model}")
+                return True
+        except Exception as e:
+            print(f"Imagen model {im_model} skipped: {e}")
+            continue
+
+    # ব্যাকআপ: যদি কোনো কারণে Imagen মডেল না চলে, তবে উচ্চমানের ক্যানভাস আর্ট তৈরি হবে
+    return False
+
 # ================= PURE PYTHON PCM AUDIO MIXER & SFX ENGINE =================
 def make_sfx_samples(kind):
     sr = SAMPLE_RATE
@@ -197,13 +228,6 @@ def make_sfx_samples(kind):
             env = math.exp(-52 * t)
             val = env * (0.65 * math.sin(2 * math.pi * 1350 * t) + 0.35 * math.sin(2 * math.pi * 2700 * t))
             out.append(int(max(-1, min(1, val)) * 20500))
-    elif kind == "chime":
-        dur = 0.32
-        for i in range(int(sr * dur)):
-            t = i / sr
-            env = math.exp(-8.5 * t)
-            val = env * (0.6 * math.sin(2 * math.pi * 1046.5 * t) + 0.4 * math.sin(2 * math.pi * 1567.98 * t))
-            out.append(int(max(-1, min(1, val)) * 17500))
     return out
 
 def mix_voice_sfx_and_bgm(voice_wav_path, sfx_events, output_wav_path):
@@ -339,7 +363,7 @@ def format_heading(text, hl):
         words[0] = f'<span class="hl-word">{words[0]}</span>'
     return " ".join(words)
 
-# ================= PART 1: VERTICAL MOBILE REELS (1080x1920, 35-45 SECONDS) =================
+# ================= MODE 1: VERTICAL MOBILE REELS (1080x1920, 35-45s) =================
 def generate_reels_content(history):
     client = genai.Client(api_key=GEMINI_API_KEY)
     used_indices = history.get("used_video_indices", [])
@@ -359,18 +383,17 @@ def generate_reels_content(history):
     আজকের মোবাইল রিলস (9:16 Vertical Reels) বিষয়: "{topic}"।
     আগের পোস্ট: [{past_str}]
 
-    তোমার কাজ হলো: ৩৫ থেকে ৪৫ সেকেন্ডের একটি সুপার ফাস্ট-পেসড, ভাইরাল মোবাইল ভার্সন রিলস ভিডিওর জন্য **মাত্র ৬টি দৃশ্যের (6 scenes)** ডেটা ও ক্যাপশন তৈরি করা।
+    ৩৫ থেকে ৪৫ সেকেন্ডের একটি সুপার ফাস্ট-পেসড মোবাইল ভার্সন রিলস ভিডিওর জন্য **মাত্র ৬টি দৃশ্যের (6 scenes)** ডেটা ও ক্যাপশন তৈরি করো।
 
     কঠোর নিয়মাবলি:
-    ১. মোট ভিডিও যেন ৩৫ থেকে ৪৫ সেকেন্ডের মধ্যে শেষ হয়, তাই প্রতিটি দৃশ্যের `narration` হবে একদম সংক্ষিপ্ত, পাঞ্চি ও জোরালো (**মাত্র ১৫ থেকে ২০ শব্দের মধ্যে**)।
-    ২. প্রথম লাইনেই দর্শককে আটকে ফেলার মতো কৌতূহলপূর্ণ হুক দেবে।
-    ৩. "এটা কি শুধুই... নাকি...?" বা এম-ড্যাশ (—) ব্যবহার করবে না।
-    ৪. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ, আ/য়, টা/কা, ইন/কা/ম, ড/লা/র)। কিন্তু `scenes` এর ভেতরে কোথাও '/' দেবে না।
+    ১. প্রতিটি দৃশ্যের `narration` হবে একদম সংক্ষিপ্ত ও জোরালো (**মাত্র ১৫ থেকে ২০ শব্দের মধ্যে**)।
+    ২. "এটা কি শুধুই... নাকি...?" বা এম-ড্যাশ (—) ব্যবহার করবে না।
+    ৩. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ, আ/য়, টা/কা, ইন/কা/ম, ড/লা/র)। কিন্তু `scenes` এর ভেতরে কোথাও '/' দেবে না।
 
-    অবশ্যই নিচের JSON ফরম্যাটে আউটপুট দাও (ঠিক ৬টি সিন):
+    JSON ফরম্যাট (ঠিক ৬টি সিন):
     {{
       "topic_title": "শিরোনাম",
-      "fb_caption": "ফেসবুক রিলসের জন্য আকর্ষণীয় ক্যাপশন (শক্তিশালী হুক + 1️⃣, 2️⃣, 3️⃣ সংক্ষিপ্ত পয়েন্ট + কমেন্ট প্রশ্ন + হ্যাশট্যাগ)।",
+      "fb_caption": "ফেসবুক রিলসের ক্যাপশন (হুক + 1️⃣, 2️⃣, 3️⃣ সংক্ষিপ্ত পয়েন্ট + কমেন্ট প্রশ্ন + হ্যাশট্যাগ)।",
       "scenes": [
         {{
           "layout": "hook_card",
@@ -614,145 +637,214 @@ async def run_reels_pipeline(history):
         history["used_video_indices"].append(used_idx)
     save_history(history)
 
-# ================= PART 2: DAILY PHOTO CARD POSTS (LATEST TECH NEWS + AI CAREER) =================
-def generate_photo_post_content(history):
+# ================= MODE 2: EDITORIAL MAGAZINE & QUICK FACT PHOTO CARDS =================
+def generate_editorial_card_content(history):
     client = genai.Client(api_key=GEMINI_API_KEY)
-    cat = PHOTO_POST_CATEGORIES[history.get("post_counter", 0) % len(PHOTO_POST_CATEGORIES)]
+    cat = EDITORIAL_CARD_TOPICS[history.get("post_counter", 0) % len(EDITORIAL_CARD_TOPICS)]
     past_str = ", ".join(history.get("used_topics", [])[-35:])
 
     prompt = f"""
-    ক্যাটাগরি: "{cat['type']}"
-    নির্দেশনা: {cat['instruction']}
+    ক্যাটাগরি: "{cat['category']}"
+    কার্ড স্টাইল: "{cat['style']}"
+    নির্দেশনা: {cat['prompt_hint']}
     আগের ব্যবহৃত বিষয় (এগুলো বাদ দেবে): [{past_str}]
 
-    তোমার কাজ হলো: ফেসবুক পেইজে পোস্ট করার জন্য একটি চমৎকার ইনফোগ্রাফিক ফটো কার্ডের লেখা এবং বিস্তারিত, আকর্ষণীয় ফেসবুক পোস্ট ক্যাপশন তৈরি করা।
+    তোমার কাজ হলো: জনপ্রিয় সায়েন্স ও টেক ম্যাগাজিন পেইজের মতো একটি চমৎকার ফটো কার্ডের লেখা, ছবির প্রম্পট এবং ফেসবুক পোস্টের বিস্তারিত বর্ণনা তৈরি করা।
 
     কঠোর নিয়মাবলি:
-    ১. ফটো কার্ডের লেখা (`card_headline`, `bullet_1`, `bullet_2`, `bullet_3`) একদম স্পষ্ট ও সংক্ষিপ্ত রাখবে এবং সেখানে কোনো '/' চিহ্ন দেবে না।
+    ১. ফটো কার্ডের লেখায় কোনো '/' চিহ্ন দেবে না।
     ২. `fb_post_text` লেখার সময় সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, আ/য়, টা/কা, ইন/কা/ম, ড/লা/র)।
     ৩. "এটা কি শুধুই... নাকি...?" বা এম-ড্যাশ (—) ব্যবহার করবে না।
-    ৪. কোনো বাড়তি কথা না লিখে শুধুমাত্র নিচের বিশুদ্ধ JSON ফরম্যাটে আউটপুট দাও:
+    ৪. `image_prompt_en` অবশ্যই ইংরেজিতে লিখবে যাতে AI Image Generator একটি চমৎকার রিয়েলিস্টিক ছবি তৈরি করতে পারে।
+
+    শুধুমাত্র নিচের JSON ফরম্যাটে আউটপুট দাও:
     {{
       "topic_title": "পোস্টের মূল বিষয়",
-      "badge_text": "{cat['badge']}",
-      "main_icon": "🚀 বা 🤖 বা 💼 বা 📸 বা 🔥",
-      "card_headline": "ফটো কার্ডের বড় শিরোনাম (৫-৭ শব্দ, কোনো '/' ছাড়া)",
-      "highlight_word": "শিরোনামের যে ১-২টি শব্দ হলুদ রঙে হাইলাইট হবে",
-      "bullet_1": "১ নম্বর মূল পয়েন্ট (৮-১২ শব্দ)",
-      "bullet_2": "২ নম্বর মূল পয়েন্ট (৮-১২ শব্দ)",
-      "bullet_3": "৩ নম্বর মূল পয়েন্ট (৮-১২ শব্দ)",
-      "bottom_tag": "বিস্তারিত জানতে ক্যাপশন পড়ুন 👇",
-      "fb_post_text": "ফেসবুক পোস্টের জন্য দারুণ আকর্ষণীয় ও বিস্তারিত লেখা। শুরুতে শক্তিশালী হুক + মূল খবর বা গাইডের বিস্তারিত ব্যাখ্যা + 1️⃣, 2️⃣, 3️⃣ পয়েন্ট + 📤 বোনাস টিপস + শেষে কমেন্ট ও শেয়ার করার আহ্বান এবং হ্যাশট্যাগ।"
+      "category_label": "{cat['category']}",
+      "headline": "কার্ডের বড় ও আকর্ষণীয় শিরোনাম (৮-১২ শব্দ, সংবাদ বা কৌতূহলী ফ্যাক্টের মতো)",
+      "short_desc": "যদি quick_fact_light স্টাইল হয় তবে ৩-৪ লাইনের সহজ বৈজ্ঞানিক ব্যাখ্যা, আর magazine স্টাইল হলে সংবাদটির মূল সারাংশ (২৫-৩৫ শব্দ)",
+      "source_credit": "তথ্যসূত্র: Nature / MIT Tech Review / ETH Zurich / Science Daily (প্রাসঙ্গিক আন্তর্জাতিক সূত্র)",
+      "image_prompt_en": "Detailed English visual description of the scientific discovery or technology object for photorealistic illustration",
+      "fb_post_text": "ফেসবুক পোস্টের জন্য বিস্তারিত ও তথ্যবহুল বর্ণনা (শক্তিশালী হুক + ঘটনার/আবিষ্কারের সহজ ও প্রাঞ্জল ব্যাখ্যা + গবেষণা ও ভবিষ্যৎ প্রভাব + কমেন্ট করার প্রশ্ন ও হ্যাশট্যাগ)।"
     }}
     """
 
-    use_search = (cat["type"] == "latest_tech_news")
-    if use_search:
-        config = types.GenerateContentConfig(temperature=0.75, tools=[{"google_search": {}}])
-    else:
-        config = types.GenerateContentConfig(response_mime_type="application/json", temperature=0.75)
-
     for model_name in get_available_flash_models(client):
         try:
-            res = client.models.generate_content(model=model_name, contents=prompt, config=config)
-            return extract_json_safely(res.text)
+            res = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.78)
+            )
+            return extract_json_safely(res.text), cat["style"]
         except Exception as e:
-            print(f"Photo post model {model_name} failed: {e}")
+            print(f"Editorial card model {model_name} failed: {e}")
             continue
+    raise Exception("Failed to generate Editorial Card content")
 
-    # যদি সার্চ টুলসহ কোনো মডেলে সমস্যা হয়, তবে সার্চ ছাড়াই ফলব্যাক হিসেবে জেনারেট করবে
-    fallback_config = types.GenerateContentConfig(response_mime_type="application/json", temperature=0.75)
-    for model_name in get_available_flash_models(client):
-        try:
-            res = client.models.generate_content(model=model_name, contents=prompt, config=fallback_config)
-            return extract_json_safely(res.text)
-        except Exception as e:
-            print(f"Fallback photo post model {model_name} failed: {e}")
-            continue
+def build_editorial_card_html(data, style, img_base64):
+    """
+    আপনার দেওয়া রেফারেন্স স্ক্রিনশটের মতোই ৩টি ম্যাগাজিন ও সায়েন্স কার্ড ডিজাইন:
+    1. magazine_light: উপরে লাল ব্যানারে ক্যাটাগরি, সাদা কাগজের টেক্সচারে বড় কালো হেডলাইন, তথ্যসূত্র, নিচে রিয়েলিস্টিক ছবি।
+    2. magazine_dark: ডার্ক ব্যাকগ্রাউন্ডে হলুদ উজ্জ্বল হেডলাইন, Via সোর্স, নিচে রিয়েলিস্টিক ছবি।
+    3. quick_fact_light: উপরে শিরোনাম + সহজ ৩-৪ লাইনের ব্যাখ্যা + নিচে রিয়েলিস্টিক ইলাস্ট্রেশন।
+    """
+    img_tag = f'<img src="data:image/jpeg;base64,{img_base64}" style="width:100%; height:100%; object-fit:cover; display:block;" />' if img_base64 else '<div style="width:100%; height:100%; background:linear-gradient(135deg, #0f172a, #1e3a8a); display:flex; align-items:center; justify-content:center; font-size:110px;">🔬</div>'
 
-    raise Exception("Failed to generate Photo Post content")
-
-def build_photo_card_html(data, theme):
-    hl_title = format_heading(data.get("card_headline", ""), data.get("highlight_word", ""))
-    return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap');
-        * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-        body {{
-            width: 1080px; height: 1350px;
-            background: {theme['bg']};
-            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
-            color: #ffffff; padding: 65px;
-            display: flex; flex-direction: column; justify-content: space-between;
-            position: relative; overflow: hidden;
-        }}
-        .card-container {{
-            width: 100%; height: 100%;
-            background: rgba(8, 13, 28, 0.86);
-            border: 6px solid {theme['card_border']};
-            border-radius: 44px; padding: 55px 50px;
-            display: flex; flex-direction: column; justify-content: space-between;
-            box-shadow: 0 30px 80px rgba(0,0,0,0.85), 0 0 55px {theme['glow']};
-        }}
-        .badge {{
-            align-self: flex-start;
-            background: linear-gradient(90deg, #e11d48, #f43f5e);
-            border: 3px solid #fff; padding: 14px 36px; border-radius: 50px;
-            font-size: 34px; font-weight: 700;
-        }}
-        .headline {{
-            font-size: 66px; font-weight: 700; line-height: 1.25;
-            margin: 25px 0; text-shadow: 0 6px 20px rgba(0,0,0,0.8);
-        }}
-        .hl-word {{ color: {theme['hl_color']}; }}
-        .points {{ display: flex; flex-direction: column; gap: 24px; }}
-        .pt-box {{
-            background: rgba(255,255,255,0.08);
-            border-left: 8px solid {theme['primary']};
-            padding: 24px 28px; border-radius: 20px;
-            font-size: 36px; font-weight: 600; line-height: 1.35;
-        }}
-        .footer {{
-            background: {theme['btn_bg']}; border: 3px solid #fff;
-            padding: 20px; border-radius: 30px; text-align: center;
-            font-size: 36px; font-weight: 700;
-        }}
-    </style></head>
-    <body>
-        <div class="card-container">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <div class="badge">{data.get('badge_text', '🔥 টেক আপডেট').replace('/', '')}</div>
-                <div style="font-size:64px;">{data.get('main_icon', '🚀')}</div>
+    if style == "magazine_dark":
+        return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap');
+            * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+            body {{
+                width: 1080px; height: 1350px; background: #050505;
+                font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+                color: #ffffff; display: flex; flex-direction: column; justify-content: space-between;
+                overflow: hidden;
+            }}
+            .top-sec {{
+                padding: 55px 60px 35px 60px; text-align: center;
+                display: flex; flex-direction: column; align-items: center; gap: 22px;
+            }}
+            .cat-tag {{
+                font-size: 38px; font-weight: 700; color: #ffffff;
+                border-bottom: 3px solid #facc15; padding-bottom: 6px;
+            }}
+            .headline {{
+                font-size: 56px; font-weight: 700; line-height: 1.28; color: #facc15;
+            }}
+            .source {{
+                font-size: 26px; color: #fde047; font-weight: 600; opacity: 0.9;
+            }}
+            .img-wrap {{
+                width: 100%; height: 740px; position: relative; overflow: hidden;
+                border-top: 4px solid #27272a;
+            }}
+            .bottom-bar {{
+                background: #0e7490; color: #ffffff; text-align: center;
+                padding: 16px; font-size: 30px; font-weight: 700; letter-spacing: 0.5px;
+            }}
+        </style></head>
+        <body>
+            <div class="top-sec">
+                <div class="cat-tag">{data.get('category_label', 'বিজ্ঞান ও প্রযুক্তি').replace('/', '')}</div>
+                <div class="headline">{data.get('headline', '').replace('/', '')}</div>
+                <div class="source">Via • {data.get('source_credit', 'Science Daily').replace('তথ্যসূত্র:', '').replace('/', '')}</div>
             </div>
-            <div class="headline">{hl_title}</div>
-            <div class="points">
-                <div class="pt-box">✅ {data.get('bullet_1', '').replace('/', '')}</div>
-                <div class="pt-box">⚡ {data.get('bullet_2', '').replace('/', '')}</div>
-                <div class="pt-box">💡 {data.get('bullet_3', '').replace('/', '')}</div>
+            <div class="img-wrap">{img_tag}</div>
+            <div class="bottom-bar">Tech & Science Daily • বাংলা</div>
+        </body></html>"""
+
+    elif style == "quick_fact_light":
+        return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap');
+            * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+            body {{
+                width: 1080px; height: 1350px; background: #f8fafc;
+                font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+                color: #0f172a; display: flex; flex-direction: column; justify-content: space-between;
+                overflow: hidden;
+            }}
+            .top-sec {{
+                padding: 55px 65px 35px 65px;
+                display: flex; flex-direction: column; gap: 22px;
+            }}
+            .title-pill {{
+                background: #0f172a; color: #ffffff; padding: 16px 32px;
+                border-radius: 14px; font-size: 46px; font-weight: 700; text-align: center;
+            }}
+            .desc {{
+                font-size: 35px; font-weight: 500; line-height: 1.48; color: #1e293b; text-align: justify;
+            }}
+            .img-wrap {{
+                width: 100%; height: 730px; position: relative; overflow: hidden;
+                border-top: 4px solid #e2e8f0;
+            }}
+        </style></head>
+        <body>
+            <div class="top-sec">
+                <div class="title-pill">{data.get('headline', '').replace('/', '')} ⚡</div>
+                <div class="desc">{data.get('short_desc', '').replace('/', '')}</div>
             </div>
-            <div class="footer">{data.get('bottom_tag', 'বিস্তারিত ক্যাপশনে পড়ুন 👇').replace('/', '')}</div>
-        </div>
-    </body></html>"""
+            <div class="img-wrap">{img_tag}</div>
+        </body></html>"""
 
-async def run_photo_post_pipeline(history):
-    print("🖼️ ব্র্যান্ডেড ফটো কার্ড পোস্ট (সর্বশেষ টেক আপডেট / AI ক্যারিয়ার) তৈরি হচ্ছে...")
-    data = generate_photo_post_content(history)
-    theme = COLOR_THEMES[history.get("post_counter", 0) % len(COLOR_THEMES)]
+    else:  # magazine_light (লাল ব্যানার + সাদা এডিটোরিয়াল হেডলাইন + নিচে রিয়েলিস্টিক ছবি)
+        return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap');
+            * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+            body {{
+                width: 1080px; height: 1350px; background: #f4f4f5;
+                font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+                color: #18181b; display: flex; flex-direction: column; justify-content: space-between;
+                overflow: hidden;
+            }}
+            .red-banner {{
+                background: #ef233c; color: #ffffff; text-align: center;
+                padding: 18px; font-size: 42px; font-weight: 700;
+            }}
+            .mid-sec {{
+                padding: 45px 65px 30px 65px; text-align: center;
+                display: flex; flex-direction: column; align-items: center; gap: 22px;
+            }}
+            .headline {{
+                font-size: 54px; font-weight: 700; line-height: 1.28; color: #111827;
+            }}
+            .divider {{
+                width: 65%; height: 3px; background: #ef233c; border-radius: 4px;
+            }}
+            .source {{
+                font-size: 26px; color: #4b5563; font-weight: 600;
+            }}
+            .img-wrap {{
+                width: 100%; height: 730px; position: relative; overflow: hidden;
+            }}
+            .bottom-red {{
+                background: #ef233c; color: #ffffff; text-align: center;
+                padding: 14px; font-size: 28px; font-weight: 700;
+            }}
+        </style></head>
+        <body>
+            <div>
+                <div class="red-banner">{data.get('category_label', 'প্রযুক্তি').replace('/', '')}</div>
+                <div class="mid-sec">
+                    <div class="headline">{data.get('headline', '').replace('/', '')}</div>
+                    <div class="divider"></div>
+                    <div class="source">{data.get('source_credit', '').replace('/', '')}</div>
+                </div>
+            </div>
+            <div class="img-wrap">{img_tag}</div>
+            <div class="bottom-red">Tech & Science Daily • বাংলা</div>
+        </body></html>"""
 
-    with open("photo_card.html", "w", encoding="utf-8") as f:
-        f.write(build_photo_card_html(data, theme))
+async def run_editorial_card_pipeline(history):
+    print("📰 ম্যাগাজিন ও সায়েন্স নিউজ ফটো কার্ড তৈরি হচ্ছে...")
+    client = genai.Client(api_key=GEMINI_API_KEY)
+    data, style = generate_editorial_card_content(history)
+
+    img_file = "ai_illustration.jpg"
+    has_img = generate_ai_illustration(client, data.get("image_prompt_en", "futuristic science laboratory"), img_file)
+    img_b64 = ""
+    if has_img and os.path.exists(img_file):
+        with open(img_file, "rb") as f:
+            img_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+    with open("editorial_card.html", "w", encoding="utf-8") as f:
+        f.write(build_editorial_card_html(data, style, img_b64))
 
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         page = await browser.new_page(viewport={"width": 1080, "height": 1350})
-        await page.goto(f"file://{os.path.abspath('photo_card.html')}", wait_until="networkidle")
-        await page.screenshot(path="post_card.png")
+        await page.goto(f"file://{os.path.abspath('editorial_card.html')}", wait_until="networkidle")
+        await page.screenshot(path="editorial_post.png")
         await browser.close()
 
     requests.post(
         f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto",
         data={"chat_id": TELEGRAM_CHAT_ID, "caption": data["fb_post_text"][:1000]},
-        files={"photo": open("post_card.png", "rb")}
+        files={"photo": open("editorial_post.png", "rb")}
     )
     if len(data["fb_post_text"]) > 1000:
         requests.post(
@@ -763,23 +855,90 @@ async def run_photo_post_pipeline(history):
     history["used_topics"].append(data["topic_title"])
     save_history(history)
 
-# ================= MAIN CONTROLLER (2 REELS + 5 PHOTO POSTS = 7 DAILY POSTS) =================
+# ================= MODE 3: LONG-FORM STORYTELLING TEXT POSTS (NO IMAGE) =================
+async def run_long_text_post_pipeline(history):
+    """
+    আপনার দেওয়া ৩, ৪, ৫, ৯, ১০ নম্বর স্ক্রিনশটের মতো সরাসরি ফেসবুক স্ট্যাটাস আকারে
+    তথ্যবহুল, কৌতূহলপূর্ণ ও দীর্ঘ স্টোরিটেলিং টেক্সট পোস্ট তৈরি করে টেলিগ্রামে পাঠাবে।
+    """
+    print("✍️ বিস্তারিত স্টোরিটেলিং টেক্সট পোস্ট তৈরি হচ্ছে...")
+    client = genai.Client(api_key=GEMINI_API_KEY)
+    idx = history.get("post_counter", 0) % len(LONG_TEXT_TOPICS)
+    topic = LONG_TEXT_TOPICS[idx]
+    past_str = ", ".join(history.get("used_topics", [])[-30:])
+
+    prompt = f"""
+    আজকের দীর্ঘ স্টোরিটেলিং ফেসবুক পোস্টের বিষয়: "{topic}"।
+    আগের ব্যবহৃত পোস্ট: [{past_str}]
+
+    তোমার কাজ হলো: জনপ্রিয় বিজ্ঞান ও প্রযুক্তি পেইজের মতো কোনো ছবি ছাড়াই সরাসরি ফেসবুকে পোস্ট করার জন্য একটি অত্যন্ত আকর্ষণীয়, তথ্যবহুল এবং সহজবোধ্য **দীর্ঘ স্টোরিটেলিং পোস্ট (২২০ থেকে ৩০০ শব্দের মধ্যে)** লেখা।
+
+    কঠোর নিয়মাবলি:
+    ১. কোনো ভূমিকা বা শিরোনাম না দিয়ে সরাসরি চমকপ্রদ একটি তথ্য বা কৌতূহল জাগানো লাইন দিয়ে শুরু করবে।
+    ২. ৩ থেকে ৪টি ছোট প্যারাগ্রাফে ভাগ করে লিখবে যাতে মোবাইলে পড়তে খুব আরামদায়ক হয়।
+    ৩. লেখার ভেতরে গবেষক, প্রতিষ্ঠান বা বৈজ্ঞানিক পরিভাষার নাম প্রাসঙ্গিকভাবে উল্লেখ করবে যাতে পোস্টটি অত্যন্ত বিশ্বাসযোগ্য ও তথ্যবহুল হয়।
+    ৪. "এটা কি শুধুই... নাকি...?" ধরনের বাক্য বা এম-ড্যাশ (—) একদমই ব্যবহার করবে না।
+    ৫. ফেসবুক অ্যালগরিদম-সেফ রাখার জন্য সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, হ্যা/ক, আ/য়, টা/কা, ড/লা/র, মৃ/ত্যু, বি/ষ)।
+    ৬. শেষে পাঠকদের মতামত জানতে চেয়ে একটি প্রশ্ন এবং ৩-৪টি প্রাসঙ্গিক হ্যাশট্যাগ দেবে।
+
+    শুধুমাত্র নিচের JSON ফরম্যাটে আউটপুট দাও:
+    {{
+      "topic_title": "পোস্টের সংক্ষিপ্ত নাম",
+      "fb_long_post": "সম্পূর্ণ ফেসবুক টেক্সট পোস্টটি"
+    }}
+    """
+
+    for model_name in get_available_flash_models(client):
+        try:
+            res = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.78)
+            )
+            data = extract_json_safely(res.text)
+            requests.post(
+                f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
+                data={"chat_id": TELEGRAM_CHAT_ID, "text": f"📝 [কপি করে সরাসরি ফেসবুকে পোস্ট করুন]\n\n{data['fb_long_post']}"}
+            )
+            history["used_topics"].append(data["topic_title"])
+            save_history(history)
+            return
+        except Exception as e:
+            print(f"Long text model {model_name} failed: {e}")
+            continue
+    raise Exception("Failed to generate Long Text Post")
+
+# ================= MAIN CONTROLLER (7 DAILY POSTS: 2 REELS + 3 PHOTO CARDS + 2 LONG TEXTS) =================
 async def main():
     history = load_history()
     force_type = os.environ.get("FORCE_TYPE", "auto").strip()
     counter = history.get("post_counter", 0)
 
+    # দিনে ৭টি পোস্টের মধ্যে:
+    # - ২টি মোবাইল রিলস ভিডিও (slot 1, 4)
+    # - ৩টি ম্যাগাজিন ও সায়েন্স নিউজ ফটো কার্ড (slot 0, 2, 5)
+    # - ২টি দীর্ঘ স্টোরিটেলিং টেক্সট পোস্ট (slot 3, 6)
     if force_type == "reels_video":
         mode = "reels"
     elif force_type == "photo_post":
-        mode = "photo"
+        mode = "editorial_card"
+    elif force_type == "text_post":
+        mode = "long_text"
     else:
-        mode = "reels" if (counter % 7 in [1, 4]) else "photo"
+        slot = counter % 7
+        if slot in [1, 4]:
+            mode = "reels"
+        elif slot in [0, 2, 5]:
+            mode = "editorial_card"
+        else:
+            mode = "long_text"
 
     if mode == "reels":
         await run_reels_pipeline(history)
+    elif mode == "editorial_card":
+        await run_editorial_card_pipeline(history)
     else:
-        await run_photo_post_pipeline(history)
+        await run_long_text_post_pipeline(history)
 
     history["post_counter"] = counter + 1
     save_history(history)
