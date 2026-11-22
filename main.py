@@ -21,53 +21,57 @@ TELEGRAM_CHAT_ID = "5582076880"
 HISTORY_FILE = "history.json"
 SAMPLE_RATE = 24000
 
-# ৬টি উজ্জ্বল কালার থিম (রিলস ভিডিওর জন্য)
+# ডার্ক-গ্লো ও হাই-কনট্রাস্ট কালার থিম
 COLOR_THEMES = [
     {
-        "name": "Cyber Cyan & Electric Blue",
-        "bg": "radial-gradient(circle at 20% 20%, #0284c7 0%, #1e3a8a 45%, #070b19 95%)",
-        "card_bg": "rgba(10, 18, 38, 0.92)",
+        "name": "Deep Crimson & Gold",
+        "bg": "radial-gradient(circle at 75% 50%, #3b0d18 0%, #14070b 55%, #090507 100%)",
+        "card_bg": "rgba(28, 10, 16, 0.94)",
+        "card_border": "#fb7185",
+        "primary": "#f43f5e",
+        "pill_bg": "#e11d48",
+        "sub_pill_bg": "#15803d",
+        "hl_color": "#fde047",
+        "glow": "rgba(244, 63, 94, 0.55)"
+    },
+    {
+        "name": "Midnight Teal & Neon Green",
+        "bg": "radial-gradient(circle at 75% 50%, #06373a 0%, #06181c 55%, #040b0e 100%)",
+        "card_bg": "rgba(8, 28, 32, 0.94)",
+        "card_border": "#34d399",
+        "primary": "#10b981",
+        "pill_bg": "#dc2626",
+        "sub_pill_bg": "#059669",
+        "hl_color": "#4ade80",
+        "glow": "rgba(16, 185, 129, 0.55)"
+    },
+    {
+        "name": "Royal Navy & Electric Cyan",
+        "bg": "radial-gradient(circle at 75% 50%, #0c2d57 0%, #071326 55%, #040914 100%)",
+        "card_bg": "rgba(10, 22, 46, 0.94)",
         "card_border": "#38bdf8",
-        "primary": "#00f2fe",
-        "btn_bg": "linear-gradient(135deg, #0284c7, #2563eb)",
+        "primary": "#0284c7",
+        "pill_bg": "#e11d48",
+        "sub_pill_bg": "#0284c7",
         "hl_color": "#fde047",
-        "glow": "rgba(56, 189, 248, 0.65)"
+        "glow": "rgba(56, 189, 248, 0.55)"
     },
     {
-        "name": "Royal Purple & Neon Magenta",
-        "bg": "radial-gradient(circle at 20% 20%, #9333ea 0%, #4c1d95 45%, #0d051c 95%)",
-        "card_bg": "rgba(24, 10, 48, 0.92)",
-        "card_border": "#f0abfc",
-        "primary": "#f472b6",
-        "btn_bg": "linear-gradient(135deg, #9333ea, #db2777)",
+        "name": "Deep Violet & Amber",
+        "bg": "radial-gradient(circle at 75% 50%, #2e1065 0%, #110726 55%, #080412 100%)",
+        "card_bg": "rgba(22, 10, 48, 0.94)",
+        "card_border": "#c084fc",
+        "primary": "#9333ea",
+        "pill_bg": "#e11d48",
+        "sub_pill_bg": "#16a34a",
         "hl_color": "#fde047",
-        "glow": "rgba(240, 171, 252, 0.65)"
-    },
-    {
-        "name": "Emerald Neon & Bright Teal",
-        "bg": "radial-gradient(circle at 20% 20%, #059669 0%, #064e3b 45%, #03110f 95%)",
-        "card_bg": "rgba(5, 30, 25, 0.92)",
-        "card_border": "#6ee7b7",
-        "primary": "#2dd4bf",
-        "btn_bg": "linear-gradient(135deg, #059669, #0d9488)",
-        "hl_color": "#fef08a",
-        "glow": "rgba(110, 231, 183, 0.65)"
-    },
-    {
-        "name": "Crimson Sunset & Gold",
-        "bg": "radial-gradient(circle at 20% 20%, #e11d48 0%, #7f1d1d 45%, #140407 95%)",
-        "card_bg": "rgba(40, 8, 16, 0.92)",
-        "card_border": "#fdba74",
-        "primary": "#fbbf24",
-        "btn_bg": "linear-gradient(135deg, #ea580c, #e11d48)",
-        "hl_color": "#7dd3fc",
-        "glow": "rgba(253, 186, 116, 0.65)"
+        "glow": "rgba(192, 132, 252, 0.55)"
     }
 ]
 
 VIDEO_TOPICS = [
-    "এআই দিয়ে হুবহু কণ্ঠ ক্লোন করে পরিবারকে ফোন দিয়ে বিকাশ বা নগদে টাকা হাতিয়ে নেওয়ার নতুন ফাঁদ ও বাঁচার ৩টি সেটিংস",
     "দামি DSLR ক্যামেরা ছাড়াই সাধারণ ফোনের প্রো মোড দিয়ে ব্যাকগ্রাউন্ড ব্লার ও সিনেম্যাটিক ফটো তোলার গোপন সেটিংস",
+    "এআই দিয়ে হুবহু কণ্ঠ ক্লোন করে পরিবারকে ফোন দিয়ে বিকাশ বা নগদে টাকা হাতিয়ে নেওয়ার নতুন ফাঁদ ও বাঁচার ৩টি সেটিংস",
     "এআই কাজে লাগিয়ে ঘরে বসে মাসে ভালো টাকা ইনকাম করার ৩টি পরীক্ষিত ও বাস্তব উপায়",
     "অফিসের ঘণ্টার পর ঘণ্টা সময় লাগা জটিল এক্সেল ডেটা ও রিপোর্ট এআই দিয়ে মাত্র ২ মিনিটে তৈরি করার কৌশল",
     "এআই দক্ষ ব্যক্তিদের জন্য বিদেশি কোম্পানিতে রিমোট চাকরির বিশাল সুযোগ ও প্রয়োজনীয় ৩টি স্কিল",
@@ -77,18 +81,17 @@ VIDEO_TOPICS = [
     "ফোনের ক্যামেরার এক্সপোজার, আইএসও এবং শাটার স্পিড নিয়ন্ত্রণ করে রাতের অন্ধকারেও ঝকঝকে ছবি তোলার উপায়",
     "জটিল আইনি চুক্তিপত্র বা বড় পিডিএফ বইয়ের সারসংক্ষেপ ও ভুলত্রুটি এআই দিয়ে ৩০ সেকেন্ডে বের করার উপায়",
     "কোনো কোডিং ছাড়াই শুধু এআই দিয়ে ওয়েবসাইট ও অ্যাপ তৈরি করে ক্লায়েন্টদের কাছে বিক্রি করে ইনকামের উপায়",
-    "সমুদ্রের তলদেশ দিয়ে সাবমেরিন কেবলের মাধ্যমে কীভাবে পুরো পৃথিবীর ইন্টারনেট আমাদের ফোনে আসে",
     "পুরাতন স্লো হয়ে যাওয়া ল্যাপটপ কোনো টাকা খরচ না করে উইন্ডোজের ৩টি গোপন কমান্ড দিয়ে সুপার ফাস্ট করার উপায়",
-    "ইলন মাস্কের স্টারলিংক স্যাটেলাইট ইন্টারনেট কীভাবে কোনো টাওয়ার ছাড়াই দুর্গম গ্রামে হাই-স্পিড ইন্টারনেট দিচ্ছে",
-    "প্রম্পট ইঞ্জিনিয়ারিং কী এবং শুধু সঠিক নির্দেশনা লেখা শিখে দেশি-বিদেশি কোম্পানিতে চাকরি পাওয়ার উপায়"
+    "প্রম্পট ইঞ্জিনিয়ারিং কী এবং শুধু সঠিক নির্দেশনা লেখা শিখে দেশি-বিদেশি কোম্পানিতে চাকরি পাওয়ার উপায়",
+    "হোয়াটসঅ্যাপ ও মেসেঞ্জারে ছবি বা ভিডিও পাঠালে ঘোলা হয়ে যাওয়া বন্ধ করে অরিজিনাল এইচডি কোয়ালিটিতে পাঠানোর সেটিংস",
+    "ফোন চুরি বা হারিয়ে গেলে চোর যাতে কিছুতেই ফোন সুইচ অফ করতে না পারে তার ৩টি জরুরি লক স্ক্রিন সেটিংস"
 ]
 
-# ম্যাগাজিন-স্টাইল নিউজ কার্ড ও কুইক ফ্যাক্ট কার্ডের বিষয়বস্তু
 EDITORIAL_CARD_TOPICS = [
     {
         "style": "magazine_light",
         "category": "প্রযুক্তি ও উদ্ভাবন",
-        "prompt_hint": "পানি ভেঙে তৈরি হাইড্রোজেন জ্বালানি বা পরিবেশবান্ধব নতুন কোনো প্রযুক্তি উদ্ভাবন নিয়ে সংবাদ-ধাঁচের কার্ড (যেমন: জল ভেঙে তৈরি হাইড্রোজেনেই রান্না, এলপিজির বিকল্প হিসেবে নতুন চুলা)।"
+        "prompt_hint": "পানি ভেঙে তৈরি হাইড্রোজেন জ্বালানি বা পরিবেশবান্ধব নতুন কোনো প্রযুক্তি উদ্ভাবন নিয়ে সংবাদ-ধাঁচের কার্ড।"
     },
     {
         "style": "magazine_dark",
@@ -117,15 +120,13 @@ EDITORIAL_CARD_TOPICS = [
     }
 ]
 
-# বিস্তারিত স্টোরিটেলিং টেক্সট পোস্টের বিষয়বস্তু (ছবি ছাড়া দীর্ঘ তথ্যবহুল পোস্ট)
 LONG_TEXT_TOPICS = [
     "পৃথিবীতে পরিচিত সব জীবের গঠন নির্দিষ্ট আণবিক বিন্যাসের ওপর নির্ভরশীল—বিজ্ঞানীদের আলোচিত 'মিরর লাইফ' (Mirror Life) এবং অণুর কাইরালিটি (Chirality) রহস্য",
     "মানবসভ্যতা যদি কোনোদিন ধ্বংসের মুখে পড়ে, তবে ভবিষ্যতের পৃথিবীর মানুষ কীভাবে জানবে আমাদের সাথে কী ঘটেছিল? অস্ট্রেলিয়ার তাসমানিয়ায় তৈরি 'আর্থস ব্ল্যাক বক্স' (Earth's Black Box) প্রকল্পের বিস্তারিত গল্প",
     "কাচ সাধারণত তাপের কুপরিবাহী হলেও বিজ্ঞানীরা যখন কাচকে টেনে মাত্র একটি পরমাণুর সমান সরু সংযোগে পরিণত করলেন, তখন কোয়ান্টাম পদার্থবিদ্যার নিয়মে কী অদ্ভুত ঘটনা ঘটল",
     "বড় কোনো গবেষণাগার বা দামি সুপারকম্পিউটার ছাড়াই সাধারণ স্মার্টফোন ও মেধা কাজে লাগিয়ে কীভাবে তরুণ গবেষক ও ফ্রিল্যান্সাররা আন্তর্জাতিক স্বীকৃতি ও ক্যারিয়ার গড়ছেন",
     "এআই (AI) যুগে সাধারণ কেরানি বা কপি-পেস্ট কাজগুলো হারিয়ে গেলেও কেন 'ক্রিটিক্যাল থিংকিং' এবং 'AI টুলস পরিচালনায় দক্ষ' ব্যক্তিদের চাহিদা ও বেতন দ্বিগুণ হচ্ছে",
-    "সমুদ্রের তলদেশ দিয়ে বিছানো অপটিক্যাল ফাইবার কেবল কীভাবে আলোর গতিতে মহাদেশ থেকে মহাদেশে ইন্টারনেট পৌঁছে দেয় এবং হাঙর বা জাহাজের নোঙরে তা ছিঁড়ে গেলে কীভাবে মেরামত করা হয়",
-    "একটি সাধারণ স্মার্টফোনের ভেতরে থাকা জাইরোস্কোপ, লিডার (LiDAR) এবং কম্পিউটেশনাল ফটোগ্রাফি চিপ কীভাবে চোখের পলকে লাখ লাখ হিসাব কষে একটি সাধারণ ছবিকে ডিএসএলআর-এর মতো নিখুঁত করে তোলে"
+    "সমুদ্রের তলদেশ দিয়ে বিছানো অপটিক্যাল ফাইবার কেবল কীভাবে আলোর গতিতে মহাদেশ থেকে মহাদেশে ইন্টারনেট পৌঁছে দেয় এবং হাঙর বা জাহাজের নোঙরে তা ছিঁড়ে গেলে কীভাবে মেরামত করা হয়"
 ]
 
 def load_history():
@@ -165,9 +166,6 @@ def extract_json_safely(raw_text):
 
 # ================= AI REALISTIC IMAGE GENERATOR (IMAGEN 3) =================
 def generate_ai_illustration(client, image_prompt, out_path):
-    """
-    সংবাদ বা বিজ্ঞান কার্ডের নিচের অংশের জন্য একদম রিয়েলিস্টিক ছবি তৈরি করে।
-    """
     imagen_models = ['imagen-3.0-generate-002', 'imagen-3.0-fast-generate-001']
     try:
         for m in client.models.list():
@@ -192,13 +190,9 @@ def generate_ai_illustration(client, image_prompt, out_path):
                 img_bytes = result.generated_images[0].image.image_bytes
                 with open(out_path, "wb") as f:
                     f.write(img_bytes)
-                print(f"✅ AI Illustration generated using {im_model}")
                 return True
-        except Exception as e:
-            print(f"Imagen model {im_model} skipped: {e}")
+        except Exception:
             continue
-
-    # ব্যাকআপ: যদি কোনো কারণে Imagen মডেল না চলে, তবে উচ্চমানের ক্যানভাস আর্ট তৈরি হবে
     return False
 
 # ================= PURE PYTHON PCM AUDIO MIXER & SFX ENGINE =================
@@ -363,7 +357,7 @@ def format_heading(text, hl):
         words[0] = f'<span class="hl-word">{words[0]}</span>'
     return " ".join(words)
 
-# ================= MODE 1: VERTICAL MOBILE REELS (1080x1920, 35-45s) =================
+# ================= MODE 1: VIRAL REELS (THUMBNAIL + INSIDE SCENES BOTH BIG BOLD LEFT-TEXT) =================
 def generate_reels_content(history):
     client = genai.Client(api_key=GEMINI_API_KEY)
     used_indices = history.get("used_video_indices", [])
@@ -380,71 +374,92 @@ def generate_reels_content(history):
     past_str = ", ".join(history.get("used_topics", [])[-30:])
 
     prompt = f"""
-    আজকের মোবাইল রিলস (9:16 Vertical Reels) বিষয়: "{topic}"।
+    আজকের ভাইরাল রিলস ভিডিওর বিষয়: "{topic}"।
     আগের পোস্ট: [{past_str}]
 
-    ৩৫ থেকে ৪৫ সেকেন্ডের একটি সুপার ফাস্ট-পেসড মোবাইল ভার্সন রিলস ভিডিওর জন্য **মাত্র ৬টি দৃশ্যের (6 scenes)** ডেটা ও ক্যাপশন তৈরি করো।
+    তোমার কাজ হলো: থাম্বনেইল এবং ভিডিওর ভেতরের প্রতিটি দৃশ্যের টেক্সট যাতে হুবহু একরকম **বিশাল, বোল্ড, ২-লাইনের দুই রঙের (সাদা + হলুদ/সবুজ) এবং সহজে পড়ার মতো** হয়, সেজন্য থাম্বনেইল ও ৬টি দৃশ্যের স্ক্রিপ্ট তৈরি করা।
 
     কঠোর নিয়মাবলি:
-    ১. প্রতিটি দৃশ্যের `narration` হবে একদম সংক্ষিপ্ত ও জোরালো (**মাত্র ১৫ থেকে ২০ শব্দের মধ্যে**)।
-    ২. "এটা কি শুধুই... নাকি...?" বা এম-ড্যাশ (—) ব্যবহার করবে না।
-    ৩. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ, আ/য়, টা/কা, ইন/কা/ম, ড/লা/র)। কিন্তু `scenes` এর ভেতরে কোথাও '/' দেবে না।
+    ১. থাম্বনেইল এবং প্রতিটি দৃশ্যের `line_1` ও `line_2` মিলিয়ে **মাত্র ৩ থেকে ৪ শব্দের** অতি সংক্ষিপ্ত ও বিশাল লেখা দেবে (যেমন: line_1: "DSLR এর মতো", line_2: "ছবি তুলুন!" বা line_1: "১ নম্বর", line_2: "Pro Mode চালু")।
+    ২. প্রতিটি দৃশ্যের `narration` হবে সংক্ষিপ্ত ও পাঞ্চি (**১৫ থেকে ২০ শব্দের মধ্যে**)।
+    ৩. "এটা কি শুধুই... নাকি...?" বা এম-ড্যাশ (—) ব্যবহার করবে না।
+    ৪. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ, আ/য়, টা/কা, ইন/কা/ম, ড/লা/র)। থাম্বনেইল বা সিনে '/' দেবে না।
 
     JSON ফরম্যাট (ঠিক ৬টি সিন):
     {{
       "topic_title": "শিরোনাম",
+      "thumb_top_tag": "গোপন ট্রিকস / চরম সতর্কতা / AI ইনকাম",
+      "thumb_line_1": "প্রথম লাইন (২ শব্দ, সাদা রঙের বিশাল লেখা)",
+      "thumb_line_2": "দ্বিতীয় লাইন (২ শব্দ, হলুদ/সবুজ রঙের বিশাল লেখা)",
+      "thumb_sub_pill": "৩টি official settings / কোন অ্যাপ ছাড়াই",
+      "thumb_mini_tags": ["ট্যাগ ১", "ট্যাগ ২", "ট্যাগ ৩"],
+      "thumb_icon": "📸 বা 🛡️ বা 💰 বা ⚡",
       "fb_caption": "ফেসবুক রিলসের ক্যাপশন (হুক + 1️⃣, 2️⃣, 3️⃣ সংক্ষিপ্ত পয়েন্ট + কমেন্ট প্রশ্ন + হ্যাশট্যাগ)।",
       "scenes": [
         {{
-          "layout": "hook_card",
-          "badge": "চরম সতর্কতা / গোপন ট্রিকস / AI ইনকাম",
-          "heading": "প্রথম দৃশ্যের বড় হেডলাইন (৪-৫ শব্দ)",
-          "highlight_word": "হাইলাইট শব্দ",
-          "icon": "⚡ বা 💰 বা 📸 বা 🛡️",
-          "card_1_title": "মূল পয়েন্ট ১",
-          "card_1_sub": "সংক্ষিপ্ত তথ্য",
-          "card_2_title": "মূল পয়েন্ট ২",
-          "card_2_sub": "সংক্ষিপ্ত তথ্য",
+          "visual_type": "icon_spotlight",
+          "top_tag": "সতর্কতা / গোপন রহস্য",
+          "line_1": "সাদা রঙের ২ শব্দ",
+          "line_2": "হলুদ রঙের ২ শব্দ",
+          "sub_pill": "নিচের সবুজ ব্যাজের সংক্ষিপ্ত লেখা",
+          "mini_tags": ["ট্যাগ ১", "ট্যাগ ২"],
+          "right_icon": "⚠️ বা ⚡ বা 💰",
+          "right_label": "ডান পাশের কার্ডের ১-২ শব্দের লেবেল",
           "narration": "১৫-২০ শব্দের পাঞ্চি হুক ভয়েসওভার।"
         }},
         {{
-          "layout": "vs_vertical",
-          "heading": "আগে বনাম এখন",
-          "highlight_word": "এখন",
-          "bad_text": "সাধারণ পদ্ধতি / ঝুঁকি",
-          "good_text": "স্মার্ট সমাধান / প্রো লুক",
+          "visual_type": "vs_split",
+          "top_tag": "পার্থক্য দেখুন",
+          "line_1": "আগে বনাম",
+          "line_2": "এখনকার পার্থক্য!",
+          "sub_pill": "১০০% প্রমাণিত",
+          "mini_tags": ["আগে স্লো", "এখন সুপার ফাস্ট"],
+          "bad_text": "আগের ভুল / স্লো",
+          "good_text": "এখন স্মার্ট / প্রো",
           "narration": "১৫-২০ শব্দের দ্বিতীয় দৃশ্যের ভয়েসওভার।"
         }},
         {{
-          "layout": "phone_action",
-          "step_num": "ধাপ ১",
-          "heading": "প্রথম করণীয় বা সেটিংস",
-          "phone_title": "Settings / AI Tool",
-          "items": ["অপশন ১", "অপশন ২", "টার্গেট বাটন"],
+          "visual_type": "phone_menu",
+          "top_tag": "১ নম্বর ধাপ",
+          "line_1": "প্রথম করণীয়",
+          "line_2": "সেটিংস চালু!",
+          "sub_pill": "সহজ নিয়ম",
+          "mini_tags": ["Settings", "Active"],
+          "phone_title": "Settings / Pro Mode",
+          "phone_items": ["অপশন ১", "অপশন ২", "টার্গেট বাটন"],
           "narration": "১৫-২০ শব্দের তৃতীয় দৃশ্যের ভয়েসওভার।"
         }},
         {{
-          "layout": "phone_action",
-          "step_num": "ধাপ ২",
-          "heading": "দ্বিতীয় করণীয় বা সেটিংস",
-          "phone_title": "Pro Control",
-          "items": ["অপশন ১", "টার্গেট সুইচ", "অপশন ৩"],
+          "visual_type": "phone_menu",
+          "top_tag": "২ নম্বর ধাপ",
+          "line_1": "দ্বিতীয় করণীয়",
+          "line_2": "অপশন অন!",
+          "sub_pill": "খুবই গুরুত্বপূর্ণ",
+          "mini_tags": ["Pro Control", "100% Safe"],
+          "phone_title": "Advanced Menu",
+          "phone_items": ["অপশন ১", "অপশন ২", "টার্গেট সুইচ"],
           "narration": "১৫-২০ শব্দের চতুর্থ দৃশ্যের ভয়েসওভার।"
         }},
         {{
-          "layout": "big_cards",
-          "heading": "ফলাফল বা বোনাস টিপস",
-          "highlight_word": "বোনাস",
-          "icon": "🚀",
-          "card_1_title": "১০০% কার্যকর ফলাফল",
-          "card_1_sub": "এখনই ট্রাই করে দেখুন",
+          "visual_type": "icon_spotlight",
+          "top_tag": "চূড়ান্ত ফলাফল",
+          "line_1": "এখন আপনার",
+          "line_2": "কাজ শেষ!",
+          "sub_pill": "১০০% কার্যকর",
+          "mini_tags": ["নিরাপদ", "প্রো-লেভেল"],
+          "right_icon": "🚀",
+          "right_label": "100% Active",
           "narration": "১৫-২০ শব্দের পঞ্চম দৃশ্যের ভয়েসওভার।"
         }},
         {{
-          "layout": "reels_outro",
-          "heading": "তথ্যটি আপনার জানা ছিল কি?",
-          "highlight_word": "জানা ছিল",
-          "cta_text": "কমেন্টে জানান এবং শেয়ার করুন",
+          "visual_type": "outro_cta",
+          "top_tag": "মতামত দিন",
+          "line_1": "তথ্যটি আপনার",
+          "line_2": "জানা ছিল কি?",
+          "sub_pill": "কমেন্টে জানান এবং শেয়ার করুন",
+          "mini_tags": ["Comment", "Share"],
+          "right_icon": "💬",
+          "right_label": "ধন্যবাদ",
           "narration": "১৫ শব্দের শেষ ভয়েসওভার: তথ্যটি আগে জানা ছিল কি না কমেন্টে জানান এবং শেয়ার করে সবাইকে জানিয়ে দিন।"
         }}
       ]
@@ -464,118 +479,186 @@ def generate_reels_content(history):
             continue
     raise Exception("Failed to generate Reels content")
 
-def build_vertical_reels_html(scene, dur, theme):
-    layout = scene.get("layout", "hook_card")
-    heading_html = format_heading(scene.get("heading", ""), scene.get("highlight_word", ""))
-    t1 = round(dur * 0.12, 2)
-    t2 = round(dur * 0.42, 2)
+def build_bold_split_frame_html(top_tag, line_1, line_2, sub_pill, mini_tags, right_html, theme, dur=1.0, is_cover=False):
+    """
+    থাম্বনেইল এবং ভিডিওর ভেতরের প্রতিটি দৃশ্য—সবগুলোতেই হুবহু একরকম
+    বিশাল বাম-পাশের ২-লাইনের বোল্ড টেক্সট (সাদা + হলুদ/সবুজ) + ডান পাশে অ্যানিমেটেড ভিজ্যুয়াল!
+    """
+    while len(mini_tags) < 2:
+        mini_tags.append("স্মার্ট টেক")
 
-    css = f"""
+    t1 = round(dur * 0.10, 2)
+    t2 = round(dur * 0.35, 2)
+    anim_css = "" if is_cover else f"""
+        @keyframes slideInLeft {{
+            0% {{ opacity: 0; transform: translateX(-50px); }}
+            100% {{ opacity: 1; transform: translateX(0); }}
+        }}
+        @keyframes popScale {{
+            0% {{ opacity: 0; transform: scale(0.85) translateY(30px); }}
+            100% {{ opacity: 1; transform: scale(1) translateY(0); }}
+        }}
+        @keyframes floatRight {{
+            0%, 100% {{ transform: translateY(0px); }}
+            50% {{ transform: translateY(-14px); }}
+        }}
+        .left-anim-1 {{ opacity: 0; animation: slideInLeft 0.5s ease-out forwards; }}
+        .left-anim-2 {{ opacity: 0; animation: popScale 0.55s ease-out {t1}s forwards; }}
+        .left-anim-3 {{ opacity: 0; animation: popScale 0.55s ease-out {t2}s forwards; }}
+        .right-anim {{ animation: floatRight 2.6s ease-in-out infinite; }}
+    """
+
+    return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
+    <style>
         @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap');
         * {{ box-sizing: border-box; margin: 0; padding: 0; }}
         body {{
-            width: 1080px; height: 1920px;
+            width: 1920px; height: 1080px;
             background: {theme['bg']};
             font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
-            color: #ffffff; overflow: hidden; position: relative;
-            padding: 130px 65px 180px 65px;
-            display: flex; flex-direction: column; justify-content: space-between;
+            color: #ffffff; overflow: hidden;
+            padding: 80px 95px;
+            display: flex; align-items: center; justify-content: space-between; gap: 55px;
         }}
-        @keyframes popIn {{
-            0% {{ opacity: 0; transform: translateY(50px) scale(0.9); }}
-            100% {{ opacity: 1; transform: translateY(0) scale(1); }}
+        {anim_css}
+        .left-col {{
+            flex: 1.35; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 26px;
         }}
-        @keyframes floatPhone {{
-            0%, 100% {{ transform: translateY(0); }}
-            50% {{ transform: translateY(-16px); }}
+        .top-pill {{
+            background: {theme['pill_bg']}; color: #ffffff;
+            padding: 12px 34px; border-radius: 14px;
+            font-size: 38px; font-weight: 700;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
         }}
-        .hl-word {{ color: {theme['hl_color']}; text-shadow: 0 0 30px rgba(253, 224, 71, 0.7); }}
-        .top-badge {{
-            align-self: center; background: linear-gradient(90deg, #e11d48, #f43f5e);
-            border: 3px solid #fff; padding: 14px 44px; border-radius: 50px;
-            font-size: 38px; font-weight: 700; box-shadow: 0 12px 35px rgba(244,63,94,0.6);
+        .big-title {{
+            display: flex; flex-direction: column; gap: 6px;
+            font-size: 106px; font-weight: 700; line-height: 1.12;
+            text-shadow: 0 8px 30px rgba(0,0,0,0.85);
         }}
-        .reels-title {{
-            font-size: 76px; font-weight: 700; line-height: 1.24; text-align: center;
-            text-shadow: 0 6px 25px rgba(0,0,0,0.8);
-            animation: popIn 0.5s ease-out forwards;
+        .line-1 {{ color: #ffffff; }}
+        .line-2 {{ color: {theme['hl_color']}; }}
+        .sub-pill {{
+            background: {theme['sub_pill_bg']}; color: #ffffff;
+            padding: 14px 38px; border-radius: 16px;
+            font-size: 40px; font-weight: 700;
+            border: 2px solid rgba(255,255,255,0.25);
         }}
-        .card {{
-            background: {theme['card_bg']}; border: 4px solid {theme['card_border']};
-            border-radius: 34px; padding: 40px 36px;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.7), 0 0 35px {theme['glow']};
+        .mini-row {{
+            display: flex; gap: 18px; margin-top: 14px; flex-wrap: wrap;
         }}
-        .a1 {{ opacity: 0; animation: popIn 0.55s ease-out {t1}s forwards; }}
-        .a2 {{ opacity: 0; animation: popIn 0.55s ease-out {t2}s forwards; }}
-        .phone-box {{
-            width: 820px; margin: 0 auto; background: rgba(8,13,26,0.96);
-            border: 7px solid {theme['card_border']}; border-radius: 56px;
-            padding: 45px 38px; display: flex; flex-direction: column; gap: 26px;
-            animation: floatPhone 2.8s ease-in-out infinite;
+        .mini-chip {{
+            background: rgba(255, 255, 255, 0.12);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            padding: 10px 24px; border-radius: 12px;
+            font-size: 30px; font-weight: 600; color: #e2e8f0;
         }}
-    """
-
-    if layout == "vs_vertical":
-        inner = f"""
-        <div class="top-badge">⚡ তুলনা দেখুন</div>
-        <div class="reels-title">{heading_html}</div>
-        <div style="display:flex; flex-direction:column; gap:36px;">
-            <div class="card a1" style="background:rgba(136,19,55,0.55); border-color:#fb7185; text-align:center;">
-                <div style="font-size:40px; color:#fda4af; font-weight:700; margin-bottom:12px;">❌ আগের / ভুল পদ্ধতি</div>
-                <div style="font-size:54px; font-weight:700;">{scene.get('bad_text', '').replace('/', '')}</div>
+        .right-col {{
+            flex: 0.95; display: flex; align-items: center; justify-content: center;
+        }}
+        .visual-card {{
+            width: 620px; height: 760px;
+            background: {theme['card_bg']};
+            border: 6px solid {theme['card_border']};
+            border-radius: 48px; padding: 40px 35px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.85), 0 0 65px {theme['glow']};
+        }}
+    </style></head>
+    <body>
+        <div class="left-col">
+            <div class="top-pill left-anim-1">⚡ {top_tag.replace('/', '')}</div>
+            <div class="big-title left-anim-2">
+                <span class="line-1">{line_1.replace('/', '')}</span>
+                <span class="line-2">{line_2.replace('/', '')}</span>
             </div>
-            <div class="card a2" style="background:rgba(6,78,59,0.55); border-color:#34d399; text-align:center;">
-                <div style="font-size:40px; color:#6ee7b7; font-weight:700; margin-bottom:12px;">✅ স্মার্ট / সঠিক উপায়</div>
-                <div style="font-size:54px; font-weight:700; color:{theme['hl_color']};">{scene.get('good_text', '').replace('/', '')}</div>
+            <div class="sub-pill left-anim-3">✓ {sub_pill.replace('/', '')}</div>
+            <div class="mini-row left-anim-3">
+                {''.join([f'<div class="mini-chip">🔹 {t.replace("/", "")}</div>' for t in mini_tags[:3]])}
             </div>
         </div>
-        """
-    elif layout == "phone_action":
-        items = scene.get("items", ["অপশন ১", "অপশন ২", "টার্গেট বাটন"])
+        <div class="right-col right-anim">
+            {right_html}
+        </div>
+    </body></html>"""
+
+def build_viral_reels_thumbnail_html(data, theme):
+    right_html = f"""
+    <div class="visual-card">
+        <div style="width:240px; height:240px; border-radius:50%; background:rgba(255,255,255,0.08); border:5px solid {theme['hl_color']}; display:flex; align-items:center; justify-content:center; font-size:125px; box-shadow:0 0 50px {theme['glow']};">
+            {data.get('thumb_icon', '📱')}
+        </div>
+        <div style="background:{theme['pill_bg']}; padding:16px 44px; border-radius:40px; font-size:38px; font-weight:700; border:3px solid #fff;">
+            100% কার্যকর
+        </div>
+    </div>
+    """
+    return build_bold_split_frame_html(
+        data.get("thumb_top_tag", "গোপন ট্রিকস"),
+        data.get("thumb_line_1", "এখনই দেখুন"),
+        data.get("thumb_line_2", "গুরুত্বপূর্ণ টিপস!"),
+        data.get("thumb_sub_pill", "৩টি সহজ উপায়"),
+        data.get("thumb_mini_tags", ["সহজ নিয়ম", "১০০% কার্যকর", "এখনই দেখুন"]),
+        right_html,
+        theme,
+        is_cover=True
+    )
+
+def build_16_9_scene_html(scene, dur, theme):
+    vtype = scene.get("visual_type", "icon_spotlight")
+
+    if vtype == "phone_menu":
+        items = scene.get("phone_items", ["অপশন ১", "অপশন ২", "টার্গেট বাটন"])
         items_html = ""
         for idx, it in enumerate(items[:3]):
             is_last = (idx == len(items[:3]) - 1)
-            bg = f"background:{theme['btn_bg']}; border:4px solid #fff;" if is_last else "background:rgba(255,255,255,0.08); border:2px solid rgba(255,255,255,0.2);"
-            badge = '<span style="background:#fde047; color:#000; padding:8px 22px; border-radius:16px; font-size:32px;">👆 চাপ দিন</span>' if is_last else ''
-            items_html += f'<div style="padding:32px; border-radius:26px; font-size:42px; font-weight:700; display:flex; justify-content:space-between; align-items:center; {bg}"><span>{it.replace("/", "")}</span>{badge}</div>'
-        inner = f"""
-        <div class="top-badge">{scene.get('step_num', 'ধাপ ১').replace('/', '')}</div>
-        <div class="reels-title">{heading_html}</div>
-        <div class="phone-box a1">
-            <div style="font-size:44px; font-weight:700; color:{theme['hl_color']}; border-bottom:2px solid rgba(255,255,255,0.2); padding-bottom:20px;">📱 {scene.get('phone_title', 'Settings').replace('/', '')}</div>
+            bg = f"background:{theme['pill_bg']}; border:4px solid #fff;" if is_last else "background:rgba(255,255,255,0.08); border:2px solid rgba(255,255,255,0.2);"
+            badge = '<span style="background:#fde047; color:#000; padding:6px 18px; border-radius:12px; font-size:28px;">👆</span>' if is_last else ''
+            items_html += f'<div style="width:100%; padding:26px 28px; border-radius:22px; font-size:36px; font-weight:700; display:flex; justify-content:space-between; align-items:center; {bg}"><span>{it.replace("/", "")}</span>{badge}</div>'
+        right_html = f"""
+        <div class="visual-card" style="justify-content:flex-start; align-items:stretch;">
+            <div style="font-size:38px; font-weight:700; color:{theme['hl_color']}; border-bottom:2px solid rgba(255,255,255,0.2); padding-bottom:16px;">📱 {scene.get('phone_title', 'Settings').replace('/', '')}</div>
             {items_html}
         </div>
         """
-    elif layout == "reels_outro":
-        inner = f"""
-        <div class="top-badge">💡 আপনার মতামত দিন</div>
-        <div style="font-size:130px; text-align:center;">💬</div>
-        <div class="reels-title" style="font-size:84px;">{heading_html}</div>
-        <div class="card a1" style="background:{theme['btn_bg']}; border-color:#fff; text-align:center; font-size:50px; font-weight:700;">
-            🔗 {scene.get('cta_text', 'কমেন্টে জানান ও শেয়ার করুন').replace('/', '')}
+    elif vtype == "vs_split":
+        right_html = f"""
+        <div class="visual-card" style="gap:30px;">
+            <div style="width:100%; background:rgba(225,29,72,0.35); border:3px solid #fb7185; padding:30px; border-radius:24px; text-align:center;">
+                <div style="font-size:30px; color:#fda4af; font-weight:700; margin-bottom:8px;">❌ আগে</div>
+                <div style="font-size:44px; font-weight:700;">{scene.get('bad_text', 'স্লো ও ঝুঁকিপূর্ণ').replace('/', '')}</div>
+            </div>
+            <div style="width:100%; background:rgba(16,185,129,0.35); border:3px solid #34d399; padding:30px; border-radius:24px; text-align:center;">
+                <div style="font-size:30px; color:#6ee7b7; font-weight:700; margin-bottom:8px;">✅ এখন</div>
+                <div style="font-size:44px; font-weight:700; color:{theme['hl_color']};">{scene.get('good_text', '১০০% প্রো ও নিরাপদ').replace('/', '')}</div>
+            </div>
         </div>
         """
     else:
-        inner = f"""
-        <div class="top-badge">{scene.get('badge', '🔥 ভাইরাল টিপস').replace('/', '')}</div>
-        <div class="reels-title">{heading_html}</div>
-        <div style="font-size:120px; text-align:center;">{scene.get('icon', '⚡')}</div>
-        <div style="display:flex; flex-direction:column; gap:30px;">
-            <div class="card a1">
-                <div style="font-size:48px; font-weight:700; color:{theme['hl_color']}; margin-bottom:10px;">{scene.get('card_1_title', '').replace('/', '')}</div>
-                <div style="font-size:38px; color:#e2e8f0;">{scene.get('card_1_sub', '').replace('/', '')}</div>
+        right_html = f"""
+        <div class="visual-card">
+            <div style="width:240px; height:240px; border-radius:50%; background:rgba(255,255,255,0.08); border:5px solid {theme['hl_color']}; display:flex; align-items:center; justify-content:center; font-size:125px; box-shadow:0 0 50px {theme['glow']};">
+                {scene.get('right_icon', '⚡')}
             </div>
-            <div class="card a2">
-                <div style="font-size:48px; font-weight:700; color:{theme['hl_color']}; margin-bottom:10px;">{scene.get('card_2_title', '').replace('/', '')}</div>
-                <div style="font-size:38px; color:#e2e8f0;">{scene.get('card_2_sub', '').replace('/', '')}</div>
+            <div style="background:{theme['sub_pill_bg']}; padding:16px 44px; border-radius:40px; font-size:38px; font-weight:700; border:3px solid #fff; text-align:center;">
+                {scene.get('right_label', '100% Active').replace('/', '')}
             </div>
         </div>
         """
 
-    return f"<!DOCTYPE html><html><head><meta charset='UTF-8'><style>{css}</style></head><body>{inner}</body></html>"
+    return build_bold_split_frame_html(
+        scene.get("top_tag", "গুরুত্বপূর্ণ"),
+        scene.get("line_1", ""),
+        scene.get("line_2", ""),
+        scene.get("sub_pill", "সহজ সমাধান"),
+        scene.get("mini_tags", ["স্মার্ট টেক", "এখনই দেখুন"]),
+        right_html,
+        theme,
+        dur=dur,
+        is_cover=False
+    )
 
 async def run_reels_pipeline(history):
-    print("🎬 মোবাইল ভার্সন রিলস ভিডিও (1080x1920, ৩৫-৪৫ সেকেন্ড) তৈরি হচ্ছে...")
+    print("🎬 ভাইরাল 16:9 রিলস ভিডিও (থাম্বনেইল + ভেতরের সব টেক্সট বড় ও বোল্ড) তৈরি হচ্ছে...")
     data, used_idx = generate_reels_content(history)
     scenes = data["scenes"]
     theme = COLOR_THEMES[used_idx % len(COLOR_THEMES)]
@@ -592,18 +675,45 @@ async def run_reels_pipeline(history):
 
     os.makedirs("rec_reels", exist_ok=True)
     seg_files = []
+
     async with async_playwright() as p:
         browser = await p.chromium.launch()
+
+        c_page = await browser.new_page(viewport={"width": 1920, "height": 1080})
+        with open("viral_thumb.html", "w", encoding="utf-8") as f:
+            f.write(build_viral_reels_thumbnail_html(data, theme))
+        await c_page.goto(f"file://{os.path.abspath('viral_thumb.html')}", wait_until="networkidle")
+        await c_page.screenshot(path="viral_thumb.png")
+        await c_page.close()
+
+        cover_wav = "cover_audio.wav"
+        cover_samples = int(SAMPLE_RATE * 0.8)
+        whoosh_s = make_sfx_samples("whoosh")
+        c_buf = [0] * cover_samples
+        for j, sv in enumerate(whoosh_s):
+            if j < cover_samples:
+                c_buf[j] = sv
+        with wave.open(cover_wav, "wb") as wf:
+            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SAMPLE_RATE)
+            wf.writeframes(b"".join(struct.pack("<h", max(-32700, min(32700, x))) for x in c_buf))
+
+        subprocess.run([
+            "ffmpeg", "-y", "-loop", "1", "-i", "viral_thumb.png", "-i", cover_wav,
+            "-c:v", "libx264", "-r", "30", "-preset", "fast", "-crf", "20",
+            "-c:a", "aac", "-b:a", "192k", "-pix_fmt", "yuv420p", "-shortest", "r_seg_0.mp4"
+        ], check=True)
+        seg_files.append("r_seg_0.mp4")
+
         for idx, sc in enumerate(scenes, 1):
             dur = get_wav_duration(voice_files[idx - 1])
             html_f = f"reel_{idx}.html"
             with open(html_f, "w", encoding="utf-8") as f:
-                f.write(build_vertical_reels_html(sc, dur, theme))
+                f.write(build_16_9_scene_html(sc, dur, theme))
 
             ctx = await browser.new_context(
-                viewport={"width": 1080, "height": 1920},
+                viewport={"width": 1920, "height": 1080},
                 record_video_dir="rec_reels",
-                record_video_size={"width": 1080, "height": 1920}
+                record_video_size={"width": 1920, "height": 1080}
             )
             page = await ctx.new_page()
             await page.goto(f"file://{os.path.abspath(html_f)}", wait_until="networkidle")
@@ -649,23 +759,23 @@ def generate_editorial_card_content(history):
     নির্দেশনা: {cat['prompt_hint']}
     আগের ব্যবহৃত বিষয় (এগুলো বাদ দেবে): [{past_str}]
 
-    তোমার কাজ হলো: জনপ্রিয় সায়েন্স ও টেক ম্যাগাজিন পেইজের মতো একটি চমৎকার ফটো কার্ডের লেখা, ছবির প্রম্পট এবং ফেসবুক পোস্টের বিস্তারিত বর্ণনা তৈরি করা।
+    জনপ্রিয় সায়েন্স ও টেক ম্যাগাজিন পেইজের মতো একটি চমৎকার ফটো কার্ডের লেখা, ছবির প্রম্পট এবং ফেসবুক পোস্টের বিস্তারিত বর্ণনা তৈরি করো।
 
     কঠোর নিয়মাবলি:
     ১. ফটো কার্ডের লেখায় কোনো '/' চিহ্ন দেবে না।
     ২. `fb_post_text` লেখার সময় সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, আ/য়, টা/কা, ইন/কা/ম, ড/লা/র)।
     ৩. "এটা কি শুধুই... নাকি...?" বা এম-ড্যাশ (—) ব্যবহার করবে না।
-    ৪. `image_prompt_en` অবশ্যই ইংরেজিতে লিখবে যাতে AI Image Generator একটি চমৎকার রিয়েলিস্টিক ছবি তৈরি করতে পারে।
+    ৪. `image_prompt_en` ইংরেজিতে লিখবে যাতে AI Image Generator একটি চমৎকার রিয়েলিস্টিক ছবি তৈরি করতে পারে।
 
     শুধুমাত্র নিচের JSON ফরম্যাটে আউটপুট দাও:
     {{
       "topic_title": "পোস্টের মূল বিষয়",
       "category_label": "{cat['category']}",
-      "headline": "কার্ডের বড় ও আকর্ষণীয় শিরোনাম (৮-১২ শব্দ, সংবাদ বা কৌতূহলী ফ্যাক্টের মতো)",
+      "headline": "কার্ডের বড় ও আকর্ষণীয় শিরোনাম (৮-১২ শব্দ)",
       "short_desc": "যদি quick_fact_light স্টাইল হয় তবে ৩-৪ লাইনের সহজ বৈজ্ঞানিক ব্যাখ্যা, আর magazine স্টাইল হলে সংবাদটির মূল সারাংশ (২৫-৩৫ শব্দ)",
-      "source_credit": "তথ্যসূত্র: Nature / MIT Tech Review / ETH Zurich / Science Daily (প্রাসঙ্গিক আন্তর্জাতিক সূত্র)",
+      "source_credit": "তথ্যসূত্র: Nature / MIT Tech Review / ETH Zurich / Science Daily",
       "image_prompt_en": "Detailed English visual description of the scientific discovery or technology object for photorealistic illustration",
-      "fb_post_text": "ফেসবুক পোস্টের জন্য বিস্তারিত ও তথ্যবহুল বর্ণনা (শক্তিশালী হুক + ঘটনার/আবিষ্কারের সহজ ও প্রাঞ্জল ব্যাখ্যা + গবেষণা ও ভবিষ্যৎ প্রভাব + কমেন্ট করার প্রশ্ন ও হ্যাশট্যাগ)।"
+      "fb_post_text": "ফেসবুক পোস্টের জন্য বিস্তারিত ও তথ্যবহুল বর্ণনা (হুক + সহজ ব্যাখ্যা + ভবিষ্যৎ প্রভাব + কমেন্ট করার প্রশ্ন ও হ্যাশট্যাগ)।"
     }}
     """
 
@@ -683,12 +793,6 @@ def generate_editorial_card_content(history):
     raise Exception("Failed to generate Editorial Card content")
 
 def build_editorial_card_html(data, style, img_base64):
-    """
-    আপনার দেওয়া রেফারেন্স স্ক্রিনশটের মতোই ৩টি ম্যাগাজিন ও সায়েন্স কার্ড ডিজাইন:
-    1. magazine_light: উপরে লাল ব্যানারে ক্যাটাগরি, সাদা কাগজের টেক্সচারে বড় কালো হেডলাইন, তথ্যসূত্র, নিচে রিয়েলিস্টিক ছবি।
-    2. magazine_dark: ডার্ক ব্যাকগ্রাউন্ডে হলুদ উজ্জ্বল হেডলাইন, Via সোর্স, নিচে রিয়েলিস্টিক ছবি।
-    3. quick_fact_light: উপরে শিরোনাম + সহজ ৩-৪ লাইনের ব্যাখ্যা + নিচে রিয়েলিস্টিক ইলাস্ট্রেশন।
-    """
     img_tag = f'<img src="data:image/jpeg;base64,{img_base64}" style="width:100%; height:100%; object-fit:cover; display:block;" />' if img_base64 else '<div style="width:100%; height:100%; background:linear-gradient(135deg, #0f172a, #1e3a8a); display:flex; align-items:center; justify-content:center; font-size:110px;">🔬</div>'
 
     if style == "magazine_dark":
@@ -770,7 +874,7 @@ def build_editorial_card_html(data, style, img_base64):
             <div class="img-wrap">{img_tag}</div>
         </body></html>"""
 
-    else:  # magazine_light (লাল ব্যানার + সাদা এডিটোরিয়াল হেডলাইন + নিচে রিয়েলিস্টিক ছবি)
+    else:
         return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
         <style>
             @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap');
@@ -857,10 +961,6 @@ async def run_editorial_card_pipeline(history):
 
 # ================= MODE 3: LONG-FORM STORYTELLING TEXT POSTS (NO IMAGE) =================
 async def run_long_text_post_pipeline(history):
-    """
-    আপনার দেওয়া ৩, ৪, ৫, ৯, ১০ নম্বর স্ক্রিনশটের মতো সরাসরি ফেসবুক স্ট্যাটাস আকারে
-    তথ্যবহুল, কৌতূহলপূর্ণ ও দীর্ঘ স্টোরিটেলিং টেক্সট পোস্ট তৈরি করে টেলিগ্রামে পাঠাবে।
-    """
     print("✍️ বিস্তারিত স্টোরিটেলিং টেক্সট পোস্ট তৈরি হচ্ছে...")
     client = genai.Client(api_key=GEMINI_API_KEY)
     idx = history.get("post_counter", 0) % len(LONG_TEXT_TOPICS)
@@ -871,15 +971,15 @@ async def run_long_text_post_pipeline(history):
     আজকের দীর্ঘ স্টোরিটেলিং ফেসবুক পোস্টের বিষয়: "{topic}"।
     আগের ব্যবহৃত পোস্ট: [{past_str}]
 
-    তোমার কাজ হলো: জনপ্রিয় বিজ্ঞান ও প্রযুক্তি পেইজের মতো কোনো ছবি ছাড়াই সরাসরি ফেসবুকে পোস্ট করার জন্য একটি অত্যন্ত আকর্ষণীয়, তথ্যবহুল এবং সহজবোধ্য **দীর্ঘ স্টোরিটেলিং পোস্ট (২২০ থেকে ৩০০ শব্দের মধ্যে)** লেখা।
+    জনপ্রিয় বিজ্ঞান ও প্রযুক্তি পেইজের মতো কোনো ছবি ছাড়াই সরাসরি ফেসবুকে পোস্ট করার জন্য একটি অত্যন্ত আকর্ষণীয়, তথ্যবহুল এবং সহজবোধ্য **দীর্ঘ স্টোরিটেলিং পোস্ট (২২০ থেকে ৩০০ শব্দের মধ্যে)** লেখো।
 
     কঠোর নিয়মাবলি:
     ১. কোনো ভূমিকা বা শিরোনাম না দিয়ে সরাসরি চমকপ্রদ একটি তথ্য বা কৌতূহল জাগানো লাইন দিয়ে শুরু করবে।
-    ২. ৩ থেকে ৪টি ছোট প্যারাগ্রাফে ভাগ করে লিখবে যাতে মোবাইলে পড়তে খুব আরামদায়ক হয়।
-    ৩. লেখার ভেতরে গবেষক, প্রতিষ্ঠান বা বৈজ্ঞানিক পরিভাষার নাম প্রাসঙ্গিকভাবে উল্লেখ করবে যাতে পোস্টটি অত্যন্ত বিশ্বাসযোগ্য ও তথ্যবহুল হয়।
-    ৪. "এটা কি শুধুই... নাকি...?" ধরনের বাক্য বা এম-ড্যাশ (—) একদমই ব্যবহার করবে না।
-    ৫. ফেসবুক অ্যালগরিদম-সেফ রাখার জন্য সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, হ্যা/ক, আ/য়, টা/কা, ড/লা/র, মৃ/ত্যু, বি/ষ)।
-    ৬. শেষে পাঠকদের মতামত জানতে চেয়ে একটি প্রশ্ন এবং ৩-৪টি প্রাসঙ্গিক হ্যাশট্যাগ দেবে।
+    ২. ৩ থেকে ৪টি ছোট প্যারাগ্রাফে ভাগ করে লিখবে।
+    ৩. গবেষক, প্রতিষ্ঠান বা বৈজ্ঞানিক পরিভাষার নাম প্রাসঙ্গিকভাবে উল্লেখ করবে।
+    ৪. "এটা কি শুধুই... নাকি...?" ধরনের বাক্য বা এম-ড্যাশ (—) ব্যবহার করবে না।
+    ৫. সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, হ্যা/ক, আ/য়, টা/কা, ড/লা/র, মৃ/ত্যু, বি/ষ)।
+    ৬. শেষে পাঠকদের মতামত জানতে চেয়ে একটি প্রশ্ন এবং ৩-৪টি হ্যাশট্যাগ দেবে।
 
     শুধুমাত্র নিচের JSON ফরম্যাটে আউটপুট দাও:
     {{
@@ -908,16 +1008,12 @@ async def run_long_text_post_pipeline(history):
             continue
     raise Exception("Failed to generate Long Text Post")
 
-# ================= MAIN CONTROLLER (7 DAILY POSTS: 2 REELS + 3 PHOTO CARDS + 2 LONG TEXTS) =================
+# ================= MAIN CONTROLLER (7 DAILY POSTS) =================
 async def main():
     history = load_history()
     force_type = os.environ.get("FORCE_TYPE", "auto").strip()
     counter = history.get("post_counter", 0)
 
-    # দিনে ৭টি পোস্টের মধ্যে:
-    # - ২টি মোবাইল রিলস ভিডিও (slot 1, 4)
-    # - ৩টি ম্যাগাজিন ও সায়েন্স নিউজ ফটো কার্ড (slot 0, 2, 5)
-    # - ২টি দীর্ঘ স্টোরিটেলিং টেক্সট পোস্ট (slot 3, 6)
     if force_type == "reels_video":
         mode = "reels"
     elif force_type == "photo_post":
