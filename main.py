@@ -21,11 +21,12 @@ TELEGRAM_CHAT_ID = "5582076880"
 HISTORY_FILE = "history.json"
 SAMPLE_RATE = 24000
 
-# ডার্ক-গ্লো ও হাই-কনট্রাস্ট কালার থিম
+# ডার্ক-গ্লো ও হাই-কনট্রাস্ট কালার থিম + রিলস গ্রিডের জন্য টপ-বটম ব্যানার কালার
 COLOR_THEMES = [
     {
         "name": "Deep Crimson & Gold",
         "bg": "radial-gradient(circle at 75% 50%, #3b0d18 0%, #14070b 55%, #090507 100%)",
+        "outer_bar": "#e11d48",
         "card_bg": "rgba(28, 10, 16, 0.94)",
         "card_border": "#fb7185",
         "primary": "#f43f5e",
@@ -37,6 +38,7 @@ COLOR_THEMES = [
     {
         "name": "Midnight Teal & Neon Green",
         "bg": "radial-gradient(circle at 75% 50%, #06373a 0%, #06181c 55%, #040b0e 100%)",
+        "outer_bar": "#0d9488",
         "card_bg": "rgba(8, 28, 32, 0.94)",
         "card_border": "#34d399",
         "primary": "#10b981",
@@ -48,6 +50,7 @@ COLOR_THEMES = [
     {
         "name": "Royal Navy & Electric Cyan",
         "bg": "radial-gradient(circle at 75% 50%, #0c2d57 0%, #071326 55%, #040914 100%)",
+        "outer_bar": "#2563eb",
         "card_bg": "rgba(10, 22, 46, 0.94)",
         "card_border": "#38bdf8",
         "primary": "#0284c7",
@@ -59,6 +62,7 @@ COLOR_THEMES = [
     {
         "name": "Deep Violet & Amber",
         "bg": "radial-gradient(circle at 75% 50%, #2e1065 0%, #110726 55%, #080412 100%)",
+        "outer_bar": "#7c3aed",
         "card_bg": "rgba(22, 10, 48, 0.94)",
         "card_border": "#c084fc",
         "primary": "#9333ea",
@@ -347,17 +351,7 @@ def get_wav_duration(wav_path):
     with wave.open(wav_path, "rb") as wf:
         return wf.getnframes() / float(wf.getframerate())
 
-def format_heading(text, hl):
-    text = text.replace("/", "")
-    hl = hl.replace("/", "")
-    if hl and hl in text:
-        return text.replace(hl, f'<span class="hl-word">{hl}</span>')
-    words = text.split()
-    if len(words) >= 2:
-        words[0] = f'<span class="hl-word">{words[0]}</span>'
-    return " ".join(words)
-
-# ================= MODE 1: VIRAL REELS (THUMBNAIL + INSIDE SCENES BOTH BIG BOLD LEFT-TEXT) =================
+# ================= MODE 1: FULL-SCREEN 1080x1920 REELS (NO BLACK BARS + BOLD THUMBNAIL) =================
 def generate_reels_content(history):
     client = genai.Client(api_key=GEMINI_API_KEY)
     used_indices = history.get("used_video_indices", [])
@@ -479,10 +473,11 @@ def generate_reels_content(history):
             continue
     raise Exception("Failed to generate Reels content")
 
-def build_bold_split_frame_html(top_tag, line_1, line_2, sub_pill, mini_tags, right_html, theme, dur=1.0, is_cover=False):
+def build_full_vertical_reels_html(top_tag, line_1, line_2, sub_pill, mini_tags, right_html, theme, dur=1.0, is_cover=False):
     """
-    থাম্বনেইল এবং ভিডিওর ভেতরের প্রতিটি দৃশ্য—সবগুলোতেই হুবহু একরকম
-    বিশাল বাম-পাশের ২-লাইনের বোল্ড টেক্সট (সাদা + হলুদ/সবুজ) + ডান পাশে অ্যানিমেটেড ভিজ্যুয়াল!
+    1080x1920 (9:16) ফুল-স্ক্রিন রিলস লেআউট:
+    - কোনো কালো বার থাকবে না! উপরে ও নিচে উজ্জ্বল থিম ব্যানার এবং মাঝখানের অংশে বাম-ডান বোল্ড স্প্লিট লেআউট।
+    - ফেসবুক রিলস গ্রিডে মাঝখানের অংশটি হুবহু ওই ভাইরাল থাম্বনেইলের মতো ফিট হবে।
     """
     while len(mini_tags) < 2:
         mini_tags.append("স্মার্ট টেক")
@@ -491,21 +486,21 @@ def build_bold_split_frame_html(top_tag, line_1, line_2, sub_pill, mini_tags, ri
     t2 = round(dur * 0.35, 2)
     anim_css = "" if is_cover else f"""
         @keyframes slideInLeft {{
-            0% {{ opacity: 0; transform: translateX(-50px); }}
+            0% {{ opacity: 0; transform: translateX(-35px); }}
             100% {{ opacity: 1; transform: translateX(0); }}
         }}
         @keyframes popScale {{
-            0% {{ opacity: 0; transform: scale(0.85) translateY(30px); }}
+            0% {{ opacity: 0; transform: scale(0.88) translateY(25px); }}
             100% {{ opacity: 1; transform: scale(1) translateY(0); }}
         }}
         @keyframes floatRight {{
             0%, 100% {{ transform: translateY(0px); }}
-            50% {{ transform: translateY(-14px); }}
+            50% {{ transform: translateY(-12px); }}
         }}
-        .left-anim-1 {{ opacity: 0; animation: slideInLeft 0.5s ease-out forwards; }}
-        .left-anim-2 {{ opacity: 0; animation: popScale 0.55s ease-out {t1}s forwards; }}
-        .left-anim-3 {{ opacity: 0; animation: popScale 0.55s ease-out {t2}s forwards; }}
-        .right-anim {{ animation: floatRight 2.6s ease-in-out infinite; }}
+        .left-anim-1 {{ opacity: 0; animation: slideInLeft 0.45s ease-out forwards; }}
+        .left-anim-2 {{ opacity: 0; animation: popScale 0.5s ease-out {t1}s forwards; }}
+        .left-anim-3 {{ opacity: 0; animation: popScale 0.5s ease-out {t2}s forwards; }}
+        .right-anim {{ animation: floatRight 2.5s ease-in-out infinite; }}
     """
 
     return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
@@ -513,86 +508,110 @@ def build_bold_split_frame_html(top_tag, line_1, line_2, sub_pill, mini_tags, ri
         @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap');
         * {{ box-sizing: border-box; margin: 0; padding: 0; }}
         body {{
-            width: 1920px; height: 1080px;
-            background: {theme['bg']};
+            width: 1080px; height: 1920px;
+            background: {theme['outer_bar']};
             font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
             color: #ffffff; overflow: hidden;
-            padding: 80px 95px;
-            display: flex; align-items: center; justify-content: space-between; gap: 55px;
+            display: flex; flex-direction: column; justify-content: space-between;
         }}
         {anim_css}
+        .top-banner {{
+            height: 410px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+            padding-bottom: 35px; text-align: center;
+        }}
+        .center-stage {{
+            width: 1080px; height: 1100px;
+            background: {theme['bg']};
+            border-top: 6px solid rgba(255,255,255,0.25);
+            border-bottom: 6px solid rgba(255,255,255,0.25);
+            padding: 55px 48px;
+            display: flex; align-items: center; justify-content: space-between; gap: 30px;
+            box-shadow: 0 0 80px rgba(0,0,0,0.85);
+        }}
+        .bottom-banner {{
+            height: 410px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+            padding-top: 35px; text-align: center;
+        }}
         .left-col {{
-            flex: 1.35; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 26px;
+            flex: 1.25; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px;
         }}
         .top-pill {{
             background: {theme['pill_bg']}; color: #ffffff;
-            padding: 12px 34px; border-radius: 14px;
-            font-size: 38px; font-weight: 700;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            padding: 10px 26px; border-radius: 12px;
+            font-size: 32px; font-weight: 700;
+            border: 2px solid rgba(255,255,255,0.3);
         }}
         .big-title {{
             display: flex; flex-direction: column; gap: 6px;
-            font-size: 106px; font-weight: 700; line-height: 1.12;
-            text-shadow: 0 8px 30px rgba(0,0,0,0.85);
+            font-size: 74px; font-weight: 700; line-height: 1.15;
+            text-shadow: 0 6px 24px rgba(0,0,0,0.9);
         }}
         .line-1 {{ color: #ffffff; }}
         .line-2 {{ color: {theme['hl_color']}; }}
         .sub-pill {{
             background: {theme['sub_pill_bg']}; color: #ffffff;
-            padding: 14px 38px; border-radius: 16px;
-            font-size: 40px; font-weight: 700;
+            padding: 12px 28px; border-radius: 14px;
+            font-size: 32px; font-weight: 700;
             border: 2px solid rgba(255,255,255,0.25);
         }}
         .mini-row {{
-            display: flex; gap: 18px; margin-top: 14px; flex-wrap: wrap;
+            display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap;
         }}
         .mini-chip {{
             background: rgba(255, 255, 255, 0.12);
-            border: 2px solid rgba(255, 255, 255, 0.25);
-            padding: 10px 24px; border-radius: 12px;
-            font-size: 30px; font-weight: 600; color: #e2e8f0;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            padding: 8px 18px; border-radius: 10px;
+            font-size: 24px; font-weight: 600; color: #e2e8f0;
         }}
         .right-col {{
             flex: 0.95; display: flex; align-items: center; justify-content: center;
         }}
         .visual-card {{
-            width: 620px; height: 760px;
+            width: 410px; height: 660px;
             background: {theme['card_bg']};
-            border: 6px solid {theme['card_border']};
-            border-radius: 48px; padding: 40px 35px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
-            box-shadow: 0 30px 80px rgba(0,0,0,0.85), 0 0 65px {theme['glow']};
+            border: 5px solid {theme['card_border']};
+            border-radius: 40px; padding: 30px 24px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.85), 0 0 50px {theme['glow']};
         }}
     </style></head>
     <body>
-        <div class="left-col">
-            <div class="top-pill left-anim-1">⚡ {top_tag.replace('/', '')}</div>
-            <div class="big-title left-anim-2">
-                <span class="line-1">{line_1.replace('/', '')}</span>
-                <span class="line-2">{line_2.replace('/', '')}</span>
+        <div class="top-banner">
+            <div style="font-size:38px; font-weight:700; letter-spacing:1px; opacity:0.95;">⚡ TECH & AI SMART GUIDE</div>
+        </div>
+        <div class="center-stage">
+            <div class="left-col">
+                <div class="top-pill left-anim-1">⚡ {top_tag.replace('/', '')}</div>
+                <div class="big-title left-anim-2">
+                    <span class="line-1">{line_1.replace('/', '')}</span>
+                    <span class="line-2">{line_2.replace('/', '')}</span>
+                </div>
+                <div class="sub-pill left-anim-3">✓ {sub_pill.replace('/', '')}</div>
+                <div class="mini-row left-anim-3">
+                    {''.join([f'<div class="mini-chip">🔹 {t.replace("/", "")}</div>' for t in mini_tags[:3]])}
+                </div>
             </div>
-            <div class="sub-pill left-anim-3">✓ {sub_pill.replace('/', '')}</div>
-            <div class="mini-row left-anim-3">
-                {''.join([f'<div class="mini-chip">🔹 {t.replace("/", "")}</div>' for t in mini_tags[:3]])}
+            <div class="right-col right-anim">
+                {right_html}
             </div>
         </div>
-        <div class="right-col right-anim">
-            {right_html}
+        <div class="bottom-banner">
+            <div style="font-size:34px; font-weight:700; opacity:0.95;">👆 শেষ পর্যন্ত দেখুন • শেয়ার করুন</div>
         </div>
     </body></html>"""
 
 def build_viral_reels_thumbnail_html(data, theme):
     right_html = f"""
     <div class="visual-card">
-        <div style="width:240px; height:240px; border-radius:50%; background:rgba(255,255,255,0.08); border:5px solid {theme['hl_color']}; display:flex; align-items:center; justify-content:center; font-size:125px; box-shadow:0 0 50px {theme['glow']};">
+        <div style="width:190px; height:190px; border-radius:50%; background:rgba(255,255,255,0.08); border:5px solid {theme['hl_color']}; display:flex; align-items:center; justify-content:center; font-size:98px; box-shadow:0 0 45px {theme['glow']};">
             {data.get('thumb_icon', '📱')}
         </div>
-        <div style="background:{theme['pill_bg']}; padding:16px 44px; border-radius:40px; font-size:38px; font-weight:700; border:3px solid #fff;">
+        <div style="background:{theme['pill_bg']}; padding:14px 32px; border-radius:35px; font-size:32px; font-weight:700; border:2.5px solid #fff;">
             100% কার্যকর
         </div>
     </div>
     """
-    return build_bold_split_frame_html(
+    return build_full_vertical_reels_html(
         data.get("thumb_top_tag", "গোপন ট্রিকস"),
         data.get("thumb_line_1", "এখনই দেখুন"),
         data.get("thumb_line_2", "গুরুত্বপূর্ণ টিপস!"),
@@ -611,41 +630,41 @@ def build_16_9_scene_html(scene, dur, theme):
         items_html = ""
         for idx, it in enumerate(items[:3]):
             is_last = (idx == len(items[:3]) - 1)
-            bg = f"background:{theme['pill_bg']}; border:4px solid #fff;" if is_last else "background:rgba(255,255,255,0.08); border:2px solid rgba(255,255,255,0.2);"
-            badge = '<span style="background:#fde047; color:#000; padding:6px 18px; border-radius:12px; font-size:28px;">👆</span>' if is_last else ''
-            items_html += f'<div style="width:100%; padding:26px 28px; border-radius:22px; font-size:36px; font-weight:700; display:flex; justify-content:space-between; align-items:center; {bg}"><span>{it.replace("/", "")}</span>{badge}</div>'
+            bg = f"background:{theme['pill_bg']}; border:3px solid #fff;" if is_last else "background:rgba(255,255,255,0.08); border:2px solid rgba(255,255,255,0.2);"
+            badge = '<span style="background:#fde047; color:#000; padding:4px 12px; border-radius:10px; font-size:24px;">👆</span>' if is_last else ''
+            items_html += f'<div style="width:100%; padding:22px 20px; border-radius:18px; font-size:28px; font-weight:700; display:flex; justify-content:space-between; align-items:center; {bg}"><span>{it.replace("/", "")}</span>{badge}</div>'
         right_html = f"""
         <div class="visual-card" style="justify-content:flex-start; align-items:stretch;">
-            <div style="font-size:38px; font-weight:700; color:{theme['hl_color']}; border-bottom:2px solid rgba(255,255,255,0.2); padding-bottom:16px;">📱 {scene.get('phone_title', 'Settings').replace('/', '')}</div>
+            <div style="font-size:30px; font-weight:700; color:{theme['hl_color']}; border-bottom:2px solid rgba(255,255,255,0.2); padding-bottom:14px;">📱 {scene.get('phone_title', 'Settings').replace('/', '')}</div>
             {items_html}
         </div>
         """
     elif vtype == "vs_split":
         right_html = f"""
-        <div class="visual-card" style="gap:30px;">
-            <div style="width:100%; background:rgba(225,29,72,0.35); border:3px solid #fb7185; padding:30px; border-radius:24px; text-align:center;">
-                <div style="font-size:30px; color:#fda4af; font-weight:700; margin-bottom:8px;">❌ আগে</div>
-                <div style="font-size:44px; font-weight:700;">{scene.get('bad_text', 'স্লো ও ঝুঁকিপূর্ণ').replace('/', '')}</div>
+        <div class="visual-card" style="gap:24px;">
+            <div style="width:100%; background:rgba(225,29,72,0.35); border:3px solid #fb7185; padding:24px; border-radius:20px; text-align:center;">
+                <div style="font-size:26px; color:#fda4af; font-weight:700; margin-bottom:6px;">❌ আগে</div>
+                <div style="font-size:34px; font-weight:700;">{scene.get('bad_text', 'স্লো ও ঝুঁকিপূর্ণ').replace('/', '')}</div>
             </div>
-            <div style="width:100%; background:rgba(16,185,129,0.35); border:3px solid #34d399; padding:30px; border-radius:24px; text-align:center;">
-                <div style="font-size:30px; color:#6ee7b7; font-weight:700; margin-bottom:8px;">✅ এখন</div>
-                <div style="font-size:44px; font-weight:700; color:{theme['hl_color']};">{scene.get('good_text', '১০০% প্রো ও নিরাপদ').replace('/', '')}</div>
+            <div style="width:100%; background:rgba(16,185,129,0.35); border:3px solid #34d399; padding:24px; border-radius:20px; text-align:center;">
+                <div style="font-size:26px; color:#6ee7b7; font-weight:700; margin-bottom:6px;">✅ এখন</div>
+                <div style="font-size:34px; font-weight:700; color:{theme['hl_color']};">{scene.get('good_text', '১০০% প্রো ও নিরাপদ').replace('/', '')}</div>
             </div>
         </div>
         """
     else:
         right_html = f"""
         <div class="visual-card">
-            <div style="width:240px; height:240px; border-radius:50%; background:rgba(255,255,255,0.08); border:5px solid {theme['hl_color']}; display:flex; align-items:center; justify-content:center; font-size:125px; box-shadow:0 0 50px {theme['glow']};">
+            <div style="width:190px; height:190px; border-radius:50%; background:rgba(255,255,255,0.08); border:5px solid {theme['hl_color']}; display:flex; align-items:center; justify-content:center; font-size:98px; box-shadow:0 0 45px {theme['glow']};">
                 {scene.get('right_icon', '⚡')}
             </div>
-            <div style="background:{theme['sub_pill_bg']}; padding:16px 44px; border-radius:40px; font-size:38px; font-weight:700; border:3px solid #fff; text-align:center;">
+            <div style="background:{theme['sub_pill_bg']}; padding:14px 32px; border-radius:35px; font-size:30px; font-weight:700; border:2.5px solid #fff; text-align:center;">
                 {scene.get('right_label', '100% Active').replace('/', '')}
             </div>
         </div>
         """
 
-    return build_bold_split_frame_html(
+    return build_full_vertical_reels_html(
         scene.get("top_tag", "গুরুত্বপূর্ণ"),
         scene.get("line_1", ""),
         scene.get("line_2", ""),
@@ -658,7 +677,7 @@ def build_16_9_scene_html(scene, dur, theme):
     )
 
 async def run_reels_pipeline(history):
-    print("🎬 ভাইরাল 16:9 রিলস ভিডিও (থাম্বনেইল + ভেতরের সব টেক্সট বড় ও বোল্ড) তৈরি হচ্ছে...")
+    print("🎬 ফুল-স্ক্রিন 1080x1920 রিলস ভিডিও (কোনো কালো বার নেই + থাম্বনেইল ইমেজসহ) তৈরি হচ্ছে...")
     data, used_idx = generate_reels_content(history)
     scenes = data["scenes"]
     theme = COLOR_THEMES[used_idx % len(COLOR_THEMES)]
@@ -679,7 +698,8 @@ async def run_reels_pipeline(history):
     async with async_playwright() as p:
         browser = await p.chromium.launch()
 
-        c_page = await browser.new_page(viewport={"width": 1920, "height": 1080})
+        # ০. ১.৫ সেকেন্ডের থাম্বনেইল কভার ফ্রেম + আলাদা থাম্বনেইল ছবি সেভ করা
+        c_page = await browser.new_page(viewport={"width": 1080, "height": 1920})
         with open("viral_thumb.html", "w", encoding="utf-8") as f:
             f.write(build_viral_reels_thumbnail_html(data, theme))
         await c_page.goto(f"file://{os.path.abspath('viral_thumb.html')}", wait_until="networkidle")
@@ -687,7 +707,7 @@ async def run_reels_pipeline(history):
         await c_page.close()
 
         cover_wav = "cover_audio.wav"
-        cover_samples = int(SAMPLE_RATE * 0.8)
+        cover_samples = int(SAMPLE_RATE * 1.5)
         whoosh_s = make_sfx_samples("whoosh")
         c_buf = [0] * cover_samples
         for j, sv in enumerate(whoosh_s):
@@ -711,9 +731,9 @@ async def run_reels_pipeline(history):
                 f.write(build_16_9_scene_html(sc, dur, theme))
 
             ctx = await browser.new_context(
-                viewport={"width": 1920, "height": 1080},
+                viewport={"width": 1080, "height": 1920},
                 record_video_dir="rec_reels",
-                record_video_size={"width": 1920, "height": 1080}
+                record_video_size={"width": 1080, "height": 1920}
             )
             page = await ctx.new_page()
             await page.goto(f"file://{os.path.abspath(html_f)}", wait_until="networkidle")
@@ -739,7 +759,9 @@ async def run_reels_pipeline(history):
             f.write(f"file '{s}'\n")
     subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "r_segments.txt", "-c", "copy", "final_reel.mp4"], check=True)
 
+    # টেলিগ্রামে ভিডিও + আলাদা থাম্বনেইল কভার ফটো + ক্যাপশন পাঠানো
     requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendVideo", data={"chat_id": TELEGRAM_CHAT_ID}, files={"video": open("final_reel.mp4", "rb")})
+    requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto", data={"chat_id": TELEGRAM_CHAT_ID, "caption": "🖼️ [Reels এর Edit Cover -> Add from gallery থেকে এই থাম্বনেইলটি বসাতে পারেন]"}, files={"photo": open("viral_thumb.png", "rb")})
     requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", data={"chat_id": TELEGRAM_CHAT_ID, "text": data["fb_caption"]})
 
     history["used_topics"].append(data["topic_title"])
