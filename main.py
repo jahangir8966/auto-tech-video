@@ -1,5 +1,6 @@
 import os
 import re
+import time
 import json
 import wave
 import math
@@ -110,7 +111,7 @@ EDITORIAL_CARD_TOPICS = [
     {
         "style": "magazine_dark",
         "category": "AI ক্যারিয়ার ও ভবিষ্যৎ",
-        "prompt_hint": "এআই অটোমেশন ও রিমোট জবের নতুন বিপ্লব—কীভাবে সাধারণ মানুষ এআই দক্ষতা শিখে বিশ্ববাজারে চাকরি পাচ্ছে তা নিয়ে সংবাদ কার্ড।"
+        "prompt_hint": "এআই অটোমেশন ও রিমোট জবের নতুন বিপ্লব, কীভাবে সাধারণ মানুষ এআই দক্ষতা শিখে বিশ্ববাজারে চাকরি পাচ্ছে তা নিয়ে সংবাদ কার্ড।"
     },
     {
         "style": "quick_fact_light",
@@ -125,7 +126,7 @@ EDITORIAL_CARD_TOPICS = [
 ]
 
 LONG_TEXT_TOPICS = [
-    "পৃথিবীতে পরিচিত সব জীবের গঠন নির্দিষ্ট আণবিক বিন্যাসের ওপর নির্ভরশীল—বিজ্ঞানীদের আলোচিত 'মিরর লাইফ' (Mirror Life) এবং অণুর কাইরালিটি (Chirality) রহস্য",
+    "পৃথিবীতে পরিচিত সব জীবের গঠন নির্দিষ্ট আণবিক বিন্যাসের ওপর নির্ভরশীল, বিজ্ঞানীদের আলোচিত 'মিরর লাইফ' (Mirror Life) এবং অণুর কাইরালিটি (Chirality) রহস্য",
     "মানবসভ্যতা যদি কোনোদিন ধ্বংসের মুখে পড়ে, তবে ভবিষ্যতের পৃথিবীর মানুষ কীভাবে জানবে আমাদের সাথে কী ঘটেছিল? অস্ট্রেলিয়ার তাসমানিয়ায় তৈরি 'আর্থস ব্ল্যাক বক্স' (Earth's Black Box) প্রকল্পের বিস্তারিত গল্প",
     "কাচ সাধারণত তাপের কুপরিবাহী হলেও বিজ্ঞানীরা যখন কাচকে টেনে মাত্র একটি পরমাণুর সমান সরু সংযোগে পরিণত করলেন, তখন কোয়ান্টাম পদার্থবিদ্যার নিয়মে কী অদ্ভুত ঘটনা ঘটল",
     "বড় কোনো গবেষণাগার বা দামি সুপারকম্পিউটার ছাড়াই সাধারণ স্মার্টফোন ও মেধা কাজে লাগিয়ে কীভাবে তরুণ গবেষক ও ফ্রিল্যান্সাররা আন্তর্জাতিক স্বীকৃতি ও ক্যারিয়ার গড়ছেন",
@@ -154,7 +155,7 @@ def get_available_flash_models(client):
     try:
         for m in client.models.list():
             m_name = m.name.replace("models/", "")
-            if "gemini" in m_name and "flash" in m_name and "tts" not in m_name and "native" not in m_name and "live" not in m_name and m_name not in models_to_try:
+            if "gemini" in m_name and ("flash" in m_name or "pro" in m_name) and "tts" not in m_name and "native" not in m_name and "live" not in m_name and m_name not in models_to_try:
                 models_to_try.append(m_name)
     except Exception:
         pass
@@ -167,6 +168,25 @@ def extract_json_safely(raw_text):
     if start != -1 and end != -1:
         clean = clean[start:end+1]
     return json.loads(clean)
+
+def generate_with_retry(client, prompt, config, retries_per_round=3):
+    models = get_available_flash_models(client)
+    for attempt in range(retries_per_round):
+        for model_name in models:
+            try:
+                res = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=config
+                )
+                return extract_json_safely(res.text)
+            except Exception as e:
+                print(f"Model {model_name} failed (round {attempt+1}): {e}")
+                continue
+        wait_sec = 10 * (attempt + 1)
+        print(f"⏳ সার্ভার ব্যস্ত আছে, {wait_sec} সেকেন্ড পর আবার চেষ্টা করা হচ্ছে...")
+        time.sleep(wait_sec)
+    raise Exception("All models failed after retries")
 
 # ================= AI REALISTIC IMAGE GENERATOR (IMAGEN 3) =================
 def generate_ai_illustration(client, image_prompt, out_path):
@@ -351,7 +371,50 @@ def get_wav_duration(wav_path):
     with wave.open(wav_path, "rb") as wf:
         return wf.getnframes() / float(wf.getframerate())
 
-# ================= MODE 1: FULL-SCREEN 1080x1920 REELS (NO BLACK BARS + BOLD THUMBNAIL) =================
+# ================= SYNCED DYNAMIC BANGLA SUBTITLE ENGINE =================
+def build_subtitle_js_and_html(narration, dur):
+    """
+    ভয়েসের দৈর্ঘ্য (dur) অনুযায়ী বাংলা ন্যারেশনকে ৩-৪ শব্দের ছোট ছোট অংশে ভাগ করে
+    রিয়েল-টাইম পপ-আপ সাবটাইটেল তৈরি করে।
+    """
+    clean_text = narration.replace("/", "").replace("*", "").strip()
+    words = clean_text.split()
+    if not words:
+        return "", ""
+
+    chunks = []
+    chunk_size = 3
+    for i in range(0, len(words), chunk_size):
+        chunks.append(" ".join(words[i:i + chunk_size]))
+
+    total_chars = sum(max(len(c), 1) for c in chunks)
+    schedule = []
+    curr_ms = 50
+    total_ms = max(int((dur - 0.15) * 1000), 500)
+    for c in chunks:
+        c_ms = int((max(len(c), 1) / total_chars) * total_ms)
+        schedule.append({"text": c, "start": curr_ms})
+        curr_ms += c_ms
+
+    sub_html = '<div id="sub-box" class="sub-box"></div>'
+    sub_js = f"""
+    <script>
+        const subs = {json.dumps(schedule, ensure_ascii=False)};
+        const box = document.getElementById('sub-box');
+        subs.forEach(item => {{
+            setTimeout(() => {{
+                box.innerText = item.text;
+                box.style.opacity = '1';
+                box.classList.remove('sub-pop');
+                void box.offsetWidth;
+                box.classList.add('sub-pop');
+            }}, item.start);
+        }});
+    </script>
+    """
+    return sub_html, sub_js
+
+# ================= MODE 1: FULL-SCREEN 1080x1920 REELS WITH SUBTITLES =================
 def generate_reels_content(history):
     client = genai.Client(api_key=GEMINI_API_KEY)
     used_indices = history.get("used_video_indices", [])
@@ -374,8 +437,8 @@ def generate_reels_content(history):
     তোমার কাজ হলো: থাম্বনেইল এবং ভিডিওর ভেতরের প্রতিটি দৃশ্যের টেক্সট যাতে হুবহু একরকম **বিশাল, বোল্ড, ২-লাইনের দুই রঙের (সাদা + হলুদ/সবুজ) এবং সহজে পড়ার মতো** হয়, সেজন্য থাম্বনেইল ও ৬টি দৃশ্যের স্ক্রিপ্ট তৈরি করা।
 
     কঠোর নিয়মাবলি:
-    ১. থাম্বনেইল এবং প্রতিটি দৃশ্যের `line_1` ও `line_2` মিলিয়ে **মাত্র ৩ থেকে ৪ শব্দের** অতি সংক্ষিপ্ত ও বিশাল লেখা দেবে (যেমন: line_1: "DSLR এর মতো", line_2: "ছবি তুলুন!" বা line_1: "১ নম্বর", line_2: "Pro Mode চালু")।
-    ২. প্রতিটি দৃশ্যের `narration` হবে সংক্ষিপ্ত ও পাঞ্চি (**১৫ থেকে ২০ শব্দের মধ্যে**)।
+    ১. থাম্বনেইল এবং প্রতিটি দৃশ্যের `line_1` ও `line_2` মিলিয়ে **মাত্র ৩ থেকে ৪ শব্দের** অতি সংক্ষিপ্ত ও বিশাল লেখা দেবে।
+    ২. প্রতিটি দৃশ্যের `narration` হবে সংক্ষিপ্ত ও পাঞ্চি (**১৫ থেকে ২০ শব্দের মধ্যে**), যাতে সাবটাইটেল সুন্দরভাবে পড়া যায়।
     ৩. "এটা কি শুধুই... নাকি...?" বা এম-ড্যাশ (—) ব্যবহার করবে না।
     ৪. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ, আ/য়, টা/কা, ইন/কা/ম, ড/লা/র)। থাম্বনেইল বা সিনে '/' দেবে না।
 
@@ -460,30 +523,23 @@ def generate_reels_content(history):
     }}
     """
 
-    for model_name in get_available_flash_models(client):
-        try:
-            res = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.8)
-            )
-            return extract_json_safely(res.text), next_idx
-        except Exception as e:
-            print(f"Reels model {model_name} failed: {e}")
-            continue
-    raise Exception("Failed to generate Reels content")
+    config = types.GenerateContentConfig(response_mime_type="application/json", temperature=0.8)
+    data = generate_with_retry(client, prompt, config)
+    return data, next_idx
 
-def build_full_vertical_reels_html(top_tag, line_1, line_2, sub_pill, mini_tags, right_html, theme, dur=1.0, is_cover=False):
-    """
-    1080x1920 (9:16) ফুল-স্ক্রিন রিলস লেআউট:
-    - কোনো কালো বার থাকবে না! উপরে ও নিচে উজ্জ্বল থিম ব্যানার এবং মাঝখানের অংশে বাম-ডান বোল্ড স্প্লিট লেআউট।
-    - ফেসবুক রিলস গ্রিডে মাঝখানের অংশটি হুবহু ওই ভাইরাল থাম্বনেইলের মতো ফিট হবে।
-    """
+def build_full_vertical_reels_html(top_tag, line_1, line_2, sub_pill, mini_tags, right_html, theme, dur=1.0, is_cover=False, narration=""):
     while len(mini_tags) < 2:
         mini_tags.append("স্মার্ট টেক")
 
     t1 = round(dur * 0.10, 2)
     t2 = round(dur * 0.35, 2)
+
+    sub_html, sub_js = ("", "")
+    if not is_cover and narration:
+        sub_html, sub_js = build_subtitle_js_and_html(narration, dur)
+    else:
+        sub_html = '<div style="font-size:34px; font-weight:700; opacity:0.95;">👆 শেষ পর্যন্ত দেখুন • শেয়ার করুন</div>'
+
     anim_css = "" if is_cover else f"""
         @keyframes slideInLeft {{
             0% {{ opacity: 0; transform: translateX(-35px); }}
@@ -497,10 +553,15 @@ def build_full_vertical_reels_html(top_tag, line_1, line_2, sub_pill, mini_tags,
             0%, 100% {{ transform: translateY(0px); }}
             50% {{ transform: translateY(-12px); }}
         }}
+        @keyframes subPop {{
+            0% {{ transform: scale(0.88) translateY(10px); opacity: 0.6; }}
+            100% {{ transform: scale(1) translateY(0); opacity: 1; }}
+        }}
         .left-anim-1 {{ opacity: 0; animation: slideInLeft 0.45s ease-out forwards; }}
         .left-anim-2 {{ opacity: 0; animation: popScale 0.5s ease-out {t1}s forwards; }}
         .left-anim-3 {{ opacity: 0; animation: popScale 0.5s ease-out {t2}s forwards; }}
         .right-anim {{ animation: floatRight 2.5s ease-in-out infinite; }}
+        .sub-pop {{ animation: subPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }}
     """
 
     return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
@@ -530,7 +591,21 @@ def build_full_vertical_reels_html(top_tag, line_1, line_2, sub_pill, mini_tags,
         }}
         .bottom-banner {{
             height: 410px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-            padding-top: 35px; text-align: center;
+            padding-top: 42px; padding-left: 40px; padding-right: 40px; text-align: center;
+        }}
+        .sub-box {{
+            opacity: 0;
+            background: rgba(5, 10, 20, 0.88);
+            border: 3.5px solid {theme['hl_color']};
+            color: #ffffff;
+            padding: 20px 44px;
+            border-radius: 26px;
+            font-size: 46px;
+            font-weight: 700;
+            line-height: 1.3;
+            max-width: 960px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.65);
+            text-shadow: 0 3px 10px rgba(0,0,0,0.9);
         }}
         .left-col {{
             flex: 1.25; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px;
@@ -596,8 +671,9 @@ def build_full_vertical_reels_html(top_tag, line_1, line_2, sub_pill, mini_tags,
             </div>
         </div>
         <div class="bottom-banner">
-            <div style="font-size:34px; font-weight:700; opacity:0.95;">👆 শেষ পর্যন্ত দেখুন • শেয়ার করুন</div>
+            {sub_html}
         </div>
+        {sub_js}
     </body></html>"""
 
 def build_viral_reels_thumbnail_html(data, theme):
@@ -673,11 +749,12 @@ def build_16_9_scene_html(scene, dur, theme):
         right_html,
         theme,
         dur=dur,
-        is_cover=False
+        is_cover=False,
+        narration=scene.get("narration", "")
     )
 
 async def run_reels_pipeline(history):
-    print("🎬 ফুল-স্ক্রিন 1080x1920 রিলস ভিডিও (কোনো কালো বার নেই + থাম্বনেইল ইমেজসহ) তৈরি হচ্ছে...")
+    print("🎬 ফুল-স্ক্রিন 1080x1920 রিলস ভিডিও (সিঙ্কড সাবটাইটেল + থাম্বনেইলসহ) তৈরি হচ্ছে...")
     data, used_idx = generate_reels_content(history)
     scenes = data["scenes"]
     theme = COLOR_THEMES[used_idx % len(COLOR_THEMES)]
@@ -698,7 +775,6 @@ async def run_reels_pipeline(history):
     async with async_playwright() as p:
         browser = await p.chromium.launch()
 
-        # ০. ১.৫ সেকেন্ডের থাম্বনেইল কভার ফ্রেম + আলাদা থাম্বনেইল ছবি সেভ করা
         c_page = await browser.new_page(viewport={"width": 1080, "height": 1920})
         with open("viral_thumb.html", "w", encoding="utf-8") as f:
             f.write(build_viral_reels_thumbnail_html(data, theme))
@@ -759,7 +835,6 @@ async def run_reels_pipeline(history):
             f.write(f"file '{s}'\n")
     subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "r_segments.txt", "-c", "copy", "final_reel.mp4"], check=True)
 
-    # টেলিগ্রামে ভিডিও + আলাদা থাম্বনেইল কভার ফটো + ক্যাপশন পাঠানো
     requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendVideo", data={"chat_id": TELEGRAM_CHAT_ID}, files={"video": open("final_reel.mp4", "rb")})
     requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto", data={"chat_id": TELEGRAM_CHAT_ID, "caption": "🖼️ [Reels এর Edit Cover -> Add from gallery থেকে এই থাম্বনেইলটি বসাতে পারেন]"}, files={"photo": open("viral_thumb.png", "rb")})
     requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", data={"chat_id": TELEGRAM_CHAT_ID, "text": data["fb_caption"]})
@@ -801,18 +876,9 @@ def generate_editorial_card_content(history):
     }}
     """
 
-    for model_name in get_available_flash_models(client):
-        try:
-            res = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.78)
-            )
-            return extract_json_safely(res.text), cat["style"]
-        except Exception as e:
-            print(f"Editorial card model {model_name} failed: {e}")
-            continue
-    raise Exception("Failed to generate Editorial Card content")
+    config = types.GenerateContentConfig(response_mime_type="application/json", temperature=0.78)
+    data = generate_with_retry(client, prompt, config)
+    return data, cat["style"]
 
 def build_editorial_card_html(data, style, img_base64):
     img_tag = f'<img src="data:image/jpeg;base64,{img_base64}" style="width:100%; height:100%; object-fit:cover; display:block;" />' if img_base64 else '<div style="width:100%; height:100%; background:linear-gradient(135deg, #0f172a, #1e3a8a); display:flex; align-items:center; justify-content:center; font-size:110px;">🔬</div>'
@@ -1010,25 +1076,14 @@ async def run_long_text_post_pipeline(history):
     }}
     """
 
-    for model_name in get_available_flash_models(client):
-        try:
-            res = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.78)
-            )
-            data = extract_json_safely(res.text)
-            requests.post(
-                f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
-                data={"chat_id": TELEGRAM_CHAT_ID, "text": f"📝 [কপি করে সরাসরি ফেসবুকে পোস্ট করুন]\n\n{data['fb_long_post']}"}
-            )
-            history["used_topics"].append(data["topic_title"])
-            save_history(history)
-            return
-        except Exception as e:
-            print(f"Long text model {model_name} failed: {e}")
-            continue
-    raise Exception("Failed to generate Long Text Post")
+    config = types.GenerateContentConfig(response_mime_type="application/json", temperature=0.78)
+    data = generate_with_retry(client, prompt, config)
+    requests.post(
+        f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
+        data={"chat_id": TELEGRAM_CHAT_ID, "text": f"📝 [কপি করে সরাসরি ফেসবুকে পোস্ট করুন]\n\n{data['fb_long_post']}"}
+    )
+    history["used_topics"].append(data["topic_title"])
+    save_history(history)
 
 # ================= MAIN CONTROLLER (7 DAILY POSTS) =================
 async def main():
