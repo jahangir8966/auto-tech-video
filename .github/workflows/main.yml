@@ -1,22 +1,10 @@
-name: Auto Tech Content Generator (7 Daily Posts)
+name: Daily 2 Morning Tech Reels
 
 on:
   schedule:
-    # বাংলাদেশ সময় অনুযায়ী দিনে ৭ বার (প্রতি ২.৫ ঘণ্টা পরপর) রান হবে:
-    # সকাল ৯:০০, সকাল ১১:৩০, দুপুর ২:০০, বিকেল ৪:৩০, সন্ধ্যা ৭:০০, রাত ৯:৩০, রাত ১১:৩০
-    - cron: '0 3 * * *'
-    - cron: '30 5 * * *'
-    - cron: '0 8 * * *'
-    - cron: '30 10 * * *'
-    - cron: '0 13 * * *'
-    - cron: '30 15 * * *'
-    - cron: '30 17 * * *'
+    # বাংলাদেশ সময় প্রতিদিন সকাল ৮:০০ টায় (UTC 2:00 AM) রান হয়ে ২টি রিলস তৈরি করবে
+    - cron: '0 2 * * *'
   workflow_dispatch:
-    inputs:
-      post_type:
-        description: 'পোস্টের ধরন বেছে নিন (auto / reels_video / photo_post)'
-        required: false
-        default: 'auto'
 
 permissions:
   contents: write
@@ -44,9 +32,7 @@ jobs:
           pip install google-genai requests playwright
           playwright install --with-deps chromium
 
-      - name: Run Generator Script
-        env:
-          FORCE_TYPE: ${{ github.event.inputs.post_type || 'auto' }}
+      - name: Run 2 Reels Generator Script
         run: python main.py
 
       - name: Save Topic History
@@ -54,5 +40,5 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add history.json
-          git diff --staged --quiet || git commit -m "Update post history"
+          git diff --staged --quiet || git commit -m "Update reels history"
           git push
