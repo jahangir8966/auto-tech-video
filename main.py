@@ -23,58 +23,42 @@ SAMPLE_RATE = 24000
 COLOR_THEMES = [
     {
         "name": "Deep Crimson & Gold",
-        "bg": "radial-gradient(circle at 75% 50%, #3b0d18 0%, #14070b 55%, #090507 100%)",
+        "bg": "radial-gradient(circle at 50% 45%, #3b0d18 0%, #14070b 60%, #090507 100%)",
         "outer_bar": "#e11d48",
-        "card_bg": "rgba(28, 10, 16, 0.94)",
-        "card_border": "#fb7185",
-        "primary": "#f43f5e",
-        "pill_bg": "#e11d48",
-        "sub_pill_bg": "#15803d",
+        "accent": "#f43f5e",
         "hl_color": "#fde047",
+        "sub_pill_bg": "#15803d",
         "glow": "rgba(244, 63, 94, 0.55)"
     },
     {
         "name": "Midnight Teal & Neon Green",
-        "bg": "radial-gradient(circle at 75% 50%, #06373a 0%, #06181c 55%, #040b0e 100%)",
+        "bg": "radial-gradient(circle at 50% 45%, #06373a 0%, #06181c 60%, #040b0e 100%)",
         "outer_bar": "#0d9488",
-        "card_bg": "rgba(8, 28, 32, 0.94)",
-        "card_border": "#34d399",
-        "primary": "#10b981",
-        "pill_bg": "#dc2626",
-        "sub_pill_bg": "#059669",
+        "accent": "#10b981",
         "hl_color": "#4ade80",
+        "sub_pill_bg": "#059669",
         "glow": "rgba(16, 185, 129, 0.55)"
     },
     {
         "name": "Royal Navy & Electric Cyan",
-        "bg": "radial-gradient(circle at 75% 50%, #0c2d57 0%, #071326 55%, #040914 100%)",
+        "bg": "radial-gradient(circle at 50% 45%, #0c2d57 0%, #071326 60%, #040914 100%)",
         "outer_bar": "#2563eb",
-        "card_bg": "rgba(10, 22, 46, 0.94)",
-        "card_border": "#38bdf8",
-        "primary": "#0284c7",
-        "pill_bg": "#e11d48",
-        "sub_pill_bg": "#0284c7",
+        "accent": "#38bdf8",
         "hl_color": "#fde047",
+        "sub_pill_bg": "#0284c7",
         "glow": "rgba(56, 189, 248, 0.55)"
     },
     {
         "name": "Deep Violet & Amber",
-        "bg": "radial-gradient(circle at 75% 50%, #2e1065 0%, #110726 55%, #080412 100%)",
+        "bg": "radial-gradient(circle at 50% 45%, #2e1065 0%, #110726 60%, #080412 100%)",
         "outer_bar": "#7c3aed",
-        "card_bg": "rgba(22, 10, 48, 0.94)",
-        "card_border": "#c084fc",
-        "primary": "#9333ea",
-        "pill_bg": "#e11d48",
-        "sub_pill_bg": "#16a34a",
+        "accent": "#a855f7",
         "hl_color": "#fde047",
-        "glow": "rgba(192, 132, 252, 0.55)"
+        "glow": "rgba(168, 85, 247, 0.55)"
     }
 ]
 
-# বাংলাদেশের দর্শকদের জন্য রিসার্চ করা ভাইরাল রিলস টপিক ব্যাংক
-# (মোবাইল সেটিংস, ক্যামেরা, বাংলাদেশের চাকরির বাজারে AI, এবং ChatGPT/Gemini/Claude-এর ব্যবহার)
 VIRAL_REELS_TOPICS = [
-    # মোবাইল ক্যামেরা ও সেটিংস + AI টুলস + বাংলাদেশের চাকরি (অল্টারনেট করে সাজানো)
     "সাধারণ স্মার্টফোনের ক্যামেরার প্রো মোডে এই ৩টি সেটিংস অন করলে দামি DSLR-এর মতো ব্যাকগ্রাউন্ড ব্লার ও ঝকঝকে ছবি উঠবে",
     "বাংলাদেশের প্রাইভেট ও কর্পোরেট চাকরির বাজারে এখন কেন সাধারণ ডিগ্রির চেয়ে AI জানা প্রার্থীদের বেতন ও চাহিদা দ্বিগুণ",
     "ChatGPT-তে সাধারণ মানুষের মতো প্রশ্ন না করে এই ৩টি সিক্রেট প্রম্পট ব্যবহার করলে অফিসের ২ ঘণ্টার কাজ ৫ মিনিটে শেষ হবে",
@@ -95,16 +79,11 @@ VIRAL_REELS_TOPICS = [
     "আপনার অজান্তেই ফোনের মাইক্রোফোন ও ক্যামেরা চালু রেখে কোন অ্যাপ আপনার কথা শুনছে তা বের করে বন্ধ করার ৩টি নিয়ম",
     "কোনো কোডিং না জেনেও Claude AI দিয়ে নিজের ব্যবসা বা ক্লায়েন্টের জন্য ওয়েবসাইট ও ছোট অ্যাপ বানিয়ে আয়ের কৌশল",
     "ফোনের স্ক্রিনে হঠাৎ আসা বিরক্তিকর বিজ্ঞাপন ও পপ-আপ অ্যাডস কোনো অ্যাপ ছাড়াই চিরতরে বন্ধ করার অফিসিয়াল সেটিংস",
-    "বাংলাদেশের গার্মেন্টস, ব্যাংকিং ও মার্কেটিং সেক্টরে এআই (AI) জানা কর্মীরা কীভাবে দ্রুত প্রমোশন ও উচ্চ বেতন পাচ্ছেন",
     "বাসার ওয়াইফাই রাউটারের স্পিড দ্বিগুণ করতে এবং প্রতিবেশী গোপনে ওয়াইফাই চালাচ্ছে কি না তা ফোন থেকেই ধরে ব্লক করার নিয়ম",
     "ইংরেজি দুর্বল হলেও ChatGPT-এর ভয়েস মোডকে ফ্রি ইংলিশ টিচার বানিয়ে প্রতিদিন ১০ মিনিটে ফ্লুয়েন্ট ইংরেজি শেখার উপায়",
     "হোয়াটসঅ্যাপে ডিলিট করে দেওয়া মেসেজ কোনো থার্ড পার্টি অ্যাপ ছাড়াই ফোনের নোটিফিকেশন হিস্টোরি থেকে পড়ার গোপন সেটিংস",
     "মোবাইলের স্পিকারে ধুলো বা পানি ঢুকে সাউন্ড কমে গেলে কোনো মেকানিক ছাড়াই ক্লিয়ার সাউন্ড ফিরিয়ে আনার ও অডিও বুস্ট সেটিংস",
-    "পুরাতন সাদাকালো বা ঝাপসা ছবি ফ্রি এআই টুলস দিয়ে ১ ক্লিকে একদম নতুন রঙিন এইচডি ছবিতে রূপান্তর করার উপায়",
-    "ফোনের স্টোরেজ ফুল হয়ে গেলে একটি ছবিও ডিলিট না করে ১০ থেকে ১৫ জিবি মেমোরি খালি করার ৩টি গোপন সেটিংস",
-    "বাংলাদেশের ফ্রি-ল্যান্সাররা ChatGPT, Gemini ও Claude একসাথে কাজে লাগিয়ে কীভাবে কম সময়ে দ্বিগুণ ক্লায়েন্টের কাজ করছেন",
-    "আপনার জাতীয় পরিচয়পত্র (NID) দিয়ে অজান্তে কেউ সিম তুলেছে কি না তা চেক করার ও বন্ধ করার সরকারি কোড",
-    "মোবাইলে তোলা সাধারণ ভিডিওকে ফ্রি এআই কালার গ্রেডিং দিয়ে হুবহু ডিএসএলআর ও সিনেম্যাটিক লুক দেওয়ার সহজ নিয়ম"
+    "ফোনের স্টোরেজ ফুল হয়ে গেলে একটি ছবিও ডিলিট না করে ১০ থেকে ১৫ জিবি মেমোরি খালি করার ৩টি গোপন সেটিংস"
 ]
 
 def load_history():
@@ -164,13 +143,20 @@ def make_sfx_samples(kind):
     sr = SAMPLE_RATE
     out = []
     if kind == "whoosh":
-        dur = 0.22
+        dur = 0.20
         for i in range(int(sr * dur)):
             t = i / sr
             env = math.sin(math.pi * t / dur) ** 1.5
             freq = 160 + 540 * (t / dur)
             val = env * (0.5 * math.sin(2 * math.pi * freq * t) + 0.3 * math.sin(2 * math.pi * (freq * 1.6) * t))
-            out.append(int(max(-1, min(1, val)) * 16500))
+            out.append(int(max(-1, min(1, val)) * 16000))
+    elif kind == "tap":
+        dur = 0.055
+        for i in range(int(sr * dur)):
+            t = i / sr
+            env = math.exp(-60 * t)
+            val = env * (0.7 * math.sin(2 * math.pi * 1200 * t) + 0.3 * math.sin(2 * math.pi * 2400 * t))
+            out.append(int(max(-1, min(1, val)) * 22000))
     elif kind == "pop":
         dur = 0.08
         for i in range(int(sr * dur)):
@@ -178,14 +164,7 @@ def make_sfx_samples(kind):
             env = math.exp(-34 * t)
             freq = 380 + 600 * (t / dur)
             val = env * math.sin(2 * math.pi * freq * t)
-            out.append(int(max(-1, min(1, val)) * 19500))
-    elif kind == "click":
-        dur = 0.06
-        for i in range(int(sr * dur)):
-            t = i / sr
-            env = math.exp(-52 * t)
-            val = env * (0.65 * math.sin(2 * math.pi * 1350 * t) + 0.35 * math.sin(2 * math.pi * 2700 * t))
-            out.append(int(max(-1, min(1, val)) * 20500))
+            out.append(int(max(-1, min(1, val)) * 19000))
     return out
 
 def mix_voice_sfx_and_bgm(voice_wav_path, sfx_events, output_wav_path):
@@ -205,7 +184,7 @@ def mix_voice_sfx_and_bgm(voice_wav_path, sfx_events, output_wav_path):
         f1, f2, f3 = chords[c_idx]
         env = 0.65 + 0.35 * math.sin(2 * math.pi * 1.5 * t)
         bgm_signal = 0.35 * math.sin(2 * math.pi * f1 * t) + 0.25 * math.sin(2 * math.pi * f2 * t) + 0.20 * math.sin(2 * math.pi * f3 * t)
-        mixed[i] = voice_samples[i] + int(bgm_signal * env * 2000)
+        mixed[i] = voice_samples[i] + int(bgm_signal * env * 1900)
 
     for delay_sec, sfx_kind in sfx_events:
         sfx_data = make_sfx_samples(sfx_kind)
@@ -297,7 +276,6 @@ async def generate_google_vids_voice(client, live_model, text, out_wav):
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SAMPLE_RATE)
         wf.writeframes(pcm_chunks)
 
-    # মোটা ভরাট কণ্ঠ (asetrate*0.925) + ১৫% ফাস্ট স্পিড (atempo=1.24)
     subprocess.run([
         "ffmpeg", "-y", "-i", raw_live_wav,
         "-af", (
@@ -314,9 +292,6 @@ def get_wav_duration(wav_path):
 
 # ================= LARGE SAFE-ZONE BANGLA SUBTITLE ENGINE =================
 def build_subtitle_js_and_html(narration, dur):
-    """
-    ফেসবুক রিলসের নিরাপদ পজিশনে (নিচের বাটনগুলোর অনেক উপরে) বড় ও স্পষ্ট ৫৬px বাংলা সাবটাইটেল।
-    """
     clean_text = narration.replace("/", "").replace("*", "").strip()
     words = clean_text.split()
     if not words:
@@ -329,7 +304,7 @@ def build_subtitle_js_and_html(narration, dur):
 
     total_chars = sum(max(len(c), 1) for c in chunks)
     schedule = []
-    curr_ms = 30
+    curr_ms = 20
     total_ms = max(int((dur - 0.10) * 1000), 400)
     for c in chunks:
         c_ms = int((max(len(c), 1) / total_chars) * total_ms)
@@ -354,7 +329,7 @@ def build_subtitle_js_and_html(narration, dur):
     """
     return sub_html, sub_js
 
-# ================= REELS SCRIPT GENERATOR =================
+# ================= SCREEN-RECORDING REELS SCRIPT GENERATOR =================
 def generate_reels_content(history):
     client = genai.Client(api_key=GEMINI_API_KEY)
     used_indices = history.get("used_video_indices", [])
@@ -371,16 +346,19 @@ def generate_reels_content(history):
     past_str = ", ".join(history.get("used_topics", [])[-30:])
 
     prompt = f"""
-    আজকের ভাইরাল রিলস ভিডিওর বিষয়: "{topic}"।
+    আজকের ভাইরাল স্ক্রিন-রেকর্ডিং রিলস ভিডিওর বিষয়: "{topic}"।
     আগের পোস্ট: [{past_str}]
 
-    তোমার কাজ হলো: বাংলাদেশের দর্শকদের জন্য অত্যন্ত আকর্ষণীয়, দ্রুতগতির (৩০-৪০ সেকেন্ড) রিলস ভিডিওর জন্য থাম্বনেইল ডেটা এবং ৬টি দৃশ্যের স্ক্রিপ্ট তৈরি করা।
+    তোমার কাজ হলো: ভিডিওটি দেখতে যাতে একদম **আসল মোবাইল ফোনের স্ক্রিন রেকর্ডিংয়ের** মতো লাগে, সেজন্য থাম্বনেইল ডেটা এবং ৬টি লাইভ স্ক্রিন-রেকর্ড দৃশ্যের (6 scenes) ডেটা তৈরি করা।
 
     কঠোর নিয়মাবলি:
-    ১. থাম্বনেইল এবং প্রতিটি দৃশ্যের `line_1` ও `line_2` মিলিয়ে **মাত্র ৩ থেকে ৪ শব্দের** অতি সংক্ষিপ্ত ও বিশাল লেখা দেবে।
-    ২. প্রতিটি দৃশ্যের `narration` হবে একদম সংক্ষিপ্ত, পাঞ্চি ও প্রাণবন্ত বাংলাদেশি কথ্য ভাষায় (**১৫ থেকে ১৮ শব্দের মধ্যে**)।
-    ৩. "এটা কি শুধুই... নাকি...?" বা এম-ড্যাশ (—) একদমই ব্যবহার করবে না।
-    ৪. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ, আ/য়, টা/কা, ইন/কা/ম, চা/ক/রি)। থাম্বনেইল বা সিনে '/' দেবে না।
+    ১. প্রতিটি দৃশ্যের `narration` হবে একদম সংক্ষিপ্ত, পাঞ্চি ও প্রাণবন্ত বাংলাদেশি কথ্য ভাষায় (**১৪ থেকে ১৮ শব্দের মধ্যে**)।
+    ২. "এটা কি শুধুই... নাকি...?" বা এম-ড্যাশ (—) ব্যবহার করবে না।
+    ৩. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ, আ/য়, টা/কা, ইন/কা/ম, চা/ক/রি)। থাম্বনেইল বা সিনে '/' দেবে না।
+    ৪. টপিক অনুযায়ী দৃশ্যগুলোতে নিচের ৩টি রিয়েলিস্টিক স্ক্রিন-রেকর্ড UI বেছে নাও:
+       - `android_settings`: আসল ফোনের Settings মেনু (যেখানে ৪টি অপশন থাকবে এবং আঙুল এসে টার্গেট অপশনটির সুইচ অন করবে বা ক্লিক করবে)
+       - `camera_pro`: আসল ফোনের ক্যামেরা Pro Mode স্ক্রিন (যেখানে ISO, Shutter, EV স্লাইডার অ্যাডজাস্ট হবে)
+       - `ai_chat_app`: আসল ChatGPT / Gemini / Claude অ্যাপের চ্যাট স্ক্রিন (যেখানে প্রম্পট লেখা হবে এবং সাথে সাথে উত্তর আসবে)
 
     JSON ফরম্যাট (ঠিক ৬টি সিন):
     {{
@@ -390,74 +368,99 @@ def generate_reels_content(history):
       "thumb_line_2": "দ্বিতীয় লাইন (২ শব্দ, হলুদ/সবুজ রঙের বিশাল লেখা)",
       "thumb_sub_pill": "৩টি সহজ উপায় / এখনই জানুন",
       "thumb_mini_tags": ["ট্যাগ ১", "ট্যাগ ২", "ট্যাগ ৩"],
-      "thumb_icon": "📸 বা 🤖 বা 💼 বা ⚡",
-      "fb_caption": "ফেসবুক রিলসের জন্য দারুণ ক্যাপশন (শক্তিশালী হুক + 1️⃣, 2️⃣, 3️⃣ সংক্ষিপ্ত পয়েন্ট + কমেন্ট প্রশ্ন + হ্যাশট্যাগ)।",
+      "thumb_icon": "📸 বা 🤖 বা 💼 বা ⚙️",
+      "fb_caption": "ফেসবুক রিলসের ক্যাপশন (হুক + 1️⃣, 2️⃣, 3️⃣ সংক্ষিপ্ত পয়েন্ট + কমেন্ট প্রশ্ন + হ্যাশট্যাগ)।",
       "scenes": [
         {{
-          "visual_type": "icon_spotlight",
-          "top_tag": "জরুরি তথ্য / গোপন রহস্য",
-          "line_1": "সাদা রঙের ২ শব্দ",
-          "line_2": "হলুদ রঙের ২ শব্দ",
-          "sub_pill": "নিচের ব্যাজের সংক্ষিপ্ত লেখা",
-          "mini_tags": ["ট্যাগ ১", "ট্যাগ ২"],
-          "right_icon": "⚡ বা 🤖 বা 📸",
-          "right_label": "ডান পাশের লেবেল",
-          "narration": "১৫-১৮ শব্দের পাঞ্চি হুক ভয়েসওভার।"
+          "ui_type": "android_settings বা camera_pro বা ai_chat_app (টপিক অনুযায়ী)",
+          "step_header": "প্রথম দৃশ্যের শর্ট হেডার (৩-৪ শব্দ)",
+          "app_title": "Settings / Camera Pro / ChatGPT",
+          "menu_items": [
+            {{"icon": "⚙️", "title": "অপশন ১", "sub": "সংক্ষিপ্ত তথ্য", "has_toggle": false}},
+            {{"icon": "🔒", "title": "অপশন ২", "sub": "সংক্ষিপ্ত তথ্য", "has_toggle": false}},
+            {{"icon": "⚡", "title": "টার্গেট অপশন", "sub": "এখানে ক্লিক করুন", "has_toggle": true}},
+            {{"icon": "📱", "title": "অপশন ৪", "sub": "সংক্ষিপ্ত তথ্য", "has_toggle": false}}
+          ],
+          "target_index": 2,
+          "cam_iso": "ISO 100",
+          "cam_shutter": "1/125s",
+          "cam_ev": "+0.5 EV",
+          "ai_prompt": "ইউজার যা টাইপ করবে (সংক্ষিপ্ত)",
+          "ai_reply": "AI যা উত্তর দেবে (সংক্ষিপ্ত ২ লাইন)",
+          "narration": "১৪-১৮ শব্দের পাঞ্চি হুক ভয়েসওভার।"
         }},
         {{
-          "visual_type": "vs_split",
-          "top_tag": "পার্থক্য দেখুন",
-          "line_1": "আগে বনাম",
-          "line_2": "এখনকার পার্থক্য!",
-          "sub_pill": "১০০% প্রমাণিত",
-          "mini_tags": ["সাধারণ উপায়", "স্মার্ট উপায়"],
-          "bad_text": "আগের স্লো / ভুল পদ্ধতি",
-          "good_text": "এখন স্মার্ট / প্রো সমাধান",
-          "narration": "১৫-১৮ শব্দের দ্বিতীয় দৃশ্যের ভয়েসওভার।"
+          "ui_type": "android_settings বা camera_pro বা ai_chat_app",
+          "step_header": "১ নম্বর ধাপ",
+          "app_title": "Settings / Privacy / Gemini",
+          "menu_items": [
+            {{"icon": "🔍", "title": "অপশন ১", "sub": "তথ্য", "has_toggle": false}},
+            {{"icon": "🛡️", "title": "টার্গেট অপশন", "sub": "অন করুন", "has_toggle": true}},
+            {{"icon": "🔋", "title": "অপশন ৩", "sub": "তথ্য", "has_toggle": false}},
+            {{"icon": "📶", "title": "অপশন ৪", "sub": "তথ্য", "has_toggle": false}}
+          ],
+          "target_index": 1,
+          "cam_iso": "ISO 200",
+          "cam_shutter": "1/60s",
+          "cam_ev": "0.0 EV",
+          "ai_prompt": "ধাপ ১ এর প্রম্পট",
+          "ai_reply": "AI এর স্মার্ট উত্তর",
+          "narration": "১৪-১৮ শব্দের দ্বিতীয় দৃশ্যের ভয়েসওভার।"
         }},
         {{
-          "visual_type": "phone_menu",
-          "top_tag": "১ নম্বর ধাপ",
-          "line_1": "প্রথম করণীয়",
-          "line_2": "সেটিংস / টুল!",
-          "sub_pill": "সহজ নিয়ম",
-          "mini_tags": ["Step 1", "Active"],
-          "phone_title": "Settings / AI Tool",
-          "phone_items": ["অপশন ১", "অপশন ২", "টার্গেট বাটন"],
-          "narration": "১৫-১৮ শব্দের তৃতীয় দৃশ্যের ভয়েসওভার।"
+          "ui_type": "android_settings বা camera_pro বা ai_chat_app",
+          "step_header": "২ নম্বর ধাপ",
+          "app_title": "Advanced Settings / Claude",
+          "menu_items": [
+            {{"icon": "📱", "title": "অপশন ১", "sub": "তথ্য", "has_toggle": false}},
+            {{"icon": "⚙️", "title": "অপশন ২", "sub": "তথ্য", "has_toggle": false}},
+            {{"icon": "✅", "title": "টার্গেট সুইচ", "sub": "চালু করুন", "has_toggle": true}},
+            {{"icon": "🔔", "title": "অপশন ৪", "sub": "তথ্য", "has_toggle": false}}
+          ],
+          "target_index": 2,
+          "cam_iso": "ISO 400",
+          "cam_shutter": "1/250s",
+          "cam_ev": "-0.3 EV",
+          "ai_prompt": "ধাপ ২ এর প্রম্পট",
+          "ai_reply": "AI এর স্মার্ট উত্তর",
+          "narration": "১৪-১৮ শব্দের তৃতীয় দৃশ্যের ভয়েসওভার।"
         }},
         {{
-          "visual_type": "phone_menu",
-          "top_tag": "২ নম্বর ধাপ",
-          "line_1": "দ্বিতীয় করণীয়",
-          "line_2": "অপশন চালু!",
-          "sub_pill": "খুবই কার্যকর",
-          "mini_tags": ["Step 2", "Pro Tip"],
-          "phone_title": "Pro Control",
-          "phone_items": ["অপশন ১", "অপশন ২", "টার্গেট সুইচ"],
-          "narration": "১৫-১৮ শব্দের চতুর্থ দৃশ্যের ভয়েসওভার।"
+          "ui_type": "android_settings বা camera_pro বা ai_chat_app",
+          "step_header": "৩ নম্বর ধাপ",
+          "app_title": "Pro Control / AI Studio",
+          "menu_items": [
+            {{"icon": "🚀", "title": "টার্গেট ফিচার", "sub": "অ্যাক্টিভ করুন", "has_toggle": true}},
+            {{"icon": "🔒", "title": "অপশন ২", "sub": "তথ্য", "has_toggle": false}},
+            {{"icon": "⚡", "title": "অপশন ৩", "sub": "তথ্য", "has_toggle": false}},
+            {{"icon": "📁", "title": "অপশন ৪", "sub": "তথ্য", "has_toggle": false}}
+          ],
+          "target_index": 0,
+          "cam_iso": "ISO 100",
+          "cam_shutter": "1/500s",
+          "cam_ev": "+0.0 EV",
+          "ai_prompt": "ধাপ ৩ এর প্রম্পট",
+          "ai_reply": "AI এর চূড়ান্ত রেজাল্ট",
+          "narration": "১৪-১৮ শব্দের চতুর্থ দৃশ্যের ভয়েসওভার।"
         }},
         {{
-          "visual_type": "icon_spotlight",
-          "top_tag": "চূড়ান্ত ফলাফল",
-          "line_1": "এখনই ট্রাই",
-          "line_2": "করে দেখুন!",
-          "sub_pill": "১০০% কার্যকর",
-          "mini_tags": ["স্মার্ট", "প্রো-লেভেল"],
-          "right_icon": "🚀",
-          "right_label": "100% Active",
-          "narration": "১৫-১৮ শব্দের পঞ্চম দৃশ্যের ভয়েসওভার।"
+          "ui_type": "android_settings",
+          "step_header": "চূড়ান্ত ফলাফল",
+          "app_title": "System Status",
+          "menu_items": [
+            {{"icon": "✅", "title": "১ম সেটিংস অ্যাক্টিভ", "sub": "সফলভাবে চালু", "has_toggle": true}},
+            {{"icon": "✅", "title": "২য় সেটিংস অ্যাক্টিভ", "sub": "সফলভাবে চালু", "has_toggle": true}},
+            {{"icon": "🚀", "title": "১০০% প্রো পারফরম্যান্স", "sub": "এখনই উপভোগ করুন", "has_toggle": true}},
+            {{"icon": "🛡️", "title": "সম্পূর্ণ নিরাপদ", "sub": "ভেরিফাইড", "has_toggle": false}}
+          ],
+          "target_index": 2,
+          "narration": "১৪-১৮ শব্দের পঞ্চম দৃশ্যের ভয়েসওভার।"
         }},
         {{
-          "visual_type": "outro_cta",
-          "top_tag": "মতামত দিন",
-          "line_1": "তথ্যটি আপনার",
-          "line_2": "জানা ছিল কি?",
-          "sub_pill": "কমেন্টে জানান এবং শেয়ার করুন",
-          "mini_tags": ["Comment", "Share"],
-          "right_icon": "💬",
-          "right_label": "ধন্যবাদ",
-          "narration": "তথ্যটি আগে জানা ছিল কি না কমেন্টে জানান এবং শেয়ার করে সবাইকে জানিয়ে দিন।"
+          "ui_type": "outro_screen",
+          "step_header": "আপনার মতামত দিন",
+          "app_title": "Tech & AI Guide",
+          "narration": "তথ্যটি আগে জানা ছিল কি না কমেন্টে জানান এবং ভিডিওটি শেয়ার করে সবাইকে জানিয়ে দিন।"
         }}
       ]
     }}
@@ -467,42 +470,146 @@ def generate_reels_content(history):
     data = generate_with_retry(client, prompt, config)
     return data, next_idx
 
-def build_full_vertical_reels_html(top_tag, line_1, line_2, sub_pill, mini_tags, right_html, theme, dur=1.0, is_cover=False, narration=""):
-    while len(mini_tags) < 2:
-        mini_tags.append("স্মার্ট টেক")
+# ================= REALISTIC SCREEN RECORDING HTML RENDERER =================
+def build_screen_record_scene_html(scene, dur, theme):
+    ui_type = scene.get("ui_type", "android_settings")
+    narration = scene.get("narration", "")
+    sub_html, sub_js = build_subtitle_js_and_html(narration, dur)
+    tap_time = round(dur * 0.38, 2)
 
-    t1 = round(dur * 0.08, 2)
-    t2 = round(dur * 0.30, 2)
-
-    sub_html, sub_js = ("", "")
-    if not is_cover and narration:
-        sub_html, sub_js = build_subtitle_js_and_html(narration, dur)
-    else:
-        sub_html = '<div style="font-size:38px; font-weight:700; opacity:0.95; margin-top:20px;">👆 শেষ পর্যন্ত দেখুন • শেয়ার করুন</div>'
-
-    anim_css = "" if is_cover else f"""
-        @keyframes slideInLeft {{
-            0% {{ opacity: 0; transform: translateX(-35px); }}
-            100% {{ opacity: 1; transform: translateX(0); }}
-        }}
-        @keyframes popScale {{
-            0% {{ opacity: 0; transform: scale(0.88) translateY(25px); }}
-            100% {{ opacity: 1; transform: scale(1) translateY(0); }}
-        }}
-        @keyframes floatRight {{
-            0%, 100% {{ transform: translateY(0px); }}
-            50% {{ transform: translateY(-12px); }}
-        }}
-        @keyframes subPop {{
-            0% {{ transform: scale(0.86) translateY(12px); opacity: 0.5; }}
-            100% {{ transform: scale(1) translateY(0); opacity: 1; }}
-        }}
-        .left-anim-1 {{ opacity: 0; animation: slideInLeft 0.4s ease-out forwards; }}
-        .left-anim-2 {{ opacity: 0; animation: popScale 0.45s ease-out {t1}s forwards; }}
-        .left-anim-3 {{ opacity: 0; animation: popScale 0.45s ease-out {t2}s forwards; }}
-        .right-anim {{ animation: floatRight 2.2s ease-in-out infinite; }}
-        .sub-pop {{ animation: subPop 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }}
+    # ফোনের ভেতরের আসল স্ট্যাটাস বার
+    status_bar = """
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:18px 34px 10px 34px; font-size:24px; font-weight:700; color:#e2e8f0;">
+        <span>10:45</span>
+        <div style="width:140px; height:28px; background:#000; border-radius:20px;"></div>
+        <span>5G 📶 86% 🔋</span>
+    </div>
     """
+
+    phone_inner = ""
+    if ui_type == "camera_pro":
+        phone_inner = f"""
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; background:#050505; position:relative; overflow:hidden;">
+            <div style="padding:18px 28px; display:flex; justify-content:space-between; font-size:26px; font-weight:700; color:#fde047; background:rgba(0,0,0,0.6);">
+                <span>PRO MODE</span><span>RAW • 4K 60fps</span><span>⚡ AUTO</span>
+            </div>
+            <!-- ক্যামেরা ভিউফাইন্ডার ও গ্রিড লাইন -->
+            <div style="flex:1; position:relative; background:radial-gradient(circle at 50% 45%, #1e293b 0%, #090d16 80%); display:flex; align-items:center; justify-content:center;">
+                <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr 1fr; pointer-events:none;">
+                    <div style="border:1px solid rgba(255,255,255,0.18);"></div><div style="border:1px solid rgba(255,255,255,0.18);"></div><div style="border:1px solid rgba(255,255,255,0.18);"></div>
+                    <div style="border:1px solid rgba(255,255,255,0.18);"></div><div style="border:1px solid rgba(255,255,255,0.18);"></div><div style="border:1px solid rgba(255,255,255,0.18);"></div>
+                    <div style="border:1px solid rgba(255,255,255,0.18);"></div><div style="border:1px solid rgba(255,255,255,0.18);"></div><div style="border:1px solid rgba(255,255,255,0.18);"></div>
+                </div>
+                <div style="width:160px; height:160px; border:3px solid #fde047; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:74px; animation:focusPulse 1.5s infinite;">📸</div>
+            </div>
+            <!-- প্রো মোড কন্ট্রোল প্যানেল -->
+            <div style="padding:24px 26px; background:#0f172a; border-top:2px solid rgba(255,255,255,0.15); display:flex; flex-direction:column; gap:18px;">
+                <div style="display:flex; justify-content:space-around; text-align:center;">
+                    <div style="background:rgba(253,224,71,0.2); border:2px solid #fde047; padding:12px 22px; border-radius:14px;">
+                        <div style="font-size:20px; color:#94a3b8;">ISO</div>
+                        <div style="font-size:28px; font-weight:700; color:#fde047;">{scene.get('cam_iso', 'ISO 100').replace('/', '')}</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.08); border:2px solid rgba(255,255,255,0.2); padding:12px 22px; border-radius:14px;">
+                        <div style="font-size:20px; color:#94a3b8;">SHUTTER</div>
+                        <div style="font-size:28px; font-weight:700;">{scene.get('cam_shutter', '1/125s')}</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.08); border:2px solid rgba(255,255,255,0.2); padding:12px 22px; border-radius:14px;">
+                        <div style="font-size:20px; color:#94a3b8;">EV</div>
+                        <div style="font-size:28px; font-weight:700;">{scene.get('cam_ev', '+0.5 EV')}</div>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:center; padding-top:8px;">
+                    <div style="width:90px; height:90px; border-radius:50%; border:6px solid #fff; background:rgba(255,255,255,0.25); position:relative;">
+                        <div class="finger-tap" style="top:15px; left:15px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        """
+
+    elif ui_type == "ai_chat_app":
+        phone_inner = f"""
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; background:#0d1117; padding:20px 26px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid rgba(255,255,255,0.12); padding-bottom:16px;">
+                <span style="font-size:34px; font-weight:700; color:{theme['hl_color']};">🤖 {scene.get('app_title', 'AI Assistant').replace('/', '')}</span>
+                <span style="font-size:24px; background:#10b981; color:#000; padding:4px 14px; border-radius:12px; font-weight:700;">PRO</span>
+            </div>
+            <div style="flex:1; display:flex; flex-direction:column; gap:24px; padding-top:26px;">
+                <div class="chat-user" style="align-self:flex-end; background:#2563eb; color:#fff; padding:22px 26px; border-radius:24px 24px 4px 24px; font-size:30px; font-weight:600; max-width:85%; line-height:1.35;">
+                    {scene.get('ai_prompt', 'আমার কাজটি সহজ করে দাও').replace('/', '')}
+                </div>
+                <div class="chat-ai" style="align-self:flex-start; background:#1e293b; border:2px solid {theme['accent']}; color:#f8fafc; padding:24px 26px; border-radius:24px 24px 24px 4px; font-size:30px; font-weight:600; max-width:92%; line-height:1.4;">
+                    ✨ {scene.get('ai_reply', 'মাত্র কয়েক সেকেন্ডেই আপনার রিপোর্ট ও উত্তর তৈরি হয়ে গেছে!').replace('/', '')}
+                </div>
+            </div>
+            <div style="background:#161b22; border:2px solid rgba(255,255,255,0.2); border-radius:30px; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; font-size:26px; color:#94a3b8;">
+                <span>Ask AI anything...</span>
+                <span style="background:{theme['accent']}; color:#fff; width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px;">↑</span>
+            </div>
+        </div>
+        """
+
+    elif ui_type == "outro_screen":
+        phone_inner = f"""
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:40px; gap:30px; background:#0b1120;">
+            <div style="font-size:115px;">💬</div>
+            <div style="font-size:46px; font-weight:700; color:{theme['hl_color']}; line-height:1.25;">আপনার ফোনে কি এটি চালু আছে?</div>
+            <div style="background:{theme['sub_pill_bg']}; border:3px solid #fff; padding:20px 44px; border-radius:40px; font-size:34px; font-weight:700;">
+                🔗 কমেন্ট ও শেয়ার করুন
+            </div>
+        </div>
+        """
+
+    else:  # android_settings (আসল অ্যান্ড্রয়েড সেটিংস স্ক্রিন রেকর্ড সিমুলেশন)
+        items = scene.get("menu_items", [
+            {"icon": "⚙️", "title": "General Settings", "sub": "System options", "has_toggle": False},
+            {"icon": "🔒", "title": "Privacy & Security", "sub": "Permissions", "has_toggle": False},
+            {"icon": "⚡", "title": "Pro Feature", "sub": "Tap to enable", "has_toggle": True},
+            {"icon": "📱", "title": "About Phone", "sub": "Device info", "has_toggle": False}
+        ])
+        t_idx = min(scene.get("target_index", 2), len(items) - 1)
+        rows_html = ""
+        for idx, it in enumerate(items[:4]):
+            is_target = (idx == t_idx)
+            row_cls = "target-row" if is_target else ""
+            toggle_html = ""
+            if it.get("has_toggle", False) or is_target:
+                sw_cls = "toggle-anim" if is_target else ""
+                toggle_html = f'<div class="ios-switch {sw_cls}"><div class="ios-knob"></div></div>'
+            else:
+                toggle_html = '<span style="font-size:32px; color:#64748b;">›</span>'
+
+            finger_html = '<div class="finger-tap"></div>' if is_target else ''
+            rows_html += f"""
+            <div class="set-row {row_cls}" style="position:relative;">
+                <div style="display:flex; align-items:center; gap:20px;">
+                    <div style="width:62px; height:62px; border-radius:16px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size:34px; flex-shrink:0;">
+                        {it.get('icon', '⚙️')}
+                    </div>
+                    <div>
+                        <div style="font-size:32px; font-weight:700; color:#f8fafc;">{it.get('title', '').replace('/', '')}</div>
+                        <div style="font-size:23px; color:#94a3b8; margin-top:2px;">{it.get('sub', '').replace('/', '')}</div>
+                    </div>
+                </div>
+                {toggle_html}
+                {finger_html}
+            </div>
+            """
+
+        phone_inner = f"""
+        <div style="flex:1; display:flex; flex-direction:column; background:#0f172a; padding:18px 24px; gap:18px;">
+            <div style="display:flex; align-items:center; gap:16px; padding:8px 6px;">
+                <span style="font-size:34px; color:#94a3b8;">←</span>
+                <span style="font-size:38px; font-weight:700; color:#ffffff;">{scene.get('app_title', 'Settings').replace('/', '')}</span>
+            </div>
+            <div style="background:#1e293b; border-radius:20px; padding:14px 22px; font-size:25px; color:#94a3b8; display:flex; align-items:center; gap:12px;">
+                <span>🔍</span> <span>Search settings...</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:16px; margin-top:6px;">
+                {rows_html}
+            </div>
+        </div>
+        """
 
     return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
     <style>
@@ -510,191 +617,166 @@ def build_full_vertical_reels_html(top_tag, line_1, line_2, sub_pill, mini_tags,
         * {{ box-sizing: border-box; margin: 0; padding: 0; }}
         body {{
             width: 1080px; height: 1920px;
-            background: {theme['outer_bar']};
+            background: {theme['bg']};
             font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
             color: #ffffff; overflow: hidden;
-            display: flex; flex-direction: column; justify-content: space-between;
+            display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+            padding: 95px 40px 260px 40px;
         }}
-        {anim_css}
-        .top-banner {{
-            height: 330px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-            padding-bottom: 30px; text-align: center;
+        @keyframes phoneZoom {{
+            0% {{ transform: scale(0.96); }}
+            45% {{ transform: scale(1.0); }}
+            100% {{ transform: scale(1.03); }}
         }}
-        .center-stage {{
-            width: 1080px; height: 1010px;
-            background: {theme['bg']};
-            border-top: 6px solid rgba(255,255,255,0.25);
-            border-bottom: 6px solid rgba(255,255,255,0.25);
-            padding: 45px 46px;
-            display: flex; align-items: center; justify-content: space-between; gap: 28px;
-            box-shadow: 0 0 80px rgba(0,0,0,0.85);
+        @keyframes tapMove {{
+            0% {{ opacity: 0; transform: translate(120px, 140px) scale(1.4); }}
+            65% {{ opacity: 1; transform: translate(0px, 0px) scale(1.0); }}
+            80% {{ opacity: 1; transform: translate(0px, 0px) scale(0.75); box-shadow: 0 0 0 28px rgba(253, 224, 71, 0.45); }}
+            100% {{ opacity: 0; transform: translate(0px, 0px) scale(1.2); }}
         }}
-        .bottom-banner {{
-            height: 580px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-            padding-top: 32px; padding-left: 35px; padding-right: 35px; text-align: center;
+        @keyframes switchOnBg {{
+            0% {{ background: #334155; }}
+            100% {{ background: #22c55e; }}
+        }}
+        @keyframes knobMove {{
+            0% {{ transform: translateX(0px); }}
+            100% {{ transform: translateX(36px); }}
+        }}
+        @keyframes rowHighlight {{
+            0% {{ background: #1e293b; border-color: rgba(255,255,255,0.1); }}
+            100% {{ background: rgba(34, 197, 94, 0.22); border-color: #4ade80; }}
+        }}
+        @keyframes focusPulse {{
+            0%, 100% {{ transform: scale(1); }}
+            50% {{ transform: scale(1.08); }}
+        }}
+        @keyframes chatPop {{
+            0% {{ opacity: 0; transform: translateY(25px); }}
+            100% {{ opacity: 1; transform: translateY(0); }}
+        }}
+        @keyframes subPop {{
+            0% {{ transform: scale(0.86) translateY(10px); opacity: 0.5; }}
+            100% {{ transform: scale(1) translateY(0); opacity: 1; }}
+        }}
+        .top-step-badge {{
+            background: {theme['outer_bar']};
+            border: 3px solid #ffffff;
+            padding: 12px 42px;
+            border-radius: 50px;
+            font-size: 40px;
+            font-weight: 700;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+        }}
+        .phone-device {{
+            width: 790px; height: 1020px;
+            background: #090d16;
+            border: 12px solid #334155;
+            border-radius: 64px;
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            box-shadow: 0 35px 90px rgba(0,0,0,0.9), 0 0 60px {theme['glow']};
+            animation: phoneZoom {dur}s ease-out forwards;
+        }}
+        .set-row {{
+            background: #1e293b;
+            border: 2.5px solid rgba(255,255,255,0.1);
+            border-radius: 22px;
+            padding: 20px 22px;
+            display: flex; justify-content: space-between; align-items: center;
+        }}
+        .target-row {{
+            animation: rowHighlight 0.4s ease {tap_time}s forwards;
+        }}
+        .ios-switch {{
+            width: 82px; height: 46px; background: #334155;
+            border-radius: 30px; padding: 5px; display: flex; align-items: center; flex-shrink: 0;
+        }}
+        .ios-knob {{
+            width: 36px; height: 36px; background: #ffffff; border-radius: 50%;
+        }}
+        .toggle-anim {{ animation: switchOnBg 0.35s ease {tap_time}s forwards; }}
+        .toggle-anim .ios-knob {{ animation: knobMove 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) {tap_time}s forwards; }}
+        .finger-tap {{
+            position: absolute; right: 32px; top: 24px;
+            width: 58px; height: 58px; border-radius: 50%;
+            background: rgba(253, 224, 71, 0.85);
+            border: 4px solid #ffffff;
+            opacity: 0;
+            pointer-events: none;
+            animation: tapMove 0.9s ease-out {max(0.1, tap_time - 0.55)}s forwards;
+        }}
+        .chat-user {{ opacity: 0; animation: chatPop 0.4s ease 0.15s forwards; }}
+        .chat-ai {{ opacity: 0; animation: chatPop 0.5s ease {tap_time}s forwards; }}
+        .sub-wrap {{
+            width: 100%; display: flex; justify-content: center; align-items: center; min-height: 150px;
         }}
         .sub-box {{
             opacity: 0;
-            background: rgba(5, 8, 18, 0.92);
+            background: rgba(5, 8, 18, 0.94);
             border: 4px solid {theme['hl_color']};
             color: #ffffff;
-            padding: 24px 48px;
+            padding: 22px 44px;
             border-radius: 28px;
             font-size: 56px;
             font-weight: 700;
-            line-height: 1.28;
+            line-height: 1.25;
             max-width: 990px;
-            box-shadow: 0 18px 45px rgba(0,0,0,0.75);
-            text-shadow: 0 4px 12px rgba(0,0,0,0.95);
+            text-align: center;
+            box-shadow: 0 18px 45px rgba(0,0,0,0.8);
         }}
-        .left-col {{
-            flex: 1.25; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px;
-        }}
-        .top-pill {{
-            background: {theme['pill_bg']}; color: #ffffff;
-            padding: 10px 26px; border-radius: 12px;
-            font-size: 32px; font-weight: 700;
-            border: 2px solid rgba(255,255,255,0.3);
-        }}
-        .big-title {{
-            display: flex; flex-direction: column; gap: 6px;
-            font-size: 74px; font-weight: 700; line-height: 1.15;
-            text-shadow: 0 6px 24px rgba(0,0,0,0.9);
-        }}
-        .line-1 {{ color: #ffffff; }}
-        .line-2 {{ color: {theme['hl_color']}; }}
-        .sub-pill {{
-            background: {theme['sub_pill_bg']}; color: #ffffff;
-            padding: 12px 28px; border-radius: 14px;
-            font-size: 32px; font-weight: 700;
-            border: 2px solid rgba(255,255,255,0.25);
-        }}
-        .mini-row {{
-            display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap;
-        }}
-        .mini-chip {{
-            background: rgba(255, 255, 255, 0.12);
-            border: 1.5px solid rgba(255, 255, 255, 0.25);
-            padding: 8px 18px; border-radius: 10px;
-            font-size: 24px; font-weight: 600; color: #e2e8f0;
-        }}
-        .right-col {{
-            flex: 0.95; display: flex; align-items: center; justify-content: center;
-        }}
-        .visual-card {{
-            width: 410px; height: 640px;
-            background: {theme['card_bg']};
-            border: 5px solid {theme['card_border']};
-            border-radius: 40px; padding: 30px 24px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
-            box-shadow: 0 25px 70px rgba(0,0,0,0.85), 0 0 50px {theme['glow']};
-        }}
+        .sub-pop {{ animation: subPop 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }}
     </style></head>
     <body>
-        <div class="top-banner">
-            <div style="font-size:38px; font-weight:700; letter-spacing:1px; opacity:0.95;">⚡ TECH & AI SMART GUIDE</div>
+        <div class="top-step-badge">📱 {scene.get('step_header', 'লাইভ ডেমো').replace('/', '')}</div>
+        <div class="phone-device">
+            {status_bar}
+            {phone_inner}
         </div>
-        <div class="center-stage">
-            <div class="left-col">
-                <div class="top-pill left-anim-1">⚡ {top_tag.replace('/', '')}</div>
-                <div class="big-title left-anim-2">
-                    <span class="line-1">{line_1.replace('/', '')}</span>
-                    <span class="line-2">{line_2.replace('/', '')}</span>
-                </div>
-                <div class="sub-pill left-anim-3">✓ {sub_pill.replace('/', '')}</div>
-                <div class="mini-row left-anim-3">
-                    {''.join([f'<div class="mini-chip">🔹 {t.replace("/", "")}</div>' for t in mini_tags[:3]])}
-                </div>
-            </div>
-            <div class="right-col right-anim">
-                {right_html}
-            </div>
-        </div>
-        <div class="bottom-banner">
-            {sub_html}
-        </div>
+        <div class="sub-wrap">{sub_html}</div>
         {sub_js}
     </body></html>"""
 
+# ================= SEPARATE THUMBNAIL COVER IMAGE GENERATOR =================
 def build_viral_reels_thumbnail_html(data, theme):
-    right_html = f"""
-    <div class="visual-card">
-        <div style="width:190px; height:190px; border-radius:50%; background:rgba(255,255,255,0.08); border:5px solid {theme['hl_color']}; display:flex; align-items:center; justify-content:center; font-size:98px; box-shadow:0 0 45px {theme['glow']};">
-            {data.get('thumb_icon', '📱')}
-        </div>
-        <div style="background:{theme['pill_bg']}; padding:14px 32px; border-radius:35px; font-size:32px; font-weight:700; border:2.5px solid #fff;">
-            100% কার্যকর
-        </div>
-    </div>
-    """
-    return build_full_vertical_reels_html(
-        data.get("thumb_top_tag", "গোপন ট্রিকস"),
-        data.get("thumb_line_1", "এখনই দেখুন"),
-        data.get("thumb_line_2", "গুরুত্বপূর্ণ টিপস!"),
-        data.get("thumb_sub_pill", "৩টি সহজ উপায়"),
-        data.get("thumb_mini_tags", ["সহজ নিয়ম", "১০০% কার্যকর", "এখনই দেখুন"]),
-        right_html,
-        theme,
-        is_cover=True
-    )
-
-def build_scene_html(scene, dur, theme):
-    vtype = scene.get("visual_type", "icon_spotlight")
-
-    if vtype == "phone_menu":
-        items = scene.get("phone_items", ["অপশন ১", "অপশন ২", "টার্গেট বাটন"])
-        items_html = ""
-        for idx, it in enumerate(items[:3]):
-            is_last = (idx == len(items[:3]) - 1)
-            bg = f"background:{theme['pill_bg']}; border:3px solid #fff;" if is_last else "background:rgba(255,255,255,0.08); border:2px solid rgba(255,255,255,0.2);"
-            badge = '<span style="background:#fde047; color:#000; padding:4px 12px; border-radius:10px; font-size:24px;">👆</span>' if is_last else ''
-            items_html += f'<div style="width:100%; padding:22px 20px; border-radius:18px; font-size:28px; font-weight:700; display:flex; justify-content:space-between; align-items:center; {bg}"><span>{it.replace("/", "")}</span>{badge}</div>'
-        right_html = f"""
-        <div class="visual-card" style="justify-content:flex-start; align-items:stretch;">
-            <div style="font-size:30px; font-weight:700; color:{theme['hl_color']}; border-bottom:2px solid rgba(255,255,255,0.2); padding-bottom:14px;">📱 {scene.get('phone_title', 'Settings').replace('/', '')}</div>
-            {items_html}
-        </div>
-        """
-    elif vtype == "vs_split":
-        right_html = f"""
-        <div class="visual-card" style="gap:24px;">
-            <div style="width:100%; background:rgba(225,29,72,0.35); border:3px solid #fb7185; padding:24px; border-radius:20px; text-align:center;">
-                <div style="font-size:26px; color:#fda4af; font-weight:700; margin-bottom:6px;">❌ আগে</div>
-                <div style="font-size:34px; font-weight:700;">{scene.get('bad_text', 'স্লো ও ঝুঁকিপূর্ণ').replace('/', '')}</div>
+    tags = data.get("thumb_mini_tags", ["সহজ নিয়ম", "১০০% কার্যকর", "এখনই দেখুন"])
+    while len(tags) < 3:
+        tags.append("স্মার্ট টিপস")
+    return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap');
+        * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+        body {{
+            width: 1080px; height: 1920px; background: {theme['outer_bar']};
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif; color: #fff;
+            display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+        }}
+        .center {{
+            height: 1080px; background: {theme['bg']}; padding: 55px 48px;
+            border-top: 6px solid rgba(255,255,255,0.25); border-bottom: 6px solid rgba(255,255,255,0.25);
+            display: flex; align-items: center; justify-content: space-between; gap: 28px;
+        }}
+    </style></head>
+    <body>
+        <div style="height:420px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:35px; font-size:40px; font-weight:700;">⚡ TECH & AI SMART GUIDE</div>
+        <div class="center">
+            <div style="flex:1.25; display:flex; flex-direction:column; align-items:flex-start; gap:22px;">
+                <div style="background:{theme['outer_bar']}; padding:10px 28px; border-radius:12px; font-size:32px; font-weight:700;">⚡ {data.get('thumb_top_tag', 'গোপন ট্রিকস').replace('/', '')}</div>
+                <div style="font-size:76px; font-weight:700; line-height:1.15;">
+                    <div>{data.get('thumb_line_1', 'এখনই দেখুন').replace('/', '')}</div>
+                    <div style="color:{theme['hl_color']};">{data.get('thumb_line_2', 'গুরুত্বপূর্ণ টিপস!').replace('/', '')}</div>
+                </div>
+                <div style="background:{theme['sub_pill_bg']}; padding:12px 30px; border-radius:14px; font-size:32px; font-weight:700;">✓ {data.get('thumb_sub_pill', '৩টি সহজ উপায়').replace('/', '')}</div>
             </div>
-            <div style="width:100%; background:rgba(16,185,129,0.35); border:3px solid #34d399; padding:24px; border-radius:20px; text-align:center;">
-                <div style="font-size:26px; color:#6ee7b7; font-weight:700; margin-bottom:6px;">✅ এখন</div>
-                <div style="font-size:34px; font-weight:700; color:{theme['hl_color']};">{scene.get('good_text', '১০০% প্রো ও নিরাপদ').replace('/', '')}</div>
+            <div style="flex:0.85; height:620px; background:#0f172a; border:6px solid {theme['accent']}; border-radius:42px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px;">
+                <div style="font-size:115px;">{data.get('thumb_icon', '📱')}</div>
+                <div style="background:{theme['outer_bar']}; padding:12px 32px; border-radius:30px; font-size:30px; font-weight:700;">LIVE DEMO</div>
             </div>
         </div>
-        """
-    else:
-        right_html = f"""
-        <div class="visual-card">
-            <div style="width:190px; height:190px; border-radius:50%; background:rgba(255,255,255,0.08); border:5px solid {theme['hl_color']}; display:flex; align-items:center; justify-content:center; font-size:98px; box-shadow:0 0 45px {theme['glow']};">
-                {scene.get('right_icon', '⚡')}
-            </div>
-            <div style="background:{theme['sub_pill_bg']}; padding:14px 32px; border-radius:35px; font-size:30px; font-weight:700; border:2.5px solid #fff; text-align:center;">
-                {scene.get('right_label', '100% Active').replace('/', '')}
-            </div>
-        </div>
-        """
-
-    return build_full_vertical_reels_html(
-        scene.get("top_tag", "গুরুত্বপূর্ণ"),
-        scene.get("line_1", ""),
-        scene.get("line_2", ""),
-        scene.get("sub_pill", "সহজ সমাধান"),
-        scene.get("mini_tags", ["স্মার্ট টেক", "এখনই দেখুন"]),
-        right_html,
-        theme,
-        dur=dur,
-        is_cover=False,
-        narration=scene.get("narration", "")
-    )
+        <div style="height:420px; display:flex; align-items:flex-start; justify-content:center; padding-top:35px; font-size:38px; font-weight:700;">👆 শেষ পর্যন্ত দেখুন • শেয়ার করুন</div>
+    </body></html>"""
 
 async def run_single_reel(history, reel_number):
-    print(f"\n🎬 রিলস ভিডিও #{reel_number} তৈরি হচ্ছে...")
+    print(f"\n🎬 স্ক্রিন-রেকর্ডিং রিলস #{reel_number} তৈরি হচ্ছে...")
     data, used_idx = generate_reels_content(history)
     scenes = data["scenes"]
     theme = COLOR_THEMES[used_idx % len(COLOR_THEMES)]
@@ -716,6 +798,7 @@ async def run_single_reel(history, reel_number):
     async with async_playwright() as p:
         browser = await p.chromium.launch()
 
+        # আলাদা থাম্বনেইল ছবি তৈরি (কিন্তু ভিডিওর শুরুতে কোনো নীরব ফ্রেম যোগ করা হবে না!)
         thumb_html = f"viral_thumb_{reel_number}.html"
         thumb_png = f"viral_thumb_{reel_number}.png"
         c_page = await browser.new_page(viewport={"width": 1080, "height": 1920})
@@ -725,30 +808,12 @@ async def run_single_reel(history, reel_number):
         await c_page.screenshot(path=thumb_png)
         await c_page.close()
 
-        cover_wav = f"cover_audio_{reel_number}.wav"
-        cover_samples = int(SAMPLE_RATE * 1.4)
-        whoosh_s = make_sfx_samples("whoosh")
-        c_buf = [0] * cover_samples
-        for j, sv in enumerate(whoosh_s):
-            if j < cover_samples:
-                c_buf[j] = sv
-        with wave.open(cover_wav, "wb") as wf:
-            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SAMPLE_RATE)
-            wf.writeframes(b"".join(struct.pack("<h", max(-32700, min(32700, x))) for x in c_buf))
-
-        seg0 = f"r{reel_number}_seg_0.mp4"
-        subprocess.run([
-            "ffmpeg", "-y", "-loop", "1", "-i", thumb_png, "-i", cover_wav,
-            "-c:v", "libx264", "-r", "30", "-preset", "fast", "-crf", "20",
-            "-c:a", "aac", "-b:a", "192k", "-pix_fmt", "yuv420p", "-shortest", seg0
-        ], check=True)
-        seg_files.append(seg0)
-
+        # সরাসরি দৃশ্য ১ থেকেই ভয়েস ও স্ক্রিন রেকর্ডিং শুরু (0.0s Instant Hook)
         for idx, sc in enumerate(scenes, 1):
             dur = get_wav_duration(voice_files[idx - 1])
             html_f = f"r{reel_number}_scene_{idx}.html"
             with open(html_f, "w", encoding="utf-8") as f:
-                f.write(build_scene_html(sc, dur, theme))
+                f.write(build_screen_record_scene_html(sc, dur, theme))
 
             ctx = await browser.new_context(
                 viewport={"width": 1080, "height": 1920},
@@ -757,11 +822,11 @@ async def run_single_reel(history, reel_number):
             )
             page = await ctx.new_page()
             await page.goto(f"file://{os.path.abspath(html_f)}", wait_until="networkidle")
-            await page.wait_for_timeout(int((dur + 0.25) * 1000))
+            await page.wait_for_timeout(int((dur + 0.20) * 1000))
             rec_path = await page.video.path()
             await ctx.close()
 
-            sfx_events = [(0.04, "whoosh"), (dur * 0.15, "pop"), (dur * 0.45, "click")]
+            sfx_events = [(0.03, "whoosh"), (dur * 0.38, "tap")]
             mixed_wav = f"r{reel_number}_mixed_{idx}.wav"
             mix_voice_sfx_and_bgm(voice_files[idx - 1], sfx_events, mixed_wav)
 
@@ -781,9 +846,8 @@ async def run_single_reel(history, reel_number):
             f.write(f"file '{s}'\n")
     subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", seg_txt, "-c", "copy", final_mp4], check=True)
 
-    # টেলিগ্রামে ভিডিও + আলাদা থাম্বনেইল + ক্যাপশন পাঠানো
     requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendVideo", data={"chat_id": TELEGRAM_CHAT_ID}, files={"video": open(final_mp4, "rb")})
-    requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto", data={"chat_id": TELEGRAM_CHAT_ID, "caption": f"🖼️ [রিলস #{reel_number} থাম্বনেইল কভার]"}, files={"photo": open(thumb_png, "rb")})
+    requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto", data={"chat_id": TELEGRAM_CHAT_ID, "caption": f"🖼️ [রিলস #{reel_number} থাম্বনেইল কভার -> Edit cover থেকে বসান]"}, files={"photo": open(thumb_png, "rb")})
     requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", data={"chat_id": TELEGRAM_CHAT_ID, "text": f"📌 [রিলস #{reel_number} ক্যাপশন]\n\n{data['fb_caption']}"})
 
     history["used_topics"].append(data["topic_title"])
@@ -792,7 +856,6 @@ async def run_single_reel(history, reel_number):
     save_history(history)
     print(f"✅ রিলস #{reel_number} সফলভাবে টেলিগ্রামে পাঠানো হয়েছে!")
 
-# ================= MAIN CONTROLLER: প্রতিদিন সকালে একসাথে ২টি রিলস =================
 async def main():
     history = load_history()
 
@@ -801,7 +864,7 @@ async def main():
     await asyncio.sleep(5)
     await run_single_reel(history, 2)
 
-    print("🎉 আজকের ২টি রিলস ভিডিওই সফলভাবে সম্পন্ন হয়েছে!")
+    print("🎉 আজকের ২টি স্ক্রিন-রেকর্ডিং রিলস ভিডিওই সফলভাবে সম্পন্ন হয়েছে!")
 
 if __name__ == "__main__":
     asyncio.run(main())
