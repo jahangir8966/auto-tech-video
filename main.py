@@ -139,7 +139,6 @@ def save_history(history):
         json.dump(history, f, ensure_ascii=False, indent=2)
 
 def pick_next_unique_topic(history):
-    """ইনডেক্স নয়, সরাসরি টপিকের নাম মিলিয়ে নতুন টপিক বাছাই করে যাতে এক ভিডিও বারবার না আসে।"""
     used = set(history.get("used_full_topics", []))
     for idx, t in enumerate(VIRAL_REELS_TOPICS):
         if t not in used:
@@ -191,9 +190,8 @@ def generate_with_retry(client, prompt, config, retries_per_round=3):
         time.sleep(wait_sec)
     raise Exception("All text models failed after retries")
 
-# ================= STEADY WARM CHEST VOICE (WITH RATE-LIMIT PROTECTION) =================
-def get_consistent_voice_style(layout, beat_idx):
-    """শুরু থেকে শেষ পর্যন্ত একই ভরাট, শান্ত ও বন্ধুসুলভ পুরুষ কণ্ঠ ধরে রাখে।"""
+# ================= 1-CALL-PER-SCENE TTS (75% FEWER API CALLS + NATURAL FLOW) =================
+def get_consistent_voice_style(layout):
     base = "warm, grounded, steady medium-low pitch male voice, natural Bangladeshi conversational storytelling"
     if layout == "visual_meter":
         return f"{base}, clear emphasis and engaging tone"
@@ -203,16 +201,18 @@ def get_consistent_voice_style(layout, beat_idx):
         return f"{base}, warm, reassuring and friendly wrap-up"
     return f"{base}, relaxed and relatable"
 
-async def synthesize_beat_wav(tts_client, text, style_direction, out_wav):
-    clean_text = clean_spoken_text(text)
-    if not clean_text:
-        clean_text = "দেখুন।"
+async def synthesize_scene_wav(tts_client, beats, style_direction, out_wav):
+    """পুরো দৃশ্যের সব বিট একসাথে ১টি TTS কলে তৈরি করে এবং প্রতি বিটের শুরুর সময় হিসাব করে।"""
+    cleaned_beats = [clean_spoken_text(b) for b in beats if clean_spoken_text(b)]
+    if not cleaned_beats:
+        cleaned_beats = ["দেখুন সহজ সমাধান।"]
 
+    full_text = " ".join(cleaned_beats)
     raw_wav = f"raw_{out_wav}"
     tts_models = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
     tts_success = False
 
-    for attempt in range(5):
+    for attempt in range(4):
         for tts_model in tts_models:
             try:
                 response = tts_client.models.generate_content(
@@ -220,7 +220,7 @@ async def synthesize_beat_wav(tts_client, text, style_direction, out_wav):
                     contents=[{
                         "role": "user",
                         "parts": [{
-                            "text": clean_text,
+                            "text": full_text,
                             "speech_metadata": {"style": style_direction}
                         }]
                     }],
@@ -271,7 +271,17 @@ async def synthesize_beat_wav(tts_client, text, style_direction, out_wav):
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     with wave.open(out_wav, "rb") as wf:
-        return wf.getnframes() / float(wf.getframerate())
+        total_dur = wf.getnframes() / float(wf.getframerate())
+
+    # অক্ষরের দৈর্ঘ্য অনুযায়ী প্রতি বিটের শুরুর সময় (সেকেন্ডে) নিখুঁতভাবে হিসাব করা
+    total_chars = sum(max(len(b), 1) for b in cleaned_beats)
+    beat_starts = []
+    acc_chars = 0
+    for b in cleaned_beats:
+        beat_starts.append(round((acc_chars / total_chars) * total_dur, 3))
+        acc_chars += max(len(b), 1)
+
+    return beat_starts, total_dur
 
 def make_sfx_samples(kind):
     sr = SAMPLE_RATE
@@ -308,23 +318,15 @@ def make_sfx_samples(kind):
             out.append(int(max(-1, min(1, val)) * 10000))
     return out
 
-def assemble_scene_audio_with_sfx(beat_wavs, sfx_kinds, out_wav):
-    gap_samples = int(SAMPLE_RATE * 0.12)
-    combined = []
-    beat_starts = []
-    sfx_events = [(0.02, "whoosh")]
+def mix_scene_sfx(voice_wav, beat_starts, sfx_kinds, out_wav):
+    with wave.open(voice_wav, "rb") as wf:
+        n_frames = wf.getnframes()
+        combined = list(struct.unpack(f"<{n_frames}h", wf.readframes(n_frames)))
 
-    for idx, wav_path in enumerate(beat_wavs):
-        start_sec = len(combined) / float(SAMPLE_RATE)
-        beat_starts.append(round(start_sec, 3))
+    sfx_events = [(0.02, "whoosh")]
+    for idx, start_sec in enumerate(beat_starts):
         if idx < len(sfx_kinds) and sfx_kinds[idx]:
             sfx_events.append((start_sec + 0.02, sfx_kinds[idx]))
-
-        with wave.open(wav_path, "rb") as wf:
-            n_frames = wf.getnframes()
-            samples = list(struct.unpack(f"<{n_frames}h", wf.readframes(n_frames)))
-        combined.extend(samples)
-        combined.extend([0] * gap_samples)
 
     total_samples = len(combined)
     for delay_sec, sfx_kind in sfx_events:
@@ -342,9 +344,6 @@ def assemble_scene_audio_with_sfx(beat_wavs, sfx_kinds, out_wav):
     with wave.open(out_wav, "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SAMPLE_RATE)
         wf.writeframes(out_bytes)
-
-    total_dur = total_samples / float(SAMPLE_RATE)
-    return beat_starts, total_dur
 
 # ================= 1-TO-1 SYNCED STORYTELLING SCRIPT GENERATOR =================
 def generate_story_script(client, history):
@@ -823,7 +822,7 @@ def build_thumbnail_html(data, theme):
     </body></html>"""
 
 async def run_single_video(history, video_number):
-    print(f"\n🎬 বড় ফন্ট, ভরাট ভয়েস ও নিখুঁত সিঙ্কড ভিডিও #{video_number} তৈরি হচ্ছে...")
+    print(f"\n🎬 বড় ফন্ট, একটানা ভরাট ভয়েস ও নিখুঁত সিঙ্কড ভিডিও #{video_number} তৈরি হচ্ছে...")
     text_client = genai.Client(api_key=GEMINI_API_KEY)
     tts_client = genai.Client(api_key=GEMINI_API_KEY, http_options={"api_version": "v1beta"})
 
@@ -853,13 +852,11 @@ async def run_single_video(history, video_number):
                 beats = ["দেখুন সহজ সমাধান।"]
 
             layout = sc.get("layout", "story_hook")
-            beat_wavs = []
-            for b_idx, b_text in enumerate(beats):
-                b_wav = f"v{video_number}_s{s_idx}_b{b_idx}.wav"
-                style_dir = get_consistent_voice_style(layout, b_idx)
-                await synthesize_beat_wav(tts_client, b_text, style_dir, b_wav)
-                beat_wavs.append(b_wav)
-                await asyncio.sleep(4.0)
+            style_dir = get_consistent_voice_style(layout)
+
+            raw_scene_wav = f"v{video_number}_voice_{s_idx}.wav"
+            beat_starts, total_dur = await synthesize_scene_wav(tts_client, beats, style_dir, raw_scene_wav)
+            await asyncio.sleep(5.0)
 
             if layout == "step_demo":
                 sfx_kinds = ["pop", "pop", "click", "ding"]
@@ -869,7 +866,7 @@ async def run_single_video(history, video_number):
                 sfx_kinds = ["", "pop", "pop", "ding"]
 
             scene_wav = f"v{video_number}_scene_{s_idx}.wav"
-            beat_starts, total_dur = assemble_scene_audio_with_sfx(beat_wavs, sfx_kinds, scene_wav)
+            mix_scene_sfx(raw_scene_wav, beat_starts, sfx_kinds, scene_wav)
 
             html_content = build_beat_synced_scene_html(sc, beat_starts, total_dur, theme)
             html_f = f"v{video_number}_scene_{s_idx}.html"
