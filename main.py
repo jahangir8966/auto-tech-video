@@ -144,7 +144,6 @@ def pick_next_unique_topic(history):
     for idx, t in enumerate(VIRAL_REELS_TOPICS):
         if t not in used:
             return t, idx
-    # সব ৫০টি শেষ হয়ে গেলে নতুন করে শুরু করবে
     history["used_full_topics"] = []
     return VIRAL_REELS_TOPICS[0], 0
 
@@ -192,7 +191,7 @@ def generate_with_retry(client, prompt, config, retries_per_round=3):
         time.sleep(wait_sec)
     raise Exception("All text models failed after retries")
 
-# ================= STEADY WARM CHEST VOICE (NO THIN PITCH AT START) =================
+# ================= STEADY WARM CHEST VOICE (WITH RATE-LIMIT PROTECTION) =================
 def get_consistent_voice_style(layout, beat_idx):
     """শুরু থেকে শেষ পর্যন্ত একই ভরাট, শান্ত ও বন্ধুসুলভ পুরুষ কণ্ঠ ধরে রাখে।"""
     base = "warm, grounded, steady medium-low pitch male voice, natural Bangladeshi conversational storytelling"
@@ -213,7 +212,7 @@ async def synthesize_beat_wav(tts_client, text, style_direction, out_wav):
     tts_models = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
     tts_success = False
 
-    for attempt in range(3):
+    for attempt in range(5):
         for tts_model in tts_models:
             try:
                 response = tts_client.models.generate_content(
@@ -254,8 +253,8 @@ async def synthesize_beat_wav(tts_client, text, style_direction, out_wav):
                 continue
         if tts_success:
             break
-        wait_sec = 6 * (attempt + 1)
-        print(f"⏳ TTS সার্ভার ব্যস্ত, {wait_sec} সেকেন্ড অপেক্ষা করা হচ্ছে...")
+        wait_sec = 15 * (attempt + 1)
+        print(f"⏳ TTS লিমিট/সার্ভার ব্যস্ত, {wait_sec} সেকেন্ড অপেক্ষা করা হচ্ছে...")
         await asyncio.sleep(wait_sec)
 
     if not tts_success:
@@ -476,7 +475,6 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
     while len(bs) < 4:
         bs.append(round(bs[-1] + 2.0, 2) if bs else 0.2)
 
-    # অ্যানিমেশন যেন কথার চেয়ে দেরিতে না আসে, তাই ২০০ মিলিসেকেন্ড আগে ট্রিগার করা হয়েছে
     b0 = max(0, int(bs[0] * 1000) - 100)
     b1 = max(100, int(bs[1] * 1000) - 200)
     b2 = max(200, int(bs[2] * 1000) - 200)
@@ -861,7 +859,7 @@ async def run_single_video(history, video_number):
                 style_dir = get_consistent_voice_style(layout, b_idx)
                 await synthesize_beat_wav(tts_client, b_text, style_dir, b_wav)
                 beat_wavs.append(b_wav)
-                await asyncio.sleep(0.5)
+                await asyncio.sleep(4.0)
 
             if layout == "step_demo":
                 sfx_kinds = ["pop", "pop", "click", "ding"]
@@ -918,8 +916,8 @@ async def main():
     history = load_history()
 
     await run_single_video(history, 1)
-    print("⏳ ২য় ভিডিও তৈরির আগে ৫ সেকেন্ড বিরতি...")
-    await asyncio.sleep(5)
+    print("⏳ ২য় ভিডিও তৈরির আগে ১০ সেকেন্ড বিরতি...")
+    await asyncio.sleep(10)
     await run_single_video(history, 2)
 
     print("🎉 আজকের ২টি ভিডিওই সম্পন্ন হয়েছে!")
