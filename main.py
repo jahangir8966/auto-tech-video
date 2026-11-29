@@ -13,7 +13,7 @@ from google import genai
 from google.genai import types
 from playwright.async_api import async_playwright
 
-GEMINI_API_KEY = "AQ.Ab8RN6IPEYrK9gvGVL18GI7P-H8DjQZcKDo1qSvwRHlaWA80Zg"
+GEMINI_API_KEY = "AQ.Ab8RN6KFzfW9yRsIlF6aFA4DMWJFlBsLa-7r4lhOWLrssM5N9A"
 TELEGRAM_BOT_TOKEN = "9244326114:AAHkfrSYV8icxghUmiGmXK3bYWuNnAU1Ucc"
 TELEGRAM_CHAT_ID = "5582076880"
 
@@ -190,25 +190,31 @@ def generate_with_retry(client, prompt, config, retries_per_round=3):
         time.sleep(wait_sec)
     raise Exception("All text models failed after retries")
 
-# ================= 1-CALL-PER-SCENE TTS (75% FEWER API CALLS + NATURAL FLOW) =================
-def get_consistent_voice_style(layout):
-    base = "warm, grounded, steady medium-low pitch male voice, natural Bangladeshi conversational storytelling"
-    if layout == "visual_meter":
-        return f"{base}, clear emphasis and engaging tone"
-    elif layout == "step_demo":
-        return f"{base}, clear, unhurried, helpful step-by-step delivery"
-    elif layout == "smart_outro":
-        return f"{base}, warm, reassuring and friendly wrap-up"
-    return f"{base}, relaxed and relatable"
+# ================= ONLY 1 TTS CALL PER ENTIRE VIDEO (FREE TIER SAFE) =================
+async def synthesize_full_video_audio(tts_client, scenes, video_number):
+    """
+    পুরো ভিডিওর সব দৃশ্যের স্ক্রিপ্ট একসাথে মাত্র ১টি TTS কলে তৈরি করে।
+    এরপর অক্ষরের দৈর্ঘ্য অনুযায়ী প্রতিটি দৃশ্যের অডিও আলাদা করে কেটে (slice) দেয়।
+    """
+    scene_cleaned_beats = []
+    scene_texts = []
 
-async def synthesize_scene_wav(tts_client, beats, style_direction, out_wav):
-    """পুরো দৃশ্যের সব বিট একসাথে ১টি TTS কলে তৈরি করে এবং প্রতি বিটের শুরুর সময় হিসাব করে।"""
-    cleaned_beats = [clean_spoken_text(b) for b in beats if clean_spoken_text(b)]
-    if not cleaned_beats:
-        cleaned_beats = ["দেখুন সহজ সমাধান।"]
+    for sc in scenes:
+        beats = sc.get("beats", [])
+        cleaned = [clean_spoken_text(b) for b in beats if clean_spoken_text(b)]
+        if not cleaned:
+            cleaned = ["দেখুন সহজ সমাধান।"]
+        scene_cleaned_beats.append(cleaned)
+        scene_texts.append(" ".join(cleaned))
 
-    full_text = " ".join(cleaned_beats)
-    raw_wav = f"raw_{out_wav}"
+    full_script = "\n\n".join(scene_texts)
+    raw_full_wav = f"v{video_number}_raw_full.wav"
+    clean_full_wav = f"v{video_number}_clean_full.wav"
+
+    style_direction = (
+        "warm, grounded, steady medium-low pitch male voice, "
+        "natural Bangladeshi conversational storytelling, clear and unhurried delivery"
+    )
     tts_models = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
     tts_success = False
 
@@ -220,7 +226,7 @@ async def synthesize_scene_wav(tts_client, beats, style_direction, out_wav):
                     contents=[{
                         "role": "user",
                         "parts": [{
-                            "text": full_text,
+                            "text": full_script,
                             "speech_metadata": {"style": style_direction}
                         }]
                     }],
@@ -238,10 +244,10 @@ async def synthesize_scene_wav(tts_client, beats, style_direction, out_wav):
 
                 if audio_data and len(audio_data) > 500:
                     if audio_data[:4] == b"RIFF":
-                        with open(raw_wav, "wb") as f:
+                        with open(raw_full_wav, "wb") as f:
                             f.write(audio_data)
                     else:
-                        with wave.open(raw_wav, "wb") as wf:
+                        with wave.open(raw_full_wav, "wb") as wf:
                             wf.setnchannels(1)
                             wf.setsampwidth(2)
                             wf.setframerate(SAMPLE_RATE)
@@ -260,28 +266,54 @@ async def synthesize_scene_wav(tts_client, beats, style_direction, out_wav):
     if not tts_success:
         raise RuntimeError("Gemini 3.8 TTS failed after retries.")
 
+    # পুরো অডিওটি একবারেই স্টুডিও EQ ও নীরবতা ছাটাই করা
     subprocess.run([
-        "ffmpeg", "-y", "-i", raw_wav,
+        "ffmpeg", "-y", "-i", raw_full_wav,
         "-af", (
             "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-45dB,"
             "highpass=f=65,equalizer=f=130:width_type=h:width=80:g=2.5,"
             "acompressor=threshold=-20dB:ratio=1.8:makeup=1.5dB"
         ),
-        "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", out_wav
+        "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", clean_full_wav
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    with wave.open(out_wav, "rb") as wf:
-        total_dur = wf.getnframes() / float(wf.getframerate())
+    with wave.open(clean_full_wav, "rb") as wf:
+        total_frames = wf.getnframes()
+        all_samples = list(struct.unpack(f"<{total_frames}h", wf.readframes(total_frames)))
 
-    # অক্ষরের দৈর্ঘ্য অনুযায়ী প্রতি বিটের শুরুর সময় (সেকেন্ডে) নিখুঁতভাবে হিসাব করা
-    total_chars = sum(max(len(b), 1) for b in cleaned_beats)
-    beat_starts = []
+    total_chars = sum(max(len(t), 1) for t in scene_texts)
+    scene_audio_info = []
     acc_chars = 0
-    for b in cleaned_beats:
-        beat_starts.append(round((acc_chars / total_chars) * total_dur, 3))
-        acc_chars += max(len(b), 1)
 
-    return beat_starts, total_dur
+    for idx, (s_text, beats) in enumerate(zip(scene_texts, scene_cleaned_beats), 1):
+        s_len = max(len(s_text), 1)
+        start_sample = int((acc_chars / total_chars) * total_frames)
+        acc_chars += s_len
+        end_sample = total_frames if idx == len(scene_texts) else int((acc_chars / total_chars) * total_frames)
+
+        slice_samples = all_samples[start_sample:end_sample]
+        if len(slice_samples) < SAMPLE_RATE:
+            slice_samples.extend([0] * (SAMPLE_RATE - len(slice_samples)))
+
+        slice_wav = f"v{video_number}_voice_{idx}.wav"
+        out_bytes = bytearray()
+        for val in slice_samples:
+            out_bytes.extend(struct.pack("<h", max(-32700, min(32700, val))))
+        with wave.open(slice_wav, "wb") as wf:
+            wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SAMPLE_RATE)
+            wf.writeframes(out_bytes)
+
+        s_dur = len(slice_samples) / float(SAMPLE_RATE)
+        b_total_chars = sum(max(len(b), 1) for b in beats)
+        beat_starts = []
+        b_acc = 0
+        for b in beats:
+            beat_starts.append(round((b_acc / b_total_chars) * s_dur, 3))
+            b_acc += max(len(b), 1)
+
+        scene_audio_info.append((slice_wav, beat_starts, s_dur))
+
+    return scene_audio_info
 
 def make_sfx_samples(kind):
     sr = SAMPLE_RATE
@@ -358,7 +390,7 @@ def generate_story_script(client, history):
 
     কঠোর নিয়মাবলি:
     ১. `beats` অ্যারের ভেতরে কখনোই "বিট ১:", "বিট ২:" বা কোনো নম্বর/লেবেল লিখবে না! সরাসরি প্রাকৃতিক বাংলা বাক্য লিখবে।
-    ২. **১-টু-১ সিঙ্ক নিয়ম (সবচেয়ে জরুরি):**
+    ২. ১-টু-১ সিঙ্ক নিয়ম:
        - সিন ১ (`story_hook`) এ `beats[1]`-এ যে কথা বলবে, `pills[0]`-এ হুবহু সেই মূল কথাটা থাকবে। `beats[2]`-এ যা বলবে, `pills[1]`-এ হুবহু সেটাই থাকবে। `beats[3]`-এ সমাধানের আশ্বাস দেবে এবং `pills[2]`-এ সেই সমাধানের কথা (সবুজ রঙে) থাকবে।
        - `step_demo` সিনগুলোতে `beats[0]` = `checklist[0]`, `beats[1]` = `checklist[1]`, `beats[2]` = `checklist[2]` (সুইচ অন করা), এবং `beats[3]` = ফলাফল!
     ৩. কোনো বইয়ের ভাষা চলবে না। বন্ধুর মতো সহজ কথ্য বাংলায় গল্প বলো। প্রতিটি বিট ৯ থেকে ১৪ শব্দের মধ্যে রাখবে।
@@ -822,13 +854,16 @@ def build_thumbnail_html(data, theme):
     </body></html>"""
 
 async def run_single_video(history, video_number):
-    print(f"\n🎬 বড় ফন্ট, একটানা ভরাট ভয়েস ও নিখুঁত সিঙ্কড ভিডিও #{video_number} তৈরি হচ্ছে...")
+    print(f"\n🎬 মাত্র ১টি TTS কলে সম্পূর্ণ ভিডিও #{video_number} তৈরি হচ্ছে...")
     text_client = genai.Client(api_key=GEMINI_API_KEY)
     tts_client = genai.Client(api_key=GEMINI_API_KEY, http_options={"api_version": "v1beta"})
 
     data, used_topic_str, topic_idx = generate_story_script(text_client, history)
     scenes = data["scenes"]
     theme = COLOR_THEMES[topic_idx % len(COLOR_THEMES)]
+
+    # পুরো ভিডিওর জন্য মাত্র ১ বার TTS API কল
+    scene_audio_info = await synthesize_full_video_audio(tts_client, scenes, video_number)
 
     rec_dir = f"rec_vid_{video_number}"
     os.makedirs(rec_dir, exist_ok=True)
@@ -846,18 +881,8 @@ async def run_single_video(history, video_number):
         await c_page.screenshot(path=thumb_png)
         await c_page.close()
 
-        for s_idx, sc in enumerate(scenes, 1):
-            beats = sc.get("beats", [])
-            if not beats:
-                beats = ["দেখুন সহজ সমাধান।"]
-
+        for s_idx, (sc, (raw_scene_wav, beat_starts, total_dur)) in enumerate(zip(scenes, scene_audio_info), 1):
             layout = sc.get("layout", "story_hook")
-            style_dir = get_consistent_voice_style(layout)
-
-            raw_scene_wav = f"v{video_number}_voice_{s_idx}.wav"
-            beat_starts, total_dur = await synthesize_scene_wav(tts_client, beats, style_dir, raw_scene_wav)
-            await asyncio.sleep(5.0)
-
             if layout == "step_demo":
                 sfx_kinds = ["pop", "pop", "click", "ding"]
             elif layout == "visual_meter":
