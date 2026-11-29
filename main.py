@@ -19,11 +19,11 @@ TELEGRAM_CHAT_ID = "5582076880"
 HISTORY_FILE = "history.json"
 SAMPLE_RATE = 24000
 
-# ডার্ক-গ্লো ও হাই-কনট্রাস্ট কালার থিম
+# হাই-কনট্রাস্ট ও ক্লিন রিলস কালার থিম
 COLOR_THEMES = [
     {
         "name": "Deep Crimson & Gold",
-        "bg": "radial-gradient(circle at 50% 45%, #3b0d18 0%, #14070b 60%, #090507 100%)",
+        "bg": "radial-gradient(circle at 75% 50%, #3b0d18 0%, #14070b 60%, #090507 100%)",
         "outer_bar": "#e11d48",
         "accent": "#f43f5e",
         "hl_color": "#fde047",
@@ -32,7 +32,7 @@ COLOR_THEMES = [
     },
     {
         "name": "Midnight Teal & Neon Green",
-        "bg": "radial-gradient(circle at 50% 45%, #06373a 0%, #06181c 60%, #040b0e 100%)",
+        "bg": "radial-gradient(circle at 75% 50%, #06373a 0%, #06181c 60%, #040b0e 100%)",
         "outer_bar": "#0d9488",
         "accent": "#10b981",
         "hl_color": "#4ade80",
@@ -41,7 +41,7 @@ COLOR_THEMES = [
     },
     {
         "name": "Royal Navy & Electric Cyan",
-        "bg": "radial-gradient(circle at 50% 45%, #0c2d57 0%, #071326 60%, #040914 100%)",
+        "bg": "radial-gradient(circle at 75% 50%, #0c2d57 0%, #071326 60%, #040914 100%)",
         "outer_bar": "#2563eb",
         "accent": "#38bdf8",
         "hl_color": "#fde047",
@@ -50,7 +50,7 @@ COLOR_THEMES = [
     },
     {
         "name": "Deep Violet & Amber",
-        "bg": "radial-gradient(circle at 50% 45%, #2e1065 0%, #110726 60%, #080412 100%)",
+        "bg": "radial-gradient(circle at 75% 50%, #2e1065 0%, #110726 60%, #080412 100%)",
         "outer_bar": "#7c3aed",
         "accent": "#a855f7",
         "hl_color": "#fde047",
@@ -59,68 +59,40 @@ COLOR_THEMES = [
     }
 ]
 
-# ৫০টি বাছাই করা ভাইরাল, কৌতূহল জাগানো ও উপকারী টপিক
+# ১০০% মাস-অ্যাপিল ভাইরাল টপিক (কোনো অ্যাপ ছাড়াই + ৩টি Official Settings + AI/ডিপফেইক)
 VIRAL_REELS_TOPICS = [
-    # ১-১০
-    "ভিডিও কলে পরিচিত কারো মুখ নকল করা ডিপফেইক প্রতারণা মাত্র ১ সেকেন্ডে ধরার গোপন হ্যান্ড-ওয়েভ টেস্ট",
-    "বাংলাদেশের চাকরির বাজারে আগামী ২ বছরে কেন এআই এক্সপার্ট ছাড়া ভালো চাকরি ও প্রমোশন পাওয়া অসম্ভব হয়ে যাবে",
-    "হোটেল বা ট্রায়াল রুমে লুকানো গোপন ক্যামেরা আপনার সাধারণ ফোনের ক্যামেরা দিয়েই খুঁজে বের করার সহজ নিয়ম",
-    "এআই দিয়ে বানানো ভুয়া ফটো চেনার ৪টি সূক্ষ্ম জায়গা যা খেয়াল করলে ১ সেকেন্ডেই আসল-নকল ধরা যায়",
-    "সাধারণ স্মার্টফোনের ক্যামেরার প্রো মোডে এই ৩টি সেটিংস অন করলে দামি DSLR-এর মতো ব্যাকগ্রাউন্ড ব্লার ও ঝকঝকে ছবি উঠবে",
-    "বাংলাদেশের প্রাইভেট, ব্যাংক ও কর্পোরেট চাকরিতে এখন কেন সাধারণ ডিগ্রির চেয়ে AI জানা প্রার্থীদের বেতন দ্বিগুণ",
-    "আপনার অজান্তেই আপনার ফোনের সব কল ও মেসেজ অন্য নাম্বারে ফরোয়ার্ড হচ্ছে কি না তা *#21# কোড দিয়ে চেক ও বন্ধ করার নিয়ম",
-    "ChatGPT-তে সাধারণ মানুষের মতো প্রশ্ন না করে এই ৩টি সিক্রেট প্রম্পট ব্যবহার করলে অফিসের ২ ঘণ্টার কাজ ৫ মিনিটে শেষ হবে",
-    "ভবিষ্যতের ক্যারিয়ার কেন এআই ছাড়া কল্পনাও করা যাবে না এবং এখনই কোন ৩টি এআই স্কিল শিখলে চাকরির অভাব হবে না",
-    "বাচ্চা বা বন্ধুর হাতে ফোন দেওয়ার আগে 'App Pinning' চালু করলে কেউ আপনার গ্যালারি বা মেসেজে ঢুকতে পারবে না",
-
-    # ১১-২০
-    "কোনো থার্ড-পার্টি অ্যাপ ছাড়াই ফোনের Notification History চালু করে হোয়াটসঅ্যাপের ডিলিট করা মেসেজ পড়ার গোপন নিয়ম",
-    "Claude AI কেন ChatGPT-এর চেয়েও ভালো বাংলা লেখা, কোডিং এবং বড় পিডিএফ বিশ্লেষণ করতে পারে তার ৩টি দারুণ ব্যবহার",
-    "ফোন পানিতে পড়ে গেলে চালের বস্তায় রাখা কেন মারাত্মক ভুল এবং সাউন্ড ফ্রিকোয়েন্সি দিয়ে পানি বের করার বৈজ্ঞানিক উপায়",
-    "বাংলাদেশে বিশ্ববিদ্যালয়ের ছাত্রছাত্রীরা শুধু পাঠ্যবইয়ের পাশাপাশি কোন এআই টুলসগুলো শিখলে পাস করার আগেই চাকরি পাবে",
-    "এআই ভয়েস ক্লোনিং কল চেনার ৩টি লক্ষণ এবং পরিবারকে প্রতারণা থেকে বাঁচাতে গোপন 'ফ্যামিলি কোডওয়ার্ড' ব্যবহারের নিয়ম",
-    "২ ঘণ্টার লম্বা ইউটিউব ভিডিও বা লেকচার না দেখে Gemini AI দিয়ে মাত্র ২ মিনিটে বাংলায় পুরো সারসংক্ষেপ বের করার ট্রিকস",
-    "ফোনের ক্যামেরার Location Tags অন থাকলে আপনার তোলা প্রতিটি ছবির ভেতরে বাসার ঠিকানা সেভ থাকে, তা বন্ধ করার নিয়ম",
-    "দেশের গার্মেন্টস, মার্কেটিং ও আইটি সেক্টরে এআই অটোমেশন জানা কর্মীদের চাহিদা কেন আকাশচুম্বী হচ্ছে",
-    "ফোন চুরি হয়ে গেলে চোর যাতে কিছুতেই ফোন সুইচ অফ করতে বা সিম খুলতে না পারে তার ৩টি জরুরি লক স্ক্রিন সেটিংস",
-    "খাতার পাতায় হাতে লেখা নোটের ছবি তুলে ChatGPT বা Gemini দিয়ে ১ ক্লিকে নির্ভুল কম্পিউটারে টাইপ করা টেক্সট বানানোর নিয়ম",
-
-    # ২১-৩০
-    "ফেসবুকে ভাইরাল হওয়া কোনো ছবি আসল নাকি এআই দিয়ে বানানো তা গুগলের About this image ও Reverse Search দিয়ে ধরার নিয়ম",
-    "ফোনের ব্যাকগ্রাউন্ড থেকে রিসেন্ট অ্যাপ বারবার ক্লিয়ার করলে ব্যাটারি বাঁচে না বরং উল্টো চার্জ ও প্রসেসর নষ্ট হয়",
-    "বাংলাদেশের চাকরির বাজারে ATS-ফ্রেন্ডলি প্রফেশনাল সিভি (CV) এবং কভার লেটার AI দিয়ে মাত্র ৩ মিনিটে বানানোর নিয়ম",
-    "এয়ারপোর্ট বা শপিং মলের ফ্রি USB চার্জিং পোর্টে ফোন চার্জে দিলে কীভাবে ডেটা চুরি হয় (Juice Jacking) ও বাঁচার সেটিংস",
-    "রাস্তায় বা ফ্যানের নিচে মোবাইলে রেকর্ড করা অডিও ফ্রি Adobe Podcast AI দিয়ে দামি স্টুডিও মাইক্রোফোনের মতো পরিষ্কার করার উপায়",
-    "ফোনের ক্যামেরা দিয়ে ইংরেজি বই, ওষুধের প্যাকেট বা সাইনবোর্ড Google Lens-এর মাধ্যমে লাইভ বাংলা অনুবাদ করার নিয়ম",
-    "ডিপফেইক ভিডিওতে মানুষের চোখের পলক ও মুখের আলো খেয়াল করে কীভাবে নকল ভিডিও চিনবেন তার সহজ কৌশল",
-    "অফিসের জটিল এক্সেল ফর্মুলা, ডাটা অ্যানালাইসিস ও প্রেজেন্টেশন স্লাইড Claude এবং ChatGPT দিয়ে ১ ক্লিকে তৈরির উপায়",
-    "ফোনের ২০% থেকে ৮০% চার্জিং রুল মানলে কেন আপনার ফোনের ব্যাটারি হেলথ দ্বিগুণ সময় ভালো থাকে",
-    "বাংলাদেশে ব্যাংক, মাল্টিন্যাশনাল ও কর্পোরেট চাকরির ইন্টারভিউয়ে ১০০% প্রস্তুতি নিতে AI মক ইন্টারভিউ ব্যবহারের কৌশল",
-
-    # ৩১-৪০
-    "ফোনে কানেক্ট থাকা ওয়াইফাইয়ের ভুলে যাওয়া পাসওয়ার্ড QR কোড শেয়ার অপশন থেকে মাত্র ১০ সেকেন্ডে বের করার নিয়ম",
-    "যেসব সাধারণ চাকরি আগামী কয়েক বছরে এআই-এর কারণে হারিয়ে যাবে এবং নিজেকে বাঁচাতে এখনই যে দক্ষতাগুলো শিখতে হবে",
-    "অচেনা ওয়েবসাইটে নিজের আসল জিমেইল না দিয়ে ফ্রি Temp Mail ব্যবহার করে স্প্যাম ও হ্যাকিং থেকে বাঁচার স্মার্ট ট্রিকস",
-    "মোবাইল দিয়ে ভিডিও করার সময় হাত কাঁপা বন্ধ করে এবং ফ্রেম রেট 60fps সেট করে সিনেমার মতো স্মুথ ভিডিও বানানোর উপায়",
-    "গুগল Gemini AI সরাসরি আপনার জিমেইল, গুগল ডকস এবং ইউটিউবের সাথে যুক্ত হয়ে কীভাবে প্রতিদিনের কাজ অর্ধেক করে দেয়",
-    "ফোনের ক্লিপবোর্ডে কপি করা পাসওয়ার্ড বা বিকাশ নাম্বার থার্ড-পার্টি অ্যাপ কীভাবে পড়ে ফেলে এবং ক্লিপবোর্ড অ্যালার্ট অন করার নিয়ম",
-    "ঘরের ভেতর সাইলেন্ট থাকা ফোন হারিয়ে গেলে অন্য ফোন থেকে Google Find My Device দিয়ে ফুল ভলিউমে রিং বাজানোর ট্রিকস",
-    "কোনো কোডিং না জেনেও Claude AI দিয়ে নিজের ব্যবসা বা ক্লায়েন্টের জন্য ওয়েবসাইট ও ছোট অ্যাপ বানিয়ে ক্যারিয়ার গড়ার উপায়",
-    "১০৮ মেগাপিক্সেল ফোনের চেয়ে ১২ মেগাপিক্সেল আইফোনের ছবি কেন ভালো আসে, ক্যামেরার সেন্সর ও লেন্সের আসল রহস্য",
-    "হোয়াটসঅ্যাপ ও মেসেঞ্জারে ছবি বা ভিডিও পাঠালে ঘোলা হয়ে যাওয়া বন্ধ করে অরিজিনাল এইচডি কোয়ালিটিতে পাঠানোর ৩টি সেটিংস",
-
-    # ৪১-৫০
-    "পুরনো সাদাকালো বা ফাটা পারিবারিক ছবি ফ্রি এআই টুলস দিয়ে ১ ক্লিকে ঝকঝকে রঙিন এইচডি ছবিতে রূপান্তর করার উপায়",
-    "মোবাইল ইন্টারনেট বা ওয়াইফাই থাকা সত্ত্বেও নেট স্লো চললে ফোনের প্রাইভেট DNS ও নেটওয়ার্ক বুস্ট করার ৩টি গোপন সেটিংস",
-    "বাংলাদেশের ফ্রি-ল্যান্সাররা ChatGPT, Gemini ও Claude একসাথে কাজে লাগিয়ে কীভাবে কম সময়ে দ্বিগুণ ক্লায়েন্টের কাজ করছেন",
-    "ফোন হ্যাং বা স্লো হয়ে গেলে কোনো ছবি বা অ্যাপ ডিলিট না করে ডেভেলপার অপশনের ৩টি সেটিংস দিয়ে ফোন সুপার ফাস্ট করার উপায়",
-    "ফোনের স্ক্রিনে হঠাৎ আসা বিরক্তিকর বিজ্ঞাপন ও পপ-আপ অ্যাডস কোনো অ্যাপ ছাড়াই চিরতরে বন্ধ করার অফিসিয়াল সেটিংস",
-    "ইংরেজি দুর্বল হলেও ChatGPT-এর ভয়েস মোডকে ফ্রি ইংলিশ টিচার বানিয়ে প্রতিদিন ১০ মিনিটে ফ্লুয়েন্ট ইংরেজি শেখার উপায়",
-    "আপনার অজান্তেই ফোনের মাইক্রোফোন ও ক্যামেরা চালু রেখে কোন অ্যাপ আপনার কথা শুনছে তা বের করে বন্ধ করার ৩টি নিয়ম",
-    "আপনার জাতীয় পরিচয়পত্র (NID) দিয়ে অজান্তে কেউ সিম তুলেছে কি না তা চেক করার ও বন্ধ করার সরকারি কোড",
-    "ফোনের স্টোরেজ ফুল হয়ে গেলে একটি ছবিও ডিলিট না করে ১০ থেকে ১৫ জিবি মেমোরি খালি করার ৩টি গোপন সেটিংস",
-    "ছোট বা মাঝারি ব্যবসায় এআই টুলস কাজে লাগিয়ে কীভাবে কর্মী খরচ কমিয়ে ও কাস্টমার সার্ভিস উন্নত করে দ্বিগুণ লাভ করা যায়"
+    "সাধারণ ফোনের ক্যামেরায় DSLR এর মতো ছবি তোলার ৩টি official settings, কোনো অ্যাপ ছাড়াই",
+    "ফোনের স্ক্রিনে আসা বিরক্তিকর অ্যাডস চিরতরে বন্ধ করার ৩টি official settings, কোনো অ্যাপ ছাড়াই",
+    "মোবাইল নেট স্লো হলে সুপার ফাস্ট করার ৩টি গোপন official settings, কোনো অ্যাপ ছাড়াই",
+    "ফোন চুরি হলে চোর কিছুতেই ফোন বন্ধ করতে পারবে না, এই ৩টি official settings এখনই অন করুন",
+    "হোয়াটসঅ্যাপে ডিলিট করা মেসেজ পড়ুন কোনো থার্ড-পার্টি অ্যাপ ছাড়াই ফোনের official settings থেকে",
+    "ভিডিও কলে ডিপফেইক প্রতারণা মাত্র ১ সেকেন্ডে ধরার গোপন হ্যান্ড-ওয়েভ টেস্ট",
+    "ফোনের চার্জ দ্রুত শেষ হওয়া বন্ধ করে ব্যাটারি ব্যাকআপ দ্বিগুণ করার ৩টি official settings",
+    "হোয়াটসঅ্যাপ ও ফেসবুকে হ্যাকার আর ঢুকতেই পারবে না, ৩টি official security settings",
+    "এআই দিয়ে বানানো ভুয়া ফটো চেনার ৪টি সূক্ষ্ম জায়গা যা খেয়াল করলে ১ সেকেন্ডেই ধরা যায়",
+    "বাংলাদেশের চাকরির বাজারে আগামী ২ বছরে কেন AI জানা ছাড়া ভালো চাকরি ও প্রমোশন পাওয়া কঠিন হবে",
+    "হোটেল বা ট্রায়াল রুমে লুকানো গোপন ক্যামেরা আপনার ফোনের ক্যামেরা দিয়েই ধরার সহজ উপায়",
+    "আপনার কল অন্য কেউ শুনছে কি না *#21# কোড দিয়ে চেক করুন এবং ##002# দিয়ে চিরতরে বন্ধ করুন",
+    "ফোনের স্পিকার পরিষ্কার করে সাউন্ড দ্বিগুণ করার ৩টি গোপন সেটিংস, কোনো অ্যাপ ছাড়াই",
+    "ChatGPT-তে এই ৩টি সিক্রেট প্রম্পট ব্যবহার করলে অফিসের ২ ঘণ্টার কাজ ৫ মিনিটে শেষ হবে",
+    "ফোন হ্যাং বা স্লো হলে কোনো ছবি ডিলিট না করে সুপার ফাস্ট করার ৩টি official settings",
+    "হোয়াটসঅ্যাপ ও মেসেঞ্জারে ছবি পাঠালে ঘোলা হওয়া বন্ধ করে HD কোয়ালিটিতে পাঠানোর ৩টি সেটিংস",
+    "বাচ্চা বা বন্ধুর হাতে ফোন দেওয়ার আগে App Pinning চালু রাখলে কেউ গ্যালারিতে ঢুকতে পারবে না",
+    "ফোনে কানেক্ট থাকা ওয়াইফাইয়ের ভুলে যাওয়া পাসওয়ার্ড ১০ সেকেন্ডে দেখার official নিয়ম",
+    "এআই ভয়েস ক্লোনিং কল চেনার ৩টি লক্ষণ এবং পরিবারকে প্রতারণা থেকে বাঁচানোর ফ্যামিলি কোডওয়ার্ড",
+    "ফোনের স্টোরেজ ফুল হয়ে গেলে একটি ছবিও না মুছে ১০ জিবি খালি করার ৩টি official settings",
+    "বাংলাদেশের ব্যাংক ও কর্পোরেট চাকরির ইন্টারভিউয়ে ১০০% প্রস্তুতির জন্য AI ব্যবহারের কৌশল",
+    "ফোনের ক্যামেরার Location Tags বন্ধ না করলে আপনার ছবির সাথে বাসার ঠিকানা চলে যাচ্ছে",
+    "ফোন পানিতে পড়লে চালের বস্তায় রাখা কেন ভুল এবং পানি বের করার সঠিক বৈজ্ঞানিক উপায়",
+    "Claude AI দিয়ে অফিসের জটিল এক্সেল, ইমেইল ও বড় পিডিএফ ২ মিনিটে সমাধানের নিয়ম",
+    "আপনার অজান্তেই ফোনের মাইক্রোফোন চালু রেখে কোন অ্যাপ কথা শুনছে তা ধরে বন্ধ করার নিয়ম"
 ]
+
+DEFAULT_FALLBACK_SVG = """<svg viewBox="0 0 200 200" width="210" height="210" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#38bdf8" stroke-width="6" stroke-dasharray="14 10"/>
+  <circle cx="100" cy="100" r="56" fill="rgba(56,189,248,0.18)" stroke="#fde047" stroke-width="5"/>
+  <path d="M108 58 L78 106 H102 L92 142 L126 94 H102 Z" fill="#fde047"/>
+</svg>"""
 
 def load_history():
     if os.path.exists(HISTORY_FILE):
@@ -154,6 +126,11 @@ def extract_json_safely(raw_text):
     if start != -1 and end != -1:
         clean = clean[start:end+1]
     return json.loads(clean)
+
+def sanitize_svg(svg_str):
+    if not svg_str or "<svg" not in svg_str.lower() or "</svg>" not in svg_str.lower():
+        return DEFAULT_FALLBACK_SVG
+    return svg_str.strip()
 
 def generate_with_retry(client, prompt, config, retries_per_round=3):
     models = get_available_flash_models(client)
@@ -357,7 +334,7 @@ def build_subtitle_js_and_html(narration, dur):
     """
     return sub_html, sub_js
 
-# ================= DYNAMIC LENGTH & CLEAR INFO REELS GENERATOR =================
+# ================= CUSTOM SVG + SCREEN-RECORDING REELS GENERATOR =================
 def generate_reels_content(history):
     client = genai.Client(api_key=GEMINI_API_KEY)
     used_indices = history.get("used_video_indices", [])
@@ -377,24 +354,25 @@ def generate_reels_content(history):
     আজকের ভাইরাল স্ক্রিন-রেকর্ডিং রিলস ভিডিওর বিষয়: "{topic}"।
     আগের পোস্ট: [{past_str}]
 
-    তোমার কাজ হলো: দর্শক যেন কোনো অস্পষ্টতা ছাড়া পুরো বিষয়টি একদম **ক্লিয়ার ও বিস্তারিতভাবে** বুঝতে পারে, সেজন্য টপিকের গভীরতা অনুযায়ী **৭ থেকে ৯টি দৃশ্যের (7 to 9 scenes)** একটি পূর্ণাঙ্গ স্ক্রিন-রেকর্ড ভিডিও স্ক্রিপ্ট তৈরি করা (সময় ৫০ থেকে ৮৫ সেকেন্ড হতে পারে, অল্প কথায় তাড়াহুড়ো করে শেষ করবে না)।
+    তোমার কাজ হলো: দর্শক যেন কোনো অস্পষ্টতা ছাড়া পুরো বিষয়টি একদম ক্লিয়ারভাবে বুঝতে পারে, সেজন্য টপিক অনুযায়ী **৭ থেকে ৯টি দৃশ্যের (7 to 9 scenes)** একটি পূর্ণাঙ্গ স্ক্রিন-রেকর্ড ভিডিও স্ক্রিপ্ট এবং টপিক অনুযায়ী **কাস্টম নিওন ভেক্টর SVG গ্রাফিক্স** তৈরি করা।
 
     কঠোর নিয়মাবলি:
-    ১. প্রতিটি দৃশ্যের `narration` হবে একদম স্পষ্ট, প্র্যাকটিক্যাল ও সহজবোধ্য বাংলায় (**২০ থেকে ২৮ শব্দের মধ্যে**), যাতে দর্শক ঠিক কোন অপশনে গিয়ে কী চাপতে হবে বা কোন প্রম্পট লিখতে হবে তা পরিষ্কার বুঝতে পারে।
-    ২. "এটা কি শুধুই... নাকি...?" বা এম-ড্যাশ (—) ব্যবহার করবে না।
-    ৩. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ, আ/য়, টা/কা, ইন/কা/ম, চা/ক/রি)। থাম্বনেইল বা সিনে '/' দেবে না।
-    ৪. টপিক অনুযায়ী দৃশ্যগুলোতে `android_settings`, `camera_pro`, `ai_chat_app` UI ব্যবহার করবে এবং শেষ দৃশ্যটি অবশ্যই `outro_screen` হবে।
+    ১. `thumb_svg` ফিল্ডে সাধারণ ইমোজি নয়, বরং টপিকের সাথে মানানসই একটি সুন্দর, আধুনিক, উজ্জ্বল ভেক্টর `<svg viewBox="0 0 200 200" width="220" height="220" xmlns="http://www.w3.org/2000/svg">...</svg>` কোড দেবে (যেমন নেট স্লো হলে স্পিডোমিটার, ব্যাটারি হলে গ্লোয়িং ব্যাটারি, ক্যামেরা হলে লেন্স, চুরি হলে তালা ও শিল্ড)।
+    ২. প্রতিটি দৃশ্যের `narration` হবে একদম স্পষ্ট, প্র্যাকটিক্যাল ও সহজবোধ্য বাংলায় (**২০ থেকে ২৮ শব্দের মধ্যে**)।
+    ৩. "এটা কি শুধুই... নাকি...?" বা এম-ড্যাশ (—) ব্যবহার করবে না।
+    ৪. শুধুমাত্র `fb_caption` এ সংবেদনশীল শব্দে '/' ব্যবহার করবে (যেমন: প্র/তা/র/ণা, বি/কা/শ, ন/গ/দ, হ্যা/ক, ক্লো/ন, ফাঁ/দ, আ/য়, টা/কা, ইন/কা/ম, চা/ক/রি)। থাম্বনেইল বা সিনে '/' দেবে না।
+    ৫. টপিক অনুযায়ী দৃশ্যগুলোতে `android_settings`, `camera_pro`, `ai_chat_app` UI ব্যবহার করবে এবং শেষ দৃশ্যটি অবশ্যই `outro_screen` হবে।
 
     JSON ফরম্যাট (টপিক অনুযায়ী ৭ থেকে ৯টি সিন দাও):
     {{
       "topic_title": "শিরোনাম",
-      "thumb_top_tag": "গোপন ট্রিকস / ডিপফেইক সতর্কতা / AI ক্যারিয়ার",
-      "thumb_line_1": "প্রথম লাইন (২ শব্দ, বড় লেখা)",
-      "thumb_line_2": "দ্বিতীয় লাইন (২ শব্দ, হাইলাইট লেখা)",
-      "thumb_sub_pill": "৩টি সহজ উপায় / বিস্তারিত দেখুন",
+      "thumb_top_tag": "৩টি official settings / কোনো অ্যাপ ছাড়াই",
+      "thumb_line_1": "প্রথম লাইন (২ শব্দ, সাদা বড় লেখা)",
+      "thumb_line_2": "দ্বিতীয় লাইন (২ শব্দ, হলুদ/সবুজ বড় লেখা)",
+      "thumb_sub_pill": "কোনো অ্যাপ ছাড়াই / এখনই অন করুন",
       "thumb_bad_text": "আগে: স্লো / সাধারণ",
       "thumb_good_text": "এখন: ১০০% প্রো",
-      "thumb_icon": "📸 বা 🤖 বা 💼 বা 🛡️",
+      "thumb_svg": "<svg viewBox='0 0 200 200' width='220' height='220' xmlns='http://www.w3.org/2000/svg'>...</svg>",
       "fb_caption": "ফেসবুক রিলসের বিস্তারিত ক্যাপশন (হুক + 1️⃣, 2️⃣, 3️⃣ পরিষ্কার ধাপ + কমেন্ট প্রশ্ন + হ্যাশট্যাগ)।",
       "scenes": [
         {{
@@ -402,10 +380,10 @@ def generate_reels_content(history):
           "step_header": "দৃশ্যের শর্ট হেডার (৩-৪ শব্দ)",
           "app_title": "Settings / Camera Pro / ChatGPT",
           "menu_items": [
-            {{"icon": "⚙️", "title": "অপশন ১", "sub": "সংক্ষিপ্ত তথ্য", "has_toggle": false}},
-            {{"icon": "🔒", "title": "অপশন ২", "sub": "সংক্ষিপ্ত তথ্য", "has_toggle": false}},
-            {{"icon": "⚡", "title": "টার্গেট অপশন", "sub": "এখানে ক্লিক করুন", "has_toggle": true}},
-            {{"icon": "📱", "title": "অপশন ৪", "sub": "সংক্ষিপ্ত তথ্য", "has_toggle": false}}
+            {{"title": "অপশন ১", "sub": "সংক্ষিপ্ত তথ্য", "has_toggle": false}},
+            {{"title": "অপশন ২", "sub": "সংক্ষিপ্ত তথ্য", "has_toggle": false}},
+            {{"title": "টার্গেট অপশন", "sub": "এখানে ক্লিক করুন", "has_toggle": true}},
+            {{"title": "অপশন ৪", "sub": "সংক্ষিপ্ত তথ্য", "has_toggle": false}}
           ],
           "target_index": 2,
           "cam_iso": "ISO 100",
@@ -424,7 +402,7 @@ def generate_reels_content(history):
     return data, next_idx
 
 # ================= REALISTIC SCREEN RECORDING HTML RENDERER =================
-def build_screen_record_scene_html(scene, dur, theme):
+def build_screen_record_scene_html(scene, dur, theme, thumb_svg):
     ui_type = scene.get("ui_type", "android_settings")
     narration = scene.get("narration", "")
     sub_html, sub_js = build_subtitle_js_and_html(narration, dur)
@@ -434,7 +412,7 @@ def build_screen_record_scene_html(scene, dur, theme):
     <div style="display:flex; justify-content:space-between; align-items:center; padding:18px 34px 10px 34px; font-size:24px; font-weight:700; color:#e2e8f0;">
         <span>10:45</span>
         <div style="width:140px; height:28px; background:#000; border-radius:20px;"></div>
-        <span>5G 📶 86% 🔋</span>
+        <span>5G • 86%</span>
     </div>
     """
 
@@ -443,7 +421,7 @@ def build_screen_record_scene_html(scene, dur, theme):
         phone_inner = f"""
         <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; background:#050505; position:relative; overflow:hidden;">
             <div style="padding:18px 28px; display:flex; justify-content:space-between; font-size:26px; font-weight:700; color:#fde047; background:rgba(0,0,0,0.6);">
-                <span>PRO MODE</span><span>RAW • 4K 60fps</span><span>⚡ AUTO</span>
+                <span>PRO MODE</span><span>RAW • 4K 60fps</span><span>AUTO</span>
             </div>
             <div style="flex:1; position:relative; background:radial-gradient(circle at 50% 45%, #1e293b 0%, #090d16 80%); display:flex; align-items:center; justify-content:center;">
                 <div style="position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:1fr 1fr 1fr; pointer-events:none;">
@@ -451,7 +429,9 @@ def build_screen_record_scene_html(scene, dur, theme):
                     <div style="border:1px solid rgba(255,255,255,0.18);"></div><div style="border:1px solid rgba(255,255,255,0.18);"></div><div style="border:1px solid rgba(255,255,255,0.18);"></div>
                     <div style="border:1px solid rgba(255,255,255,0.18);"></div><div style="border:1px solid rgba(255,255,255,0.18);"></div><div style="border:1px solid rgba(255,255,255,0.18);"></div>
                 </div>
-                <div style="width:160px; height:160px; border:3px solid #fde047; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:74px; animation:focusPulse 1.5s infinite;">📸</div>
+                <div style="width:170px; height:170px; border:3px solid #fde047; border-radius:20px; display:flex; align-items:center; justify-content:center; animation:focusPulse 1.5s infinite;">
+                    <svg viewBox="0 0 100 100" width="90" height="90"><circle cx="50" cy="50" r="36" fill="none" stroke="#fde047" stroke-width="5"/><circle cx="50" cy="50" r="16" fill="#38bdf8"/></svg>
+                </div>
             </div>
             <div style="padding:24px 26px; background:#0f172a; border-top:2px solid rgba(255,255,255,0.15); display:flex; flex-direction:column; gap:18px;">
                 <div style="display:flex; justify-content:space-around; text-align:center;">
@@ -481,7 +461,7 @@ def build_screen_record_scene_html(scene, dur, theme):
         phone_inner = f"""
         <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; background:#0d1117; padding:20px 26px;">
             <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid rgba(255,255,255,0.12); padding-bottom:16px;">
-                <span style="font-size:34px; font-weight:700; color:{theme['hl_color']};">🤖 {scene.get('app_title', 'AI Assistant').replace('/', '')}</span>
+                <span style="font-size:34px; font-weight:700; color:{theme['hl_color']};">{scene.get('app_title', 'AI Assistant').replace('/', '')}</span>
                 <span style="font-size:24px; background:#10b981; color:#000; padding:4px 14px; border-radius:12px; font-weight:700;">PRO</span>
             </div>
             <div style="flex:1; display:flex; flex-direction:column; gap:24px; padding-top:26px;">
@@ -489,7 +469,7 @@ def build_screen_record_scene_html(scene, dur, theme):
                     {scene.get('ai_prompt', 'আমার কাজটি সহজ করে দাও').replace('/', '')}
                 </div>
                 <div class="chat-ai" style="align-self:flex-start; background:#1e293b; border:2px solid {theme['accent']}; color:#f8fafc; padding:24px 26px; border-radius:24px 24px 24px 4px; font-size:30px; font-weight:600; max-width:92%; line-height:1.4;">
-                    ✨ {scene.get('ai_reply', 'মাত্র কয়েক সেকেন্ডেই আপনার রিপোর্ট ও উত্তর তৈরি হয়ে গেছে!').replace('/', '')}
+                    {scene.get('ai_reply', 'মাত্র কয়েক সেকেন্ডেই আপনার রিপোর্ট ও উত্তর তৈরি হয়ে গেছে!').replace('/', '')}
                 </div>
             </div>
             <div style="background:#161b22; border:2px solid rgba(255,255,255,0.2); border-radius:30px; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; font-size:26px; color:#94a3b8;">
@@ -502,20 +482,20 @@ def build_screen_record_scene_html(scene, dur, theme):
     elif ui_type == "outro_screen":
         phone_inner = f"""
         <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:40px; gap:30px; background:#0b1120;">
-            <div style="font-size:115px;">💬</div>
+            <div style="animation:focusPulse 1.8s infinite;">{thumb_svg}</div>
             <div style="font-size:46px; font-weight:700; color:{theme['hl_color']}; line-height:1.25;">তথ্যটি আপনার কাজে লেগেছে কি?</div>
             <div style="background:{theme['sub_pill_bg']}; border:3px solid #fff; padding:20px 44px; border-radius:40px; font-size:34px; font-weight:700;">
-                🔗 কমেন্ট ও শেয়ার করুন
+                কমেন্ট ও শেয়ার করুন
             </div>
         </div>
         """
 
     else:
         items = scene.get("menu_items", [
-            {"icon": "⚙️", "title": "General Settings", "sub": "System options", "has_toggle": False},
-            {"icon": "🔒", "title": "Privacy & Security", "sub": "Permissions", "has_toggle": False},
-            {"icon": "⚡", "title": "Pro Feature", "sub": "Tap to enable", "has_toggle": True},
-            {"icon": "📱", "title": "About Phone", "sub": "Device info", "has_toggle": False}
+            {"title": "General Settings", "sub": "System options", "has_toggle": False},
+            {"title": "Privacy & Security", "sub": "Permissions", "has_toggle": False},
+            {"title": "Pro Feature", "sub": "Tap to enable", "has_toggle": True},
+            {"title": "About Phone", "sub": "Device info", "has_toggle": False}
         ])
         t_idx = min(scene.get("target_index", 2), len(items) - 1)
         rows_html = ""
@@ -528,12 +508,13 @@ def build_screen_record_scene_html(scene, dur, theme):
             else:
                 toggle_html = '<span style="font-size:32px; color:#64748b;">›</span>'
 
+            dot_color = theme['hl_color'] if is_target else theme['accent']
             finger_html = '<div class="finger-tap"></div>' if is_target else ''
             rows_html += f"""
             <div class="set-row {row_cls}" style="position:relative;">
                 <div style="display:flex; align-items:center; gap:20px;">
-                    <div style="width:62px; height:62px; border-radius:16px; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size:34px; flex-shrink:0;">
-                        {it.get('icon', '⚙️')}
+                    <div style="width:54px; height:54px; border-radius:16px; background:rgba(255,255,255,0.08); border:2px solid {dot_color}; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <div style="width:18px; height:18px; border-radius:50%; background:{dot_color};"></div>
                     </div>
                     <div>
                         <div style="font-size:32px; font-weight:700; color:#f8fafc;">{it.get('title', '').replace('/', '')}</div>
@@ -551,8 +532,8 @@ def build_screen_record_scene_html(scene, dur, theme):
                 <span style="font-size:34px; color:#94a3b8;">←</span>
                 <span style="font-size:38px; font-weight:700; color:#ffffff;">{scene.get('app_title', 'Settings').replace('/', '')}</span>
             </div>
-            <div style="background:#1e293b; border-radius:20px; padding:14px 22px; font-size:25px; color:#94a3b8; display:flex; align-items:center; gap:12px;">
-                <span>🔍</span> <span>Search settings...</span>
+            <div style="background:#1e293b; border-radius:20px; padding:14px 22px; font-size:25px; color:#94a3b8;">
+                Search settings...
             </div>
             <div style="display:flex; flex-direction:column; gap:16px; margin-top:6px;">
                 {rows_html}
@@ -597,7 +578,7 @@ def build_screen_record_scene_html(scene, dur, theme):
         }}
         @keyframes focusPulse {{
             0%, 100% {{ transform: scale(1); }}
-            50% {{ transform: scale(1.08); }}
+            50% {{ transform: scale(1.06); }}
         }}
         @keyframes chatPop {{
             0% {{ opacity: 0; transform: translateY(25px); }}
@@ -676,7 +657,7 @@ def build_screen_record_scene_html(scene, dur, theme):
         .sub-pop {{ animation: subPop 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }}
     </style></head>
     <body>
-        <div class="top-step-badge">📱 {scene.get('step_header', 'লাইভ ডেমো').replace('/', '')}</div>
+        <div class="top-step-badge">{scene.get('step_header', 'লাইভ ডেমো').replace('/', '')}</div>
         <div class="phone-device">
             {status_bar}
             {phone_inner}
@@ -685,102 +666,82 @@ def build_screen_record_scene_html(scene, dur, theme):
         {sub_js}
     </body></html>"""
 
-# ================= 5 DISTINCT THUMBNAIL STYLES (NO REPETITION) =================
-def build_viral_reels_thumbnail_html(data, theme, style_idx):
-    style = style_idx % 5
-    top_tag = data.get("thumb_top_tag", "গোপন ট্রিকস").replace("/", "")
+# ================= CLEAN CUSTOM-SVG THUMBNAILS (NO CLUTTER TEXT ON BARS) =================
+def build_viral_reels_thumbnail_html(data, theme, style_idx, thumb_svg):
+    style = style_idx % 4
+    top_tag = data.get("thumb_top_tag", "৩টি official settings").replace("/", "")
     l1 = data.get("thumb_line_1", "এখনই দেখুন").replace("/", "")
     l2 = data.get("thumb_line_2", "গুরুত্বপূর্ণ টিপস!").replace("/", "")
-    sub_pill = data.get("thumb_sub_pill", "বিস্তারিত দেখুন").replace("/", "")
-    icon = data.get("thumb_icon", "📱")
-    bad_t = data.get("thumb_bad_text", "আগে: সাধারণ").replace("/", "")
-    good_t = data.get("thumb_good_text", "এখন: ১০০% প্রো").replace("/", "")
+    sub_pill = data.get("thumb_sub_pill", "কোনো অ্যাপ ছাড়াই").replace("/", "")
+    bad_t = data.get("thumb_bad_text", "আগে: স্লো").replace("/", "")
+    good_t = data.get("thumb_good_text", "এখন: সুপার ফাস্ট").replace("/", "")
     sub_pill_bg = theme.get("sub_pill_bg", "#16a34a")
 
+    # স্টাইল ০: Astafar ক্লিন স্প্লিট স্টাইল (উপরে-নিচে ক্লিন সলিড বার, মাঝখানে বাম-টেক্সট + ডান-SVG)
     if style == 0:
         return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
-        <style>@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap'); *{{box-sizing:border-box;margin:0;padding:0;}} body{{width:1080px;height:1920px;background:{theme['outer_bar']};font-family:'Hind Siliguri',sans-serif;color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;}}</style></head>
+        <style>@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap'); *{{box-sizing:border-box;margin:0;padding:0;}} body{{width:1080px;height:1920px;background:{theme['outer_bar']};font-family:'Hind Siliguri',sans-serif;color:#fff;display:flex;flex-direction:column;justify-content:center;overflow:hidden;}}</style></head>
         <body>
-            <div style="height:420px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:35px;font-size:40px;font-weight:700;">⚡ TECH & AI SMART GUIDE</div>
-            <div style="height:1080px;background:{theme['bg']};padding:55px 48px;border-top:6px solid rgba(255,255,255,0.25);border-bottom:6px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:space-between;gap:28px;">
+            <div style="height:660px;background:{theme['bg']};padding:55px 52px;display:flex;align-items:center;justify-content:space-between;gap:30px;box-shadow:0 0 80px rgba(0,0,0,0.6);">
                 <div style="flex:1.25;display:flex;flex-direction:column;align-items:flex-start;gap:22px;">
-                    <div style="background:{theme['outer_bar']};padding:10px 28px;border-radius:12px;font-size:32px;font-weight:700;">⚡ {top_tag}</div>
-                    <div style="font-size:78px;font-weight:700;line-height:1.15;"><div>{l1}</div><div style="color:{theme['hl_color']};">{l2}</div></div>
-                    <div style="background:{sub_pill_bg};padding:12px 30px;border-radius:14px;font-size:32px;font-weight:700;">✓ {sub_pill}</div>
+                    <div style="background:{theme['outer_bar']};padding:10px 26px;border-radius:12px;font-size:32px;font-weight:700;">{top_tag}</div>
+                    <div style="font-size:80px;font-weight:700;line-height:1.12;"><div>{l1}</div><div style="color:{theme['hl_color']};">{l2}</div></div>
+                    <div style="background:{sub_pill_bg};padding:12px 28px;border-radius:14px;font-size:32px;font-weight:700;">✓ {sub_pill}</div>
                 </div>
-                <div style="flex:0.85;height:620px;background:#0f172a;border:6px solid {theme['accent']};border-radius:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;">
-                    <div style="font-size:115px;">{icon}</div>
-                    <div style="background:{theme['outer_bar']};padding:12px 32px;border-radius:30px;font-size:30px;font-weight:700;">LIVE DEMO</div>
+                <div style="flex:0.8;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 35px {theme['glow']});">
+                    {thumb_svg}
                 </div>
             </div>
-            <div style="height:420px;display:flex;align-items:flex-start;justify-content:center;padding-top:35px;font-size:38px;font-weight:700;">👆 শেষ পর্যন্ত দেখুন • শেয়ার করুন</div>
         </body></html>"""
 
+    # স্টাইল ১: Center Neon SVG Spotlight
     elif style == 1:
         return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
-        <style>@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap'); *{{box-sizing:border-box;margin:0;padding:0;}} body{{width:1080px;height:1920px;background:{theme['bg']};font-family:'Hind Siliguri',sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:55px;padding:80px;text-align:center;overflow:hidden;}}</style></head>
+        <style>@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap'); *{{box-sizing:border-box;margin:0;padding:0;}} body{{width:1080px;height:1920px;background:{theme['bg']};font-family:'Hind Siliguri',sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:50px;padding:80px;text-align:center;overflow:hidden;}}</style></head>
         <body>
-            <div style="background:{theme['outer_bar']};border:4px solid #fff;padding:16px 48px;border-radius:60px;font-size:40px;font-weight:700;box-shadow:0 15px 40px rgba(0,0,0,0.6);">🔥 {top_tag}</div>
-            <div style="width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,0.08);border:7px solid {theme['hl_color']};display:flex;align-items:center;justify-content:center;font-size:135px;box-shadow:0 0 80px {theme['glow']};">{icon}</div>
+            <div style="background:{theme['outer_bar']};padding:14px 44px;border-radius:50px;font-size:38px;font-weight:700;">{top_tag}</div>
+            <div style="transform:scale(1.3);filter:drop-shadow(0 0 45px {theme['glow']});">{thumb_svg}</div>
             <div style="font-size:102px;font-weight:700;line-height:1.14;text-shadow:0 10px 30px rgba(0,0,0,0.9);">
                 <div>{l1}</div>
                 <div style="color:{theme['hl_color']};">{l2}</div>
             </div>
-            <div style="background:{sub_pill_bg};border:3px solid #fff;padding:20px 56px;border-radius:50px;font-size:42px;font-weight:700;">👉 {sub_pill}</div>
+            <div style="background:{sub_pill_bg};padding:18px 52px;border-radius:50px;font-size:40px;font-weight:700;">✓ {sub_pill}</div>
         </body></html>"""
 
+    # স্টাইল ২: Light Clean Editorial (সাদা/ক্রিম ব্যাকগ্রাউন্ডে গাঢ় কালো ও লাল টেক্সট + SVG)
     elif style == 2:
         return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
-        <style>@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap'); *{{box-sizing:border-box;margin:0;padding:0;}} body{{width:1080px;height:1920px;background:radial-gradient(circle at 50% 40%, #ffffff 0%, #f1f5f9 65%, #e2e8f0 100%);font-family:'Hind Siliguri',sans-serif;color:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;padding:90px 70px;text-align:center;overflow:hidden;}}</style></head>
+        <style>@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap'); *{{box-sizing:border-box;margin:0;padding:0;}} body{{width:1080px;height:1920px;background:#f8fafc;font-family:'Hind Siliguri',sans-serif;color:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;padding:90px 70px;text-align:center;overflow:hidden;}}</style></head>
         <body>
-            <div style="background:#0f172a;color:#fde047;padding:14px 44px;border-radius:16px;font-size:38px;font-weight:700;">⚡ {top_tag}</div>
-            <div style="font-size:104px;font-weight:700;line-height:1.15;">
+            <div style="background:#0f172a;color:#fde047;padding:14px 42px;border-radius:14px;font-size:36px;font-weight:700;">{top_tag}</div>
+            <div style="font-size:104px;font-weight:700;line-height:1.14;">
                 <div style="color:#0f172a;">{l1}</div>
                 <div style="color:#dc2626;">{l2}</div>
             </div>
-            <div style="width:720px;height:6px;background:#dc2626;border-radius:6px;"></div>
-            <div style="width:240px;height:240px;border-radius:46px;background:#0f172a;display:flex;align-items:center;justify-content:center;font-size:125px;box-shadow:0 25px 60px rgba(15,23,42,0.35);">{icon}</div>
-            <div style="background:#16a34a;color:#fff;padding:18px 52px;border-radius:50px;font-size:40px;font-weight:700;">✓ {sub_pill}</div>
+            <div style="width:280px;height:280px;border-radius:48px;background:#0f172a;display:flex;align-items:center;justify-content:center;box-shadow:0 25px 60px rgba(15,23,42,0.3);">{thumb_svg}</div>
+            <div style="background:#16a34a;color:#fff;padding:18px 50px;border-radius:50px;font-size:40px;font-weight:700;">✓ {sub_pill}</div>
         </body></html>"""
 
-    elif style == 3:
-        return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
-        <style>@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap'); *{{box-sizing:border-box;margin:0;padding:0;}} body{{width:1080px;height:1920px;background:{theme['bg']};font-family:'Hind Siliguri',sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:160px 60px 140px 60px;text-align:center;overflow:hidden;}}</style></head>
-        <body>
-            <div style="display:flex;flex-direction:column;align-items:center;gap:24px;">
-                <div style="background:{theme['outer_bar']};padding:12px 38px;border-radius:14px;font-size:36px;font-weight:700;">📌 {top_tag}</div>
-                <div style="font-size:94px;font-weight:700;line-height:1.14;"><div>{l1}</div><div style="color:{theme['hl_color']};">{l2}</div></div>
-            </div>
-            <div style="width:720px;height:780px;background:#0f172a;border:12px solid {theme['accent']};border-radius:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;box-shadow:0 35px 90px rgba(0,0,0,0.85),0 0 65px {theme['glow']};">
-                <div style="font-size:150px;">{icon}</div>
-                <div style="background:{sub_pill_bg};border:3px solid #fff;padding:18px 46px;border-radius:40px;font-size:38px;font-weight:700;">{sub_pill}</div>
-            </div>
-        </body></html>"""
-
+    # স্টাইল ৩: VS Comparison + SVG
     else:
         return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
-        <style>@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap'); *{{box-sizing:border-box;margin:0;padding:0;}} body{{width:1080px;height:1920px;background:#090d16;font-family:'Hind Siliguri',sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px;padding:80px 55px;text-align:center;overflow:hidden;}}</style></head>
+        <style>@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600;700&display=swap'); *{{box-sizing:border-box;margin:0;padding:0;}} body{{width:1080px;height:1920px;background:#090d16;font-family:'Hind Siliguri',sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;padding:80px 55px;text-align:center;overflow:hidden;}}</style></head>
         <body>
-            <div style="background:{theme['outer_bar']};padding:12px 40px;border-radius:50px;font-size:36px;font-weight:700;">⚡ {top_tag}</div>
-            <div style="font-size:92px;font-weight:700;line-height:1.15;"><div>{l1}</div><div style="color:{theme['hl_color']};">{l2}</div></div>
-            <div style="display:flex;width:100%;gap:26px;margin-top:10px;">
-                <div style="flex:1;background:rgba(225,29,72,0.28);border:5px solid #fb7185;border-radius:36px;padding:55px 24px;display:flex;flex-direction:column;align-items:center;gap:20px;">
-                    <div style="font-size:80px;">❌</div>
-                    <div style="font-size:44px;font-weight:700;color:#fecdd3;">{bad_t}</div>
-                </div>
-                <div style="flex:1;background:rgba(16,185,129,0.28);border:5px solid #34d399;border-radius:36px;padding:55px 24px;display:flex;flex-direction:column;align-items:center;gap:20px;">
-                    <div style="font-size:80px;">✅</div>
-                    <div style="font-size:44px;font-weight:700;color:#fde047;">{good_t}</div>
-                </div>
+            <div style="background:{theme['outer_bar']};padding:12px 40px;border-radius:50px;font-size:36px;font-weight:700;">{top_tag}</div>
+            <div style="font-size:94px;font-weight:700;line-height:1.15;"><div>{l1}</div><div style="color:{theme['hl_color']};">{l2}</div></div>
+            <div style="display:flex;width:100%;gap:26px;">
+                <div style="flex:1;background:rgba(225,29,72,0.28);border:5px solid #fb7185;border-radius:34px;padding:48px 24px;font-size:44px;font-weight:700;color:#fecdd3;">✕ {bad_t}</div>
+                <div style="flex:1;background:rgba(16,185,129,0.28);border:5px solid #34d399;border-radius:34px;padding:48px 24px;font-size:44px;font-weight:700;color:#fde047;">✓ {good_t}</div>
             </div>
-            <div style="background:{sub_pill_bg};padding:18px 50px;border-radius:40px;font-size:38px;font-weight:700;">👉 {sub_pill}</div>
+            <div style="background:{sub_pill_bg};padding:18px 50px;border-radius:40px;font-size:38px;font-weight:700;">✓ {sub_pill}</div>
         </body></html>"""
 
 async def run_single_reel(history, reel_number):
-    print(f"\n🎬 স্ক্রিন-রেকর্ডিং রিলস #{reel_number} তৈরি হচ্ছে...")
+    print(f"\n🎬 কাস্টম SVG স্ক্রিন-রেকর্ডিং রিলস #{reel_number} তৈরি হচ্ছে...")
     data, used_idx = generate_reels_content(history)
     scenes = data["scenes"]
     theme = COLOR_THEMES[used_idx % len(COLOR_THEMES)]
+    thumb_svg = sanitize_svg(data.get("thumb_svg", ""))
 
     client = genai.Client(api_key=GEMINI_API_KEY, http_options={"api_version": "v1alpha"})
     live_model = await discover_live_audio_model(client)
@@ -803,7 +764,7 @@ async def run_single_reel(history, reel_number):
         thumb_png = f"viral_thumb_{reel_number}.png"
         c_page = await browser.new_page(viewport={"width": 1080, "height": 1920})
         with open(thumb_html, "w", encoding="utf-8") as f:
-            f.write(build_viral_reels_thumbnail_html(data, theme, used_idx))
+            f.write(build_viral_reels_thumbnail_html(data, theme, used_idx, thumb_svg))
         await c_page.goto(f"file://{os.path.abspath(thumb_html)}", wait_until="networkidle")
         await c_page.screenshot(path=thumb_png)
         await c_page.close()
@@ -812,7 +773,7 @@ async def run_single_reel(history, reel_number):
             dur = get_wav_duration(voice_files[idx - 1])
             html_f = f"r{reel_number}_scene_{idx}.html"
             with open(html_f, "w", encoding="utf-8") as f:
-                f.write(build_screen_record_scene_html(sc, dur, theme))
+                f.write(build_screen_record_scene_html(sc, dur, theme, thumb_svg))
 
             ctx = await browser.new_context(
                 viewport={"width": 1080, "height": 1920},
@@ -846,7 +807,7 @@ async def run_single_reel(history, reel_number):
     subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", seg_txt, "-c", "copy", final_mp4], check=True)
 
     requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendVideo", data={"chat_id": TELEGRAM_CHAT_ID}, files={"video": open(final_mp4, "rb")})
-    requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto", data={"chat_id": TELEGRAM_CHAT_ID, "caption": f"🖼️ [রিলস #{reel_number} ইউনিক থাম্বনেইল -> Edit cover থেকে বসান]"}, files={"photo": open(thumb_png, "rb")})
+    requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendPhoto", data={"chat_id": TELEGRAM_CHAT_ID, "caption": f"🖼️ [রিলস #{reel_number} কাস্টম SVG থাম্বনেইল -> Edit cover থেকে বসান]"}, files={"photo": open(thumb_png, "rb")})
     requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", data={"chat_id": TELEGRAM_CHAT_ID, "text": f"📌 [রিলস #{reel_number} ক্যাপশন]\n\n{data['fb_caption']}"})
 
     history["used_topics"].append(data["topic_title"])
@@ -863,7 +824,7 @@ async def main():
     await asyncio.sleep(5)
     await run_single_reel(history, 2)
 
-    print("🎉 আজকের ২টি স্ক্রিন-রেকর্ডিং রিলস ভিডিওই সফলভাবে সম্পন্ন হয়েছে!")
+    print("🎉 আজকের ২টি কাস্টম SVG রিলস ভিডিওই সফলভাবে সম্পন্ন হয়েছে!")
 
 if __name__ == "__main__":
     asyncio.run(main())
