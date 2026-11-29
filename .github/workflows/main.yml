@@ -1,8 +1,8 @@
-name: Daily 2 Morning Tech Reels
+name: Daily 2 Morning Tech Videos
 
 on:
   schedule:
-    # বাংলাদেশ সময় প্রতিদিন সকাল ৮:০০ টায় (UTC 2:00 AM) রান হয়ে ২টি রিলস তৈরি করবে
+    # বাংলাদেশ সময় প্রতিদিন সকাল ৮:০০ টায় (UTC 2:00 AM) রান হয়ে ২টি ভিডিও তৈরি করবে
     - cron: '0 2 * * *'
   workflow_dispatch:
 
@@ -29,10 +29,10 @@ jobs:
 
       - name: Install Python Dependencies
         run: |
-          pip install google-genai requests playwright
+          pip install --upgrade google-genai requests playwright
           playwright install --with-deps chromium
 
-      - name: Run 2 Reels Generator Script
+      - name: Run 2 Videos Generator Script
         run: python main.py
 
       - name: Save Topic History
@@ -40,5 +40,5 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add history.json
-          git diff --staged --quiet || git commit -m "Update reels history"
+          git diff --staged --quiet || git commit -m "Update video history"
           git push
