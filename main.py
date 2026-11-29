@@ -1,10 +1,10 @@
 import os
 import re
-import sys
 import time
 import json
 import wave
 import math
+import base64
 import struct
 import asyncio
 import requests
@@ -13,22 +13,18 @@ from google import genai
 from google.genai import types
 from playwright.async_api import async_playwright
 
-# edge-tts না থাকলে স্বয়ংক্রিয়ভাবে ইনস্টল করে নেবে (১০০% একক ও স্থির বাংলাদেশি পুরুষ কণ্ঠের জন্য)
-try:
-    import edge_tts
-except ImportError:
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "edge-tts"])
-    import edge_tts
-
 GEMINI_API_KEY = "AQ.Ab8RN6IPEYrK9gvGVL18GI7P-H8DjQZcKDo1qSvwRHlaWA80Zg"
 TELEGRAM_BOT_TOKEN = "9244326114:AAHkfrSYV8icxghUmiGmXK3bYWuNnAU1Ucc"
 TELEGRAM_CHAT_ID = "5582076880"
 
 HISTORY_FILE = "history.json"
 SAMPLE_RATE = 24000
-VOICE_NAME = "bn-BD-PradeepNeural"  # ১০০% স্থির, স্পষ্ট ও স্বাভাবিক বাংলাদেশি পুরুষ কণ্ঠ
 
-# Astafar স্টাইলের ডার্ক-নেভি ও প্রিমিয়াম স্টুডিও গ্রেডিয়েন্ট থিম
+# গুগল ভিডস / Gemini 3.8 TTS এর সবচেয়ে বন্ধুসুলভ ও গল্প বলার উপযোগী পুরুষ কণ্ঠ
+# বিকল্প চাইলে "Achird" (Friendly) বা "Charon" (Informative) ব্যবহার করতে পারেন
+VOICE_NAME = "Iapetus"
+
+# প্রিমিয়াম ডার্ক-নেভি ও চারকোল স্টুডিও গ্রেডিয়েন্ট থিম
 COLOR_THEMES = [
     {
         "name": "Deep Indigo Studio",
@@ -59,7 +55,6 @@ COLOR_THEMES = [
     }
 ]
 
-# মাস-অ্যাপিল ভাইরাল টপিক ব্যাংক
 VIRAL_REELS_TOPICS = [
     "বন্ধু বা বাসার কেউ ফোন হাতে নিলে যাতে গ্যালারি বা চ্যাটে ঢুকতে না পারে তার ৩টি অফিশিয়াল প্রাইভেসি সেটিংস",
     "এআই ভয়েস ক্লোনিং স্ক্যাম থেকে পরিবারকে বাঁচানোর ৩টি জরুরি উপায় ও ফ্যামিলি কোডওয়ার্ড নিয়ম",
@@ -78,7 +73,6 @@ VIRAL_REELS_TOPICS = [
     "ফোনের স্টোরেজ ফুল হয়ে গেলে একটি ছবিও না মুছে ১০ জিবি খালি করার ৩টি অফিশিয়াল সেটিংস"
 ]
 
-# ক্লিন ভেক্টর SVG আইকন লাইব্রেরি (কোনো ইমোজি নয়)
 SVG_ICONS = {
     "pin": '<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>',
     "lock": '<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
@@ -108,12 +102,12 @@ def save_history(history):
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(history, f, ensure_ascii=False, indent=2)
 
-def get_available_flash_models(client):
-    models_to_try = ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-flash-latest']
+def get_available_text_models(client):
+    models_to_try = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite']
     try:
         for m in client.models.list():
             m_name = m.name.replace("models/", "")
-            if "gemini" in m_name and ("flash" in m_name or "pro" in m_name) and "tts" not in m_name and "native" not in m_name and "live" not in m_name and m_name not in models_to_try:
+            if "gemini-3" in m_name and "flash" in m_name and "tts" not in m_name and "live" not in m_name and "image" not in m_name and "transcribe" not in m_name and m_name not in models_to_try:
                 models_to_try.append(m_name)
     except Exception:
         pass
@@ -127,8 +121,15 @@ def extract_json_safely(raw_text):
         clean = clean[start:end+1]
     return json.loads(clean)
 
+def clean_spoken_text(text):
+    """ভুল করে আসা 'বিট ১:', 'Beat 1:' বা বাড়তি চিহ্ন সম্পূর্ণ মুছে দেয়।"""
+    t = text.replace("/", "").replace("*", "").strip()
+    t = re.sub(r'^(?:বিট|Beat|সিন|Scene|ধাপ|Step)\s*[০-৯0-9]+\s*[:\-\.\)]\s*', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'^[০-৯0-9]+[\.\)]\s*', '', t)
+    return t.strip()
+
 def generate_with_retry(client, prompt, config, retries_per_round=3):
-    models = get_available_flash_models(client)
+    models = get_available_text_models(client)
     for attempt in range(retries_per_round):
         for model_name in models:
             try:
@@ -139,34 +140,108 @@ def generate_with_retry(client, prompt, config, retries_per_round=3):
                 )
                 return extract_json_safely(res.text)
             except Exception as e:
-                print(f"Model {model_name} failed (round {attempt+1}): {e}")
+                print(f"Text model {model_name} failed (round {attempt+1}): {e}")
                 continue
         wait_sec = 10 * (attempt + 1)
         print(f"⏳ সার্ভার ব্যস্ত আছে, {wait_sec} সেকেন্ড পর আবার চেষ্টা করা হচ্ছে...")
         time.sleep(wait_sec)
-    raise Exception("All models failed after retries")
+    raise Exception("All text models failed after retries")
 
-# ================= 100% CONSISTENT BANGLADESHI STUDIO VOICE (BEAT-BY-BEAT) =================
-async def synthesize_beat_wav(text, out_wav):
-    """
-    প্রতিটি বিটের জন্য একদম একই বাংলাদেশি পুরুষ কণ্ঠ (bn-BD-PradeepNeural) তৈরি করে
-    এবং তার নিখুঁত দৈর্ঘ্য (সেকেন্ডে) রিটার্ন করে।
-    """
-    clean_text = text.replace("/", "").replace("*", "").strip()
+# ================= GOOGLE VIDS ENGINE: GEMINI 3.8 FLASH TTS WITH EMOTIONAL STYLE =================
+def get_emotion_style(layout, beat_idx):
+    """প্রতিটি দৃশ্য ও বিটের জন্য আলাদা মানবিক আবেগ ও টোন ডিরেকশন"""
+    if layout == "story_hook":
+        styles = [
+            "warm, curious, conversational, like asking a friend a relatable question",
+            "relatable, slightly concerned, natural storytelling cadence",
+            "expressive, worried yet engaging, natural rising and falling pitch",
+            "warm, reassuring, upbeat and confident"
+        ]
+        return styles[min(beat_idx, len(styles) - 1)]
+    elif layout == "visual_meter":
+        styles = [
+            "serious yet friendly, informative, clear emphasis",
+            "eye-opening, engaging, conversational tone",
+            "surprised and emphatic, warm storytelling delivery"
+        ]
+        return styles[min(beat_idx, len(styles) - 1)]
+    elif layout == "three_pillars":
+        return "warm, enthusiastic, friendly and clear, like sharing great news with a friend"
+    elif layout == "step_demo":
+        styles = [
+            "friendly, clear, unhurried, like explaining a helpful trick to a friend",
+            "clear, engaging, step-by-step conversational tone",
+            "confident, helpful, clear emphasis on the key action",
+            "satisfied, warm, upbeat and encouraging"
+        ]
+        return styles[min(beat_idx, len(styles) - 1)]
+    else:  # smart_outro
+        return "warm, cheerful, friendly wrap-up with inviting conversational tone"
+
+async def synthesize_beat_wav(tts_client, text, style_direction, out_wav):
+    clean_text = clean_spoken_text(text)
     if not clean_text:
         clean_text = "দেখুন।"
-    mp3_path = out_wav.replace(".wav", ".mp3")
-    communicate = edge_tts.Communicate(clean_text, VOICE_NAME, rate="+6%", pitch="-2Hz")
-    await communicate.save(mp3_path)
 
-    # ক্লিন স্টুডিও EQ এবং নীরবতা ছাটাই (যাতে দুই বিটের মাঝে অযথা গ্যাপ না থাকে)
+    raw_wav = f"raw_{out_wav}"
+    tts_models = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
+    tts_success = False
+
+    for attempt in range(3):
+        for tts_model in tts_models:
+            try:
+                response = tts_client.models.generate_content(
+                    model=tts_model,
+                    contents=[{
+                        "role": "user",
+                        "parts": [{
+                            "text": clean_text,
+                            "speech_metadata": {"style": style_direction}
+                        }]
+                    }],
+                    config={
+                        "response_modalities": ["AUDIO"],
+                        "speech_config": {
+                            "voice_config": {"voice": VOICE_NAME}
+                        }
+                    }
+                )
+                part = response.candidates[0].content.parts[0]
+                audio_data = part.inline_data.data
+                if isinstance(audio_data, str):
+                    audio_data = base64.b64decode(audio_data)
+
+                if audio_data and len(audio_data) > 500:
+                    if audio_data[:4] == b"RIFF":
+                        with open(raw_wav, "wb") as f:
+                            f.write(audio_data)
+                    else:
+                        with wave.open(raw_wav, "wb") as wf:
+                            wf.setnchannels(1)
+                            wf.setsampwidth(2)
+                            wf.setframerate(SAMPLE_RATE)
+                            wf.writeframes(audio_data)
+                    tts_success = True
+                    break
+            except Exception as e:
+                print(f"TTS {tts_model} failed (attempt {attempt+1}): {e}")
+                continue
+        if tts_success:
+            break
+        wait_sec = 6 * (attempt + 1)
+        print(f"⏳ TTS সার্ভার ব্যস্ত, {wait_sec} সেকেন্ড অপেক্ষা করা হচ্ছে...")
+        await asyncio.sleep(wait_sec)
+
+    if not tts_success:
+        raise RuntimeError("Gemini 3.8 TTS failed after retries. Aborting to guarantee studio human voice.")
+
+    # কোনো atempo বা পিচ বিকৃতি নেই! শুধু শুরুর বাড়তি নীরবতা ছাটাই ও হালকা ভলিউম ব্যালেন্স
     subprocess.run([
-        "ffmpeg", "-y", "-i", mp3_path,
+        "ffmpeg", "-y", "-i", raw_wav,
         "-af", (
-            "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB,"
-            "highpass=f=75,equalizer=f=150:width_type=h:width=90:g=2.5,"
-            "equalizer=f=3000:width_type=h:width=600:g=1.8,"
-            "acompressor=threshold=-18dB:ratio=2.2:makeup=2.5dB"
+            "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-45dB,"
+            "highpass=f=65,"
+            "acompressor=threshold=-20dB:ratio=1.8:makeup=1.5dB"
         ),
         "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le", out_wav
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -183,8 +258,8 @@ def make_sfx_samples(kind):
             t = i / sr
             env = math.sin(math.pi * t / dur) ** 1.6
             freq = 140 + 420 * (t / dur)
-            val = env * (0.42 * math.sin(2 * math.pi * freq * t) + 0.24 * math.sin(2 * math.pi * (freq * 1.5) * t))
-            out.append(int(max(-1, min(1, val)) * 11500))
+            val = env * (0.40 * math.sin(2 * math.pi * freq * t) + 0.22 * math.sin(2 * math.pi * (freq * 1.5) * t))
+            out.append(int(max(-1, min(1, val)) * 9500))
     elif kind == "pop":
         dur = 0.065
         for i in range(int(sr * dur)):
@@ -192,29 +267,25 @@ def make_sfx_samples(kind):
             env = math.exp(-40 * t)
             freq = 440 + 520 * (t / dur)
             val = env * math.sin(2 * math.pi * freq * t)
-            out.append(int(max(-1, min(1, val)) * 13500))
+            out.append(int(max(-1, min(1, val)) * 11500))
     elif kind == "click":
         dur = 0.045
         for i in range(int(sr * dur)):
             t = i / sr
             env = math.exp(-62 * t)
             val = env * (0.65 * math.sin(2 * math.pi * 1300 * t) + 0.35 * math.sin(2 * math.pi * 2600 * t))
-            out.append(int(max(-1, min(1, val)) * 15000))
+            out.append(int(max(-1, min(1, val)) * 12500))
     elif kind == "ding":
         dur = 0.16
         for i in range(int(sr * dur)):
             t = i / sr
             env = math.exp(-18 * t)
             val = env * (0.55 * math.sin(2 * math.pi * 880 * t) + 0.35 * math.sin(2 * math.pi * 1320 * t))
-            out.append(int(max(-1, min(1, val)) * 12500))
+            out.append(int(max(-1, min(1, val)) * 10500))
     return out
 
 def assemble_scene_audio_with_sfx(beat_wavs, sfx_kinds, out_wav):
-    """
-    একটি দৃশ্যের সব বিটের অডিও জোড়া দিয়ে প্রতি বিটের নিখুঁত শুরুর সময় (beat_starts_sec)
-    বের করে এবং ঠিক সেই মিলিসেকেন্ডে ক্রিস্প SFX মিক্স করে (কোনো BGM নেই)।
-    """
-    gap_samples = int(SAMPLE_RATE * 0.14)  # বিটের মাঝে স্বাভাবিক ০.১৪ সেকেন্ডের শ্বাস নেওয়ার বিরতি
+    gap_samples = int(SAMPLE_RATE * 0.15)
     combined = []
     beat_starts = []
     sfx_events = [(0.02, "whoosh")]
@@ -252,8 +323,7 @@ def assemble_scene_audio_with_sfx(beat_wavs, sfx_kinds, out_wav):
     return beat_starts, total_dur
 
 # ================= STORYTELLING BEAT-BY-BEAT SCRIPT GENERATOR =================
-def generate_story_script(history):
-    client = genai.Client(api_key=GEMINI_API_KEY)
+def generate_story_script(client, history):
     used_indices = history.get("used_video_indices", [])
     if len(used_indices) >= len(VIRAL_REELS_TOPICS):
         used_indices = []
@@ -271,15 +341,16 @@ def generate_story_script(history):
     আজকের ফুল এইচডি (16:9) ভিডিওর বিষয়: "{topic}"।
     আগের পোস্ট: [{past_str}]
 
-    তোমার কাজ হলো: একজন বন্ধুর মতো সহজ, আন্তরিক ও গল্প বলার ভঙ্গিতে একটি **বিট-বাই-বিট (Beat-by-Beat) সিঙ্কড ভিডিও স্ক্রিপ্ট** তৈরি করা।
+    তোমার কাজ হলো: একজন বন্ধুর মতো সহজ, আন্তরিক ও গল্প বলার ভঙ্গিতে একটি বিট-সিঙ্কড ভিডিও স্ক্রিপ্ট তৈরি করা।
 
-    কঠোর নিয়মাবলি (অবশ্যই মানবে):
-    ১. **কোনো বইয়ের ভাষা বা নিউজরিডার টোন চলবে না!** *"আজকের এই ভিডিওতে আমি আপনাদের দেখাবো"*, *"চলুন বিস্তারিত দেখে নেয়া যাক"*, *"বিষয়টি অস্বস্তিকর হতে পারে"*—এইসব রোবটিক বাক্য একদম নিষিদ্ধ!
-    ২. **বন্ধুর মতো গল্প বলো:** *"আচ্ছা, একটা কথা বলুন তো..."*, *"ধরুন আপনার বন্ধু ফোনটা হাতে নিলো..."*, *"তখন মনের ভেতর একটা চাপা ভয় কাজ করে না?"*, *"ভয় পাওয়ার কিচ্ছু নেই..."*, *"ব্যাস, কাজ শেষ!"*—এই ধরনের প্রাণবন্ত বাংলাদেশি কথ্য ভাষায় লিখবে।
-    ৩. **প্রতিটি দৃশ্যে `beats` অ্যারে থাকবে**, যেখানে প্রতিটি বিট হবে **মাত্র ১টি ছোট বাক্য (৮ থেকে ১৪ শব্দ)**। বক্তা যে বিটটি বলবে, স্ক্রিনে ঠিক সেই মুহূর্তে ওই বিটের গ্রাফিক্স বা ধাপটি ভেসে উঠবে!
-    ৪. এম-ড্যাশ (—) ব্যবহার করবে না। শুধুমাত্র `fb_caption`-এ সংবেদনশীল শব্দে '/' দেবে (যেমন: প্র/তা/র/ণা, হ্যা/ক, বি/কা/শ, ন/গ/দ, ফাঁ/দ)। ভিডিওর ভেতরের টেক্সট বা বিটে '/' দেবে না।
+    কঠোর নিয়মাবলি:
+    ১. `beats` অ্যারের ভেতরে কখনোই "বিট ১:", "বিট ২:" বা কোনো নম্বর/লেবেল লিখবে না! সরাসরি প্রাকৃতিক বাংলা বাক্য লিখবে।
+    ২. কোনো বইয়ের ভাষা বা নিউজরিডার টোন চলবে না। বন্ধুর মতো সহজ বাংলাদেশি কথ্য বাংলায় গল্প বলো (যেমন: "আচ্ছা, একটা কথা বলুন তো...", "ধরুন আপনার বন্ধু ফোনটা হাতে নিলো...", "ভয় পাওয়ার কিচ্ছু নেই...", "ব্যাস, কাজ শেষ!")।
+    ৩. প্রতিটি বিটে প্রশ্নবোধক চিহ্ন (?), বিস্ময়সূচক চিহ্ন (!), কমা (,) ও দাঁড়ি (।) স্বাভাবিকভাবে ব্যবহার করবে যাতে ভয়েস মডেলের টোন প্রাকৃতিকভাবে উঁচু-নিচু হয়। প্রতিটি বিট ১০ থেকে ১৫ শব্দের মধ্যে রাখবে।
+    ৪. `phone_header` এ কেবল একটি বাস্তব অ্যাপের নাম লিখবে (যেমন "Settings" বা "WhatsApp" বা "Gallery")।
+    ৫. "এটা কি শুধুই... নাকি...?" ধরনের বাক্য বা এম-ড্যাশ ব্যবহার করবে না। শুধুমাত্র `fb_caption`-এ সংবেদনশীল শব্দে '/' দেবে। ভিডিওর ভেতরের টেক্সটে '/' দেবে না।
 
-    JSON ফরম্যাট (ঠিক ৭টি দৃশ্য, প্রতিটি দৃশ্যে ৩-৪টি বিট):
+    JSON ফরম্যাট (ঠিক ৭টি দৃশ্য):
     {{
       "topic_title": "শিরোনাম",
       "thumb_top_tag": "৩টি official settings",
@@ -293,27 +364,28 @@ def generate_story_script(history):
           "layout": "story_hook",
           "heading": "গল্পের হুক শিরোনাম (৪-৫ শব্দ)",
           "highlight_word": "হাইলাইট শব্দ",
-          "phone_header": "Phone / Gallery / Call",
+          "phone_header": "Gallery",
+          "phone_items": ["পার্সোনাল ছবি", "হোয়াটসঅ্যাপ চ্যাট", "ব্যাংকিং অ্যাপ", "গোপন ফাইল"],
           "pills": ["প্রথম দুশ্চিন্তা (৩-৪ শব্দ)", "দ্বিতীয় দুশ্চিন্তা (৩-৪ শব্দ)", "আসল ঝুঁকি (৩-৪ শব্দ)"],
           "beats": [
-            "বিট ১: বন্ধুর মতো প্রশ্ন বা গল্প দিয়ে শুরু (৮-১৩ শব্দ)।",
-            "বিট ২: প্রথম পিলের সাথে মিল রেখে কথা (৮-১৩ শব্দ)।",
-            "বিট ৩: দ্বিতীয় পিলের সাথে মিল রেখে কথা (৮-১৩ শব্দ)।",
-            "বিট ৪: তৃতীয় লাল সতর্কতার সাথে মিল রেখে কথা (৮-১৩ শব্দ)।"
+            "ধরুন আপনার বন্ধু ফোনটা হাতে নিলো, তখন মনের ভেতর একটা চাপা ভয় কাজ করে না?",
+            "গ্যালারিতে ঢুকে পড়বে কি না, তা নিয়ে সারাক্ষণ একটা টেনশন হয়!",
+            "ব্যক্তিগত চ্যাট বা মেসেজ কেউ দেখে ফেলবে কি না, সেই চিন্তাও তো থাকে।",
+            "তবে ভয় পাওয়ার কিচ্ছু নেই, আজ দারুণ তিনটি সেটিংস দেখাবো!"
           ]
         }},
         {{
           "layout": "visual_meter",
-          "heading": "কেন এটি এত জরুরি? (৪-৬ শব্দ)",
-          "meter_label_1": "ঝুঁকি / সমস্যা (যেমন: সাধারণ অবস্থা)",
+          "heading": "কেন এটি এত জরুরি?",
+          "meter_label_1": "সাধারণ অবস্থায় ঝুঁকি",
           "meter_pct_1": 85,
-          "meter_label_2": "নিরাপত্তা / সমাধান (যেমন: সেটিংস অন করলে)",
+          "meter_label_2": "সেটিংস অন করলে নিরাপত্তা",
           "meter_pct_2": 100,
           "stamp_text": "৯৯% মানুষই জানেন না!",
           "beats": [
-            "বিট ১: সাধারণ মানুষ কী ভুল করে (৮-১৩ শব্দ)।",
-            "বিট ২: প্রথম বার চার্টের ব্যাখ্যা (৮-১৩ শব্দ)।",
-            "বিট ৩: লাল স্ট্যাম্পের সাথে দারুণ তথ্য (৮-১৩ শব্দ)।"
+            "প্রথম বাক্য...",
+            "দ্বিতীয় বাক্য...",
+            "তৃতীয় বাক্য..."
           ]
         }},
         {{
@@ -327,10 +399,10 @@ def generate_story_script(history):
           ],
           "bottom_pill": "এক টাকাও খরচ নেই, কোনো অ্যাপ লাগবে না",
           "beats": [
-            "বিট ১: ভয় পাওয়ার কিচ্ছু নেই, ফোনেই আছে ৩টি অফিশিয়াল উপায় (৯-১৩ শব্দ)।",
-            "বিট ২: প্রথম কার্ডের নাম বলে ছোট্ট পরিচয় (৭-১১ শব্দ)।",
-            "বিট ৩: দ্বিতীয় কার্ডের নাম বলে ছোট্ট পরিচয় (৭-১১ শব্দ)।",
-            "বিট ৪: তৃতীয় কার্ডের নাম এবং কোনো অ্যাপ লাগবে না জানানো (৮-১২ শব্দ)।"
+            "প্রথম বাক্য...",
+            "দ্বিতীয় বাক্য...",
+            "তৃতীয় বাক্য...",
+            "চতুর্থ বাক্য..."
           ]
         }},
         {{
@@ -338,15 +410,10 @@ def generate_story_script(history):
           "step_badge": "১ নম্বর",
           "step_title": "১ম সেটিংসের নাম",
           "phone_title": "Settings",
-          "checklist": ["ধাপ ১ (যেমন: ফোনের Settings-এ যান)", "ধাপ ২ (যেমন: Security অপশনে ঢুকুন)", "ধাপ ৩ (যেমন: অপশনটি চালু করুন)"],
+          "checklist": ["ধাপ ১", "ধাপ ২", "ধাপ ৩"],
           "phone_rows": ["প্রথম মেনু", "দ্বিতীয় মেনু", "টার্গেট সুইচ"],
           "target_row": 2,
-          "beats": [
-            "বিট ১: প্রথমেই যেটা করবেন, সরাসরি ফোনের সেটিংসে চলে যান (৯-১৩ শব্দ)।",
-            "বিট ২: দ্বিতীয় ধাপটি পরিষ্কারভাবে বলো (৯-১৩ শব্দ)।",
-            "বিট ৩: তৃতীয় ধাপে সুইচটি অন করার নির্দেশ দাও (৯-১৩ শব্দ)।",
-            "বিট ৪: এটি অন করলে ঠিক কী সুবিধা হবে তা ১ লাইনে বলো (৯-১৩ শব্দ)।"
-          ]
+          "beats": ["বাক্য ১...", "বাক্য ২...", "বাক্য ৩...", "বাক্য ৪..."]
         }},
         {{
           "layout": "step_demo",
@@ -356,12 +423,7 @@ def generate_story_script(history):
           "checklist": ["ধাপ ১", "ধাপ ২", "ধাপ ৩"],
           "phone_rows": ["অপশন ১", "টার্গেট সুইচ", "অপশন ৩"],
           "target_row": 1,
-          "beats": [
-            "বিট ১: এবার আসি দুই নম্বর দারুণ সেটিংসে (৯-১৩ শব্দ)।",
-            "বিট ২: দ্বিতীয় ধাপটি সহজ করে বলো (৯-১৩ শব্দ)।",
-            "বিট ৩: সুইচটি চালু করার কথা বলো (৯-১৩ শব্দ)।",
-            "বিট ৪: এর বাস্তব উপকারিতা ১ লাইনে বলো (৯-১৩ শব্দ)।"
-          ]
+          "beats": ["বাক্য ১...", "বাক্য ২...", "বাক্য ৩...", "বাক্য ৪..."]
         }},
         {{
           "layout": "step_demo",
@@ -371,12 +433,7 @@ def generate_story_script(history):
           "checklist": ["ধাপ ১", "ধাপ ২", "ধাপ ৩"],
           "phone_rows": ["টার্গেট সুইচ", "অপশন ২", "অপশন ৩"],
           "target_row": 0,
-          "beats": [
-            "বিট ১: সবশেষ এবং সবচেয়ে কাজের তিন নম্বর সেটিংস (৯-১৩ শব্দ)।",
-            "বিট ২: দ্বিতীয় ধাপটি বলো (৯-১৩ শব্দ)।",
-            "বিট ৩: সুইচটি চালু করে দিন (৯-১৩ শব্দ)।",
-            "বিট ৪: ব্যাস, এখন আপনার ফোন একদম প্রো-লেভেলের মতো কাজ করবে (৯-১৩ শব্দ)।"
-          ]
+          "beats": ["বাক্য ১...", "বাক্য ২...", "বাক্য ৩...", "বাক্য ৪..."]
         }},
         {{
           "layout": "smart_outro",
@@ -384,9 +441,9 @@ def generate_story_script(history):
           "summary_pills": ["১০০% অফিশিয়াল", "কোনো অ্যাপ ছাড়াই", "এখনই ট্রাই করুন"],
           "cta_pill": "কমেন্টে জানান এবং ভিডিওটি শেয়ার করুন",
           "beats": [
-            "বিট ১: দেখলেন তো, কোনো বাড়তি অ্যাপ ছাড়াই কাজটা কত সহজ!",
-            "বিট ২: এই তিনটার মধ্যে কোন সেটিংসটা আপনার আগে থেকেই জানা ছিল, কমেন্টে অবশ্যই জানাবেন।",
-            "বিট ৩: আর ভিডিওটা কাজের মনে হলে শেয়ার করে বন্ধুদেরও জানার সুযোগ করে দিন।"
+            "দেখলেন তো, কোনো বাড়তি অ্যাপ ছাড়াই কাজটা কত সহজ!",
+            "এই তিনটার মধ্যে কোন সেটিংসটা আপনার আগে থেকেই জানা ছিল, কমেন্টে অবশ্যই জানাবেন।",
+            "আর ভিডিওটা কাজের মনে হলে শেয়ার করে বন্ধুদেরও জানার সুযোগ করে দিন।"
           ]
         }}
       ]
@@ -406,12 +463,7 @@ def format_hl(text, hl, color):
 
 # ================= MILLISECOND BEAT-SYNCED MOTION GRAPHICS RENDERER =================
 def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
-    """
-    প্রতিটি HTML এলিমেন্ট এবং ফোনের ক্লিক/টগল অ্যানিমেশন ঠিক `beat_starts` (মিলিসেকেন্ড)
-    অনুযায়ী ট্রিগার হয়, ফলে ভয়েসের সাথে স্ক্রিনের ১০০% নিখুঁত মিল থাকে!
-    """
     layout = scene.get("layout", "story_hook")
-    # নিরাপদভাবে অন্তত ৪টি টাইমস্ট্যাম্প রাখা
     bs = list(beat_starts)
     while len(bs) < 4:
         bs.append(round(bs[-1] + 2.0, 2) if bs else 0.2)
@@ -537,10 +589,14 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
         pills = scene.get("pills", ["পিল ১", "পিল ২", "পিল ৩"])
         while len(pills) < 3:
             pills.append("গুরুত্বপূর্ণ তথ্য")
+        p_items = scene.get("phone_items", ["পার্সোনাল ছবি", "হোয়াটসঅ্যাপ চ্যাট", "ব্যাংকিং অ্যাপ", "গোপন ফাইল"])
+        while len(p_items) < 4:
+            p_items.append("সিস্টেম ফাইল")
 
+        colors = ["#f43f5e", "#38bdf8", "#f59e0b", "#10b981"]
         rows = "".join([
-            f'<div id="pr{i}" class="p-row" style="margin-bottom:14px;"><div style="display:flex;align-items:center;gap:14px;"><div style="width:36px;height:36px;border-radius:50%;background:{c};"></div><div style="width:180px;height:14px;background:rgba(255,255,255,0.28);border-radius:8px;"></div></div><span style="color:#64748b;">›</span></div>'
-            for i, c in enumerate(["#f43f5e", "#38bdf8", "#f59e0b", "#10b981"])
+            f'<div id="pr{i}" class="p-row" style="margin-bottom:16px;"><div style="display:flex;align-items:center;gap:16px;"><div style="width:16px;height:16px;border-radius:50%;background:{colors[i]};"></div><span>{p_items[i].replace("/", "")}</span></div><span style="color:#64748b;">›</span></div>'
+            for i in range(4)
         ])
 
         body_html = f"""
@@ -555,7 +611,7 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
             </div>
             <div class="phone-frame">
                 <div style="width:120px;height:22px;background:#000;border-radius:14px;margin:0 auto 24px auto;"></div>
-                <div style="font-size:30px;font-weight:700;color:{theme['accent']};margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.12);">{scene.get('phone_header', 'Phone Apps').replace('/', '')}</div>
+                <div style="font-size:30px;font-weight:700;color:{theme['accent']};margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.12);">{scene.get('phone_header', 'Settings').replace('/', '')}</div>
                 {rows}
             </div>
         </div>"""
@@ -712,7 +768,7 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
         }}, {b3});
         """
 
-    else:  # smart_outro
+    else:
         spills = scene.get("summary_pills", ["১০০% অফিশিয়াল", "কোনো অ্যাপ ছাড়াই", "এখনই ট্রাই করুন"])
         while len(spills) < 3:
             spills.append("নিরাপদ")
@@ -724,7 +780,7 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
                 <div id="sp2" class="glass reveal" style="padding:14px 32px;font-size:30px;font-weight:700;border-color:{theme['hl_color']};color:{theme['hl_color']};">✓ {spills[2].replace('/', '')}</div>
             </div>
             <div id="oh" class="reveal" style="font-size:70px;font-weight:700;line-height:1.25;max-width:1380px;">
-                {scene.get('heading', 'এই ৩টির মধ্যে কোনটি আপনার আগে জানা ছিল?').replace('/', '')}
+                {scene.get('heading', 'এই ৩টির মধ্যে কোনটা আপনার আগে জানা ছিল?').replace('/', '')}
             </div>
             <div id="octa" class="reveal" style="padding:22px 54px;border-radius:50px;background:{theme['hl_color']};color:#0f172a;font-size:38px;font-weight:700;">
                 {scene.get('cta_pill', 'কমেন্টে জানান এবং ভিডিওটি শেয়ার করুন').replace('/', '')}
@@ -744,7 +800,6 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
         <script>{js_timeline}</script>
     </body></html>"""
 
-# ================= CLEAN 16:9 THUMBNAIL COVER GENERATOR =================
 def build_thumbnail_html(data, theme):
     icon_svg = get_icon(data.get("thumb_icon_name", "shield"))
     return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
@@ -768,8 +823,11 @@ def build_thumbnail_html(data, theme):
     </body></html>"""
 
 async def run_single_video(history, video_number):
-    print(f"\n🎬 বিট-সিঙ্কড স্টোরিটেলিং ভিডিও #{video_number} তৈরি হচ্ছে...")
-    data, used_idx = generate_story_script(history)
+    print(f"\n🎬 Google Vids স্টাইল (Gemini 3.8 TTS + Expressive Emotion) ভিডিও #{video_number} তৈরি হচ্ছে...")
+    text_client = genai.Client(api_key=GEMINI_API_KEY)
+    tts_client = genai.Client(api_key=GEMINI_API_KEY, http_options={"api_version": "v1beta"})
+
+    data, used_idx = generate_story_script(text_client, history)
     scenes = data["scenes"]
     theme = COLOR_THEMES[used_idx % len(COLOR_THEMES)]
 
@@ -794,14 +852,15 @@ async def run_single_video(history, video_number):
             if not beats:
                 beats = ["দেখুন সহজ সমাধান।"]
 
+            layout = sc.get("layout", "story_hook")
             beat_wavs = []
             for b_idx, b_text in enumerate(beats):
                 b_wav = f"v{video_number}_s{s_idx}_b{b_idx}.wav"
-                await synthesize_beat_wav(b_text, b_wav)
+                style_dir = get_emotion_style(layout, b_idx)
+                await synthesize_beat_wav(tts_client, b_text, style_dir, b_wav)
                 beat_wavs.append(b_wav)
+                await asyncio.sleep(0.5)
 
-            # দৃশ্য অনুযায়ী বিট-সিঙ্কড SFX নির্ধারণ
-            layout = sc.get("layout", "")
             if layout == "step_demo":
                 sfx_kinds = ["pop", "pop", "click", "ding"]
             elif layout == "visual_meter":
@@ -862,7 +921,7 @@ async def main():
     await asyncio.sleep(5)
     await run_single_video(history, 2)
 
-    print("🎉 আজকের ২টি বিট-সিঙ্কড স্টোরিটেলিং ভিডিওই সম্পন্ন হয়েছে!")
+    print("🎉 আজকের ২টি ভিডিওই সম্পন্ন হয়েছে!")
 
 if __name__ == "__main__":
     asyncio.run(main())
