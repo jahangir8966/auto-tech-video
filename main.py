@@ -54,11 +54,12 @@ COLOR_THEMES = [
         "outer_bar": "#7c3aed",
         "accent": "#a855f7",
         "hl_color": "#fde047",
+        "sub_pill_bg": "#16a34a",
         "glow": "rgba(168, 85, 247, 0.55)"
     }
 ]
 
-# ৫০টি বাছাই করা ভাইরাল, কৌতূহল জাগানো ও উপকারী টপিক (অল্টারনেট করে সাজানো)
+# ৫০টি বাছাই করা ভাইরাল, কৌতূহল জাগানো ও উপকারী টপিক
 VIRAL_REELS_TOPICS = [
     # ১-১০
     "ভিডিও কলে পরিচিত কারো মুখ নকল করা ডিপফেইক প্রতারণা মাত্র ১ সেকেন্ডে ধরার গোপন হ্যান্ড-ওয়েভ টেস্ট",
@@ -694,6 +695,7 @@ def build_viral_reels_thumbnail_html(data, theme, style_idx):
     icon = data.get("thumb_icon", "📱")
     bad_t = data.get("thumb_bad_text", "আগে: সাধারণ").replace("/", "")
     good_t = data.get("thumb_good_text", "এখন: ১০০% প্রো").replace("/", "")
+    sub_pill_bg = theme.get("sub_pill_bg", "#16a34a")
 
     if style == 0:
         return f"""<!DOCTYPE html><html><head><meta charset='UTF-8'>
@@ -704,7 +706,7 @@ def build_viral_reels_thumbnail_html(data, theme, style_idx):
                 <div style="flex:1.25;display:flex;flex-direction:column;align-items:flex-start;gap:22px;">
                     <div style="background:{theme['outer_bar']};padding:10px 28px;border-radius:12px;font-size:32px;font-weight:700;">⚡ {top_tag}</div>
                     <div style="font-size:78px;font-weight:700;line-height:1.15;"><div>{l1}</div><div style="color:{theme['hl_color']};">{l2}</div></div>
-                    <div style="background:{theme['sub_pill_bg']};padding:12px 30px;border-radius:14px;font-size:32px;font-weight:700;">✓ {sub_pill}</div>
+                    <div style="background:{sub_pill_bg};padding:12px 30px;border-radius:14px;font-size:32px;font-weight:700;">✓ {sub_pill}</div>
                 </div>
                 <div style="flex:0.85;height:620px;background:#0f172a;border:6px solid {theme['accent']};border-radius:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;">
                     <div style="font-size:115px;">{icon}</div>
@@ -724,7 +726,7 @@ def build_viral_reels_thumbnail_html(data, theme, style_idx):
                 <div>{l1}</div>
                 <div style="color:{theme['hl_color']};">{l2}</div>
             </div>
-            <div style="background:{theme['sub_pill_bg']};border:3px solid #fff;padding:20px 56px;border-radius:50px;font-size:42px;font-weight:700;">👉 {sub_pill}</div>
+            <div style="background:{sub_pill_bg};border:3px solid #fff;padding:20px 56px;border-radius:50px;font-size:42px;font-weight:700;">👉 {sub_pill}</div>
         </body></html>"""
 
     elif style == 2:
@@ -751,7 +753,7 @@ def build_viral_reels_thumbnail_html(data, theme, style_idx):
             </div>
             <div style="width:720px;height:780px;background:#0f172a;border:12px solid {theme['accent']};border-radius:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;box-shadow:0 35px 90px rgba(0,0,0,0.85),0 0 65px {theme['glow']};">
                 <div style="font-size:150px;">{icon}</div>
-                <div style="background:{theme['sub_pill_bg']};border:3px solid #fff;padding:18px 46px;border-radius:40px;font-size:38px;font-weight:700;">{sub_pill}</div>
+                <div style="background:{sub_pill_bg};border:3px solid #fff;padding:18px 46px;border-radius:40px;font-size:38px;font-weight:700;">{sub_pill}</div>
             </div>
         </body></html>"""
 
@@ -771,7 +773,7 @@ def build_viral_reels_thumbnail_html(data, theme, style_idx):
                     <div style="font-size:44px;font-weight:700;color:#fde047;">{good_t}</div>
                 </div>
             </div>
-            <div style="background:{theme['sub_pill_bg']};padding:18px 50px;border-radius:40px;font-size:38px;font-weight:700;">👉 {sub_pill}</div>
+            <div style="background:{sub_pill_bg};padding:18px 50px;border-radius:40px;font-size:38px;font-weight:700;">👉 {sub_pill}</div>
         </body></html>"""
 
 async def run_single_reel(history, reel_number):
