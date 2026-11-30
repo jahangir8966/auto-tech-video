@@ -13,9 +13,16 @@ from google import genai
 from google.genai import types
 from playwright.async_api import async_playwright
 
-GEMINI_API_KEY = "AQ.Ab8RN6KFzfW9yRsIlF6aFA4DMWJFlBsLa-7r4lhOWLrssM5N9A"
-TELEGRAM_BOT_TOKEN = "9244326114:AAHkfrSYV8icxghUmiGmXK3bYWuNnAU1Ucc"
-TELEGRAM_CHAT_ID = "5582076880"
+# GitHub Secrets থেকে নিরাপদে API Key এবং Telegram তথ্য নেওয়া হচ্ছে
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+
+if not GEMINI_API_KEY or not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+    raise RuntimeError(
+        "Error: GEMINI_API_KEY, TELEGRAM_BOT_TOKEN অথবা TELEGRAM_CHAT_ID পাওয়া যায়নি। "
+        "দয়া করে GitHub Settings -> Secrets and variables -> Actions-এ ৩টি Secret সঠিকভাবে যুক্ত করুন।"
+    )
 
 HISTORY_FILE = "history.json"
 SAMPLE_RATE = 24000
@@ -192,10 +199,6 @@ def generate_with_retry(client, prompt, config, retries_per_round=3):
 
 # ================= ONLY 1 TTS CALL PER ENTIRE VIDEO (FREE TIER SAFE) =================
 async def synthesize_full_video_audio(tts_client, scenes, video_number):
-    """
-    পুরো ভিডিওর সব দৃশ্যের স্ক্রিপ্ট একসাথে মাত্র ১টি TTS কলে তৈরি করে।
-    এরপর অক্ষরের দৈর্ঘ্য অনুযায়ী প্রতিটি দৃশ্যের অডিও আলাদা করে কেটে (slice) দেয়।
-    """
     scene_cleaned_beats = []
     scene_texts = []
 
@@ -266,7 +269,6 @@ async def synthesize_full_video_audio(tts_client, scenes, video_number):
     if not tts_success:
         raise RuntimeError("Gemini 3.8 TTS failed after retries.")
 
-    # পুরো অডিওটি একবারেই স্টুডিও EQ ও নীরবতা ছাটাই করা
     subprocess.run([
         "ffmpeg", "-y", "-i", raw_full_wav,
         "-af", (
