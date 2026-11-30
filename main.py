@@ -21,14 +21,14 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 if not GEMINI_API_KEY or not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
     raise RuntimeError(
         "Error: GEMINI_API_KEY, TELEGRAM_BOT_TOKEN অথবা TELEGRAM_CHAT_ID পাওয়া যায়নি। "
-        "দয়া করে GitHub Settings -> Secrets and variables -> Actions-এ ৩টি Secret সঠিকভাবে যুক্ত করুন।"
+        "দয়া করে GitHub Settings -> Secrets and variables -> Actions-এ ৩টি Secret যুক্ত করুন।"
     )
 
 HISTORY_FILE = "history.json"
 SAMPLE_RATE = 24000
 VOICE_NAME = "Iapetus"
 
-# প্রিমিয়াম ডার্ক-নেভি ও চারকোল স্টুডিও গ্রেডিয়েন্ট থিম
+# প্রিমিয়াম ডার্ক স্টুডিও গ্রেডিয়েন্ট থিম
 COLOR_THEMES = [
     {
         "name": "Deep Indigo Studio",
@@ -56,6 +56,15 @@ COLOR_THEMES = [
         "hl_color": "#fde047",
         "green": "#22c55e",
         "red": "#fb7185"
+    },
+    {
+        "name": "Crimson Night Tech",
+        "bg": "radial-gradient(circle at 22% 22%, #331020 0%, #120810 55%, #080408 100%)",
+        "accent": "#fb7185",
+        "accent_soft": "rgba(251, 113, 133, 0.16)",
+        "hl_color": "#fde047",
+        "green": "#10b981",
+        "red": "#f43f5e"
     }
 ]
 
@@ -114,14 +123,15 @@ VIRAL_REELS_TOPICS = [
 ]
 
 SVG_ICONS = {
-    "pin": '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>',
-    "lock": '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    "ai": '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>',
+    "camera": '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
     "shield": '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    "lock": '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    "phone": '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    "briefcase": '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
     "settings": '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
     "bolt": '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-    "camera": '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
     "chat": '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-    "warning": '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
     "check": '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
 }
 
@@ -197,7 +207,7 @@ def generate_with_retry(client, prompt, config, retries_per_round=3):
         time.sleep(wait_sec)
     raise Exception("All text models failed after retries")
 
-# ================= ONLY 1 TTS CALL PER ENTIRE VIDEO (FREE TIER SAFE) =================
+# ================= ONLY 1 TTS CALL PER ENTIRE VIDEO =================
 async def synthesize_full_video_audio(tts_client, scenes, video_number):
     scene_cleaned_beats = []
     scene_texts = []
@@ -379,7 +389,7 @@ def mix_scene_sfx(voice_wav, beat_starts, sfx_kinds, out_wav):
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SAMPLE_RATE)
         wf.writeframes(out_bytes)
 
-# ================= 1-TO-1 SYNCED STORYTELLING SCRIPT GENERATOR =================
+# ================= DYNAMIC TOPIC-AWARE SCRIPT GENERATOR =================
 def generate_story_script(client, history):
     topic, topic_idx = pick_next_unique_topic(history)
     past_str = ", ".join(history.get("used_topics", [])[-25:])
@@ -388,40 +398,47 @@ def generate_story_script(client, history):
     আজকের ফুল এইচডি (16:9) ভিডিওর বিষয়: "{topic}"।
     আগের পোস্ট: [{past_str}]
 
-    তোমার কাজ হলো: একজন বন্ধুর মতো সহজ, আন্তরিক ও গল্প বলার ভঙ্গিতে একটি বিট-সিঙ্কড ভিডিও স্ক্রিপ্ট তৈরি করা।
+    তোমার কাজ হলো: একজন বন্ধুর মতো সহজ, আন্তরিক ও গল্প বলার ভঙ্গিতে একটি বিট-সিঙ্কড ভিডিও স্ক্রিপ্ট তৈরি করা এবং টপিক অনুযায়ী **সঠিক রিয়েল ইন্টারফেস (`ui_type`)** বাছাই করা!
+
+    **টপিক অনুযায়ী `ui_type` বাছাইয়ের নিয়ম (অবশ্যই মানবে):**
+    - ChatGPT, Claude, Gemini বা AI প্রম্পট নিয়ে হলে -> `"ai_chat"`
+    - ক্যামেরা, DSLR, ফটো বা লুকানো ক্যামেরা নিয়ে হলে -> `"camera_pro"`
+    - ডিপফেইক, ভিডিও কল বা ভয়েস ক্লোনিং নিয়ে হলে -> `"video_call"`
+    - হোয়াটসঅ্যাপ বা মেসেঞ্জার চ্যাট নিয়ে হলে -> `"whatsapp_chat"`
+    - `*#21#`, `##002#` বা সিম/সরকারি কোড নিয়ে হলে -> `"dialer_ussd"`
+    - বাংলাদেশের চাকরি, বেতন, সিভি বা ক্যারিয়ার নিয়ে হলে -> `"career_dash"`
+    - ফোনের অন্যান্য সেটিংস/ব্যাটারি/নেটওয়ার্ক নিয়ে হলে -> `"android_settings"`
 
     কঠোর নিয়মাবলি:
-    ১. `beats` অ্যারের ভেতরে কখনোই "বিট ১:", "বিট ২:" বা কোনো নম্বর/লেবেল লিখবে না! সরাসরি প্রাকৃতিক বাংলা বাক্য লিখবে।
-    ২. ১-টু-১ সিঙ্ক নিয়ম:
-       - সিন ১ (`story_hook`) এ `beats[1]`-এ যে কথা বলবে, `pills[0]`-এ হুবহু সেই মূল কথাটা থাকবে। `beats[2]`-এ যা বলবে, `pills[1]`-এ হুবহু সেটাই থাকবে। `beats[3]`-এ সমাধানের আশ্বাস দেবে এবং `pills[2]`-এ সেই সমাধানের কথা (সবুজ রঙে) থাকবে।
-       - `step_demo` সিনগুলোতে `beats[0]` = `checklist[0]`, `beats[1]` = `checklist[1]`, `beats[2]` = `checklist[2]` (সুইচ অন করা), এবং `beats[3]` = ফলাফল!
-    ৩. কোনো বইয়ের ভাষা চলবে না। বন্ধুর মতো সহজ কথ্য বাংলায় গল্প বলো। প্রতিটি বিট ৯ থেকে ১৪ শব্দের মধ্যে রাখবে।
-    ৪. `phone_header` এ কেবল একটি বাস্তব অ্যাপের নাম লিখবে।
-    ৫. "এটা কি শুধুই... নাকি...?" ধরনের বাক্য বা এম-ড্যাশ ব্যবহার করবে না। শুধুমাত্র `fb_caption`-এ সংবেদনশীল শব্দে '/' দেবে। ভিডিওর ভেতরের টেক্সটে '/' দেবে না।
+    ১. `beats` অ্যারের ভেতরে কখনোই "বিট ১:", "বিট ২:" বা কোনো নম্বর লিখবে না! সরাসরি প্রাকৃতিক বাংলা বাক্য লিখবে।
+    ২. ১-টু-১ সিঙ্ক নিয়ম: সিন ১-এ `beats[1]` = `pills[0]`, `beats[2]` = `pills[1]`, `beats[3]` = `pills[2]`। আর `step_demo` সিনগুলোতে `beats[0..2]` = `checklist[0..2]` এবং `beats[3]` = ফলাফল।
+    ৩. প্রতিটি বিট ৯ থেকে ১৪ শব্দের মধ্যে রাখবে। কোনো বইয়ের ভাষা বা এম-ড্যাশ ব্যবহার করবে না।
+    ৪. শুধুমাত্র `fb_caption`-এ সংবেদনশীল শব্দে '/' দেবে। ভিডিওর ভেতরের টেক্সটে '/' দেবে না।
 
     JSON ফরম্যাট (ঠিক ৭টি দৃশ্য):
     {{
       "topic_title": "সংক্ষিপ্ত শিরোনাম",
-      "thumb_top_tag": "৩টি official settings",
+      "primary_ui": "ai_chat বা camera_pro বা video_call বা whatsapp_chat বা dialer_ussd বা career_dash বা android_settings",
+      "thumb_top_tag": "৩টি গোপন ট্রিকস / ৩টি official settings",
       "thumb_line_1": "প্রথম লাইন (২-৩ শব্দ)",
       "thumb_line_2": "দ্বিতীয় লাইন (২-৩ শব্দ)",
-      "thumb_sub_pill": "কোনো অ্যাপ ছাড়াই",
-      "thumb_icon_name": "pin বা lock বা shield বা settings বা bolt বা camera বা chat",
+      "thumb_sub_pill": "কোনো অ্যাপ ছাড়াই / এখনই শিখুন",
+      "thumb_icon_name": "ai বা camera বা shield বা lock বা phone বা briefcase বা settings বা bolt বা chat",
       "fb_caption": "ফেসবুকের জন্য বন্ধুসুলভ ক্যাপশন (হুক + 1️⃣, 2️⃣, 3️⃣ পয়েন্ট + কমেন্ট প্রশ্ন + হ্যাশট্যাগ)।",
       "scenes": [
         {{
           "layout": "story_hook",
+          "ui_type": "টপিক অনুযায়ী উপযুক্ত ui_type",
           "heading": "গল্পের হুক শিরোনাম (৪-৫ শব্দ)",
           "highlight_word": "হাইলাইট শব্দ",
-          "phone_header": "Settings",
+          "ui_brand": "ChatGPT / Claude / Gemini / Camera Pro / WhatsApp / Video Call / Career BD / Settings",
+          "ui_prompt": "ইউজার যা লিখবে বা সার্চ করবে (ai_chat/whatsapp এর জন্য)",
+          "ui_reply": "AI বা স্ক্রিনে যা উত্তর আসবে (সংক্ষিপ্ত ২ লাইন)",
+          "ussd_code": "*#21#",
+          "cam_stats": ["ISO 100", "1/125s", "4K 60fps"],
           "phone_items": ["আইটেম ১", "আইটেম ২", "আইটেম ৩", "আইটেম ৪"],
-          "pills": ["beats[1]-এর মূল কথা (৩-৪ শব্দ)", "beats[2]-এর মূল কথা (৩-৪ শব্দ)", "beats[3]-এর সমাধান (৩-৪ শব্দ)"],
-          "beats": [
-            "প্রথম হুক বাক্য...",
-            "দ্বিতীয় বাক্য (pills[0] এর সাথে হুবহু মিল)...",
-            "তৃতীয় বাক্য (pills[1] এর সাথে হুবহু মিল)...",
-            "চতুর্থ সমাধানের আশ্বাস (pills[2] এর সাথে হুবহু মিল)..."
-          ]
+          "pills": ["beats[1]-এর মূল কথা", "beats[2]-এর মূল কথা", "beats[3]-এর সমাধান"],
+          "beats": ["হুক বাক্য...", "দ্বিতীয় বাক্য...", "তৃতীয় বাক্য...", "সমাধানের আশ্বাস..."]
         }},
         {{
           "layout": "visual_meter",
@@ -435,53 +452,68 @@ def generate_story_script(client, history):
         }},
         {{
           "layout": "three_pillars",
-          "heading": "ফোনেই আছে ৩টি অফিশিয়াল সমাধান",
+          "heading": "আজকের ৩টি দারুণ সমাধান",
           "highlight_word": "৩টি",
           "cards": [
-            {{"icon": "pin", "title": "সমাধান ১"}},
-            {{"icon": "lock", "title": "সমাধান ২"}},
+            {{"icon": "ai", "title": "সমাধান ১"}},
+            {{"icon": "bolt", "title": "সমাধান ২"}},
             {{"icon": "shield", "title": "সমাধান ৩"}}
           ],
-          "bottom_pill": "এক টাকাও খরচ নেই, কোনো অ্যাপ লাগবে না",
-          "beats": ["প্রথম বাক্য...", "দ্বিতীয় বাক্য (কার্ড ১)...", "তৃতীয় বাক্য (কার্ড ২)...", "চতুর্থ বাক্য (কার্ড ৩)..."]
+          "bottom_pill": "একদম সহজ ও শতভাগ কার্যকর",
+          "beats": ["প্রথম বাক্য...", "কার্ড ১ এর কথা...", "কার্ড ২ এর কথা...", "কার্ড ৩ এর কথা..."]
         }},
         {{
           "layout": "step_demo",
+          "ui_type": "টপিক অনুযায়ী উপযুক্ত ui_type",
           "step_badge": "১ নম্বর",
-          "step_title": "১ম সেটিংসের নাম",
-          "phone_title": "Settings",
+          "step_title": "১ম ধাপের নাম",
+          "ui_brand": "অ্যাপ বা টুলের নাম",
+          "ui_prompt": "এই ধাপের প্রম্পট বা মেসেজ",
+          "ui_reply": "এই ধাপের আউটপুট বা রেজাল্ট",
+          "ussd_code": "*#21#",
+          "cam_stats": ["ISO 200", "f/1.8", "RAW"],
           "checklist": ["ধাপ ১", "ধাপ ২", "ধাপ ৩"],
-          "phone_rows": ["প্রথম মেনু", "দ্বিতীয় মেনু", "টার্গেট সুইচ"],
+          "phone_rows": ["অপশন ১", "অপশন ২", "টার্গেট সুইচ"],
           "target_row": 2,
-          "beats": ["ধাপ ১ এর কথা...", "ধাপ ২ এর কথা...", "ধাপ ৩ সুইচ অন করার কথা...", "ফলাফলের কথা..."]
+          "beats": ["ধাপ ১ এর কথা...", "ধাপ ২ এর কথা...", "ধাপ ৩ এর কথা...", "ফলাফলের কথা..."]
         }},
         {{
           "layout": "step_demo",
+          "ui_type": "টপিক অনুযায়ী উপযুক্ত ui_type",
           "step_badge": "২ নম্বর",
-          "step_title": "২য় সেটিংসের নাম",
-          "phone_title": "Privacy",
+          "step_title": "২য় ধাপের নাম",
+          "ui_brand": "অ্যাপ বা টুলের নাম",
+          "ui_prompt": "এই ধাপের প্রম্পট বা মেসেজ",
+          "ui_reply": "এই ধাপের আউটপুট বা রেজাল্ট",
+          "ussd_code": "##002#",
+          "cam_stats": ["GRID ON", "HDR+", "PRO"],
           "checklist": ["ধাপ ১", "ধাপ ২", "ধাপ ৩"],
           "phone_rows": ["অপশন ১", "টার্গেট সুইচ", "অপশন ৩"],
           "target_row": 1,
-          "beats": ["ধাপ ১ এর কথা...", "ধাপ ২ এর কথা...", "ধাপ ৩ সুইচ অন করার কথা...", "ফলাফলের কথা..."]
+          "beats": ["ধাপ ১ এর কথা...", "ধাপ ২ এর কথা...", "ধাপ ৩ এর কথা...", "ফলাফলের কথা..."]
         }},
         {{
           "layout": "step_demo",
+          "ui_type": "টপিক অনুযায়ী উপযুক্ত ui_type",
           "step_badge": "৩ নম্বর",
-          "step_title": "৩য় সেটিংসের নাম",
-          "phone_title": "Advanced",
+          "step_title": "৩য় ধাপের নাম",
+          "ui_brand": "অ্যাপ বা টুলের নাম",
+          "ui_prompt": "এই ধাপের প্রম্পট বা মেসেজ",
+          "ui_reply": "এই ধাপের আউটপুট বা রেজাল্ট",
+          "ussd_code": "*16001#",
+          "cam_stats": ["FOCUS LOCK", "EV -0.3", "DSLR"],
           "checklist": ["ধাপ ১", "ধাপ ২", "ধাপ ৩"],
           "phone_rows": ["টার্গেট সুইচ", "অপশন ২", "অপশন ৩"],
           "target_row": 0,
-          "beats": ["ধাপ ১ এর কথা...", "ধাপ ২ এর কথা...", "ধাপ ৩ সুইচ অন করার কথা...", "ফলাফলের কথা..."]
+          "beats": ["ধাপ ১ এর কথা...", "ধাপ ২ এর কথা...", "ধাপ ৩ এর কথা...", "ফলাফলের কথা..."]
         }},
         {{
           "layout": "smart_outro",
-          "heading": "এই ৩টির মধ্যে কোনটা আপনার আগে জানা ছিল?",
-          "summary_pills": ["১০০% অফিশিয়াল", "কোনো অ্যাপ ছাড়াই", "এখনই ট্রাই করুন"],
+          "heading": "এই ৩টির মধ্যে কোনটা আপনার সবচেয়ে ভালো লেগেছে?",
+          "summary_pills": ["১০০% কার্যকর", "সহজ নিয়ম", "এখনই ট্রাই করুন"],
           "cta_pill": "কমেন্টে জানান এবং ভিডিওটি শেয়ার করুন",
           "beats": [
-            "দেখলেন তো, কোনো বাড়তি অ্যাপ ছাড়াই কাজটা কত সহজ!",
+            "দেখলেন তো, নিয়মটা জানলে কাজটা কত সহজ হয়ে যায়!",
             "এই তিনটার মধ্যে কোনটা আপনার আগে থেকেই জানা ছিল, কমেন্টে অবশ্যই জানাবেন।",
             "আর ভিডিওটা কাজের মনে হলে শেয়ার করে বন্ধুদেরও জানার সুযোগ করে দিন।"
           ]
@@ -490,7 +522,7 @@ def generate_story_script(client, history):
     }}
     """
 
-    config = types.GenerateContentConfig(response_mime_type="application/json", temperature=0.75)
+    config = types.GenerateContentConfig(response_mime_type="application/json", temperature=0.78)
     data = generate_with_retry(client, prompt, config)
     return data, topic, topic_idx
 
@@ -500,6 +532,190 @@ def format_hl(text, hl, color):
     if hl and hl in text:
         return text.replace(hl, f'<span style="color:{color};">{hl}</span>')
     return text
+
+# ================= 7 REALISTIC TOPIC-AWARE PHONE INTERFACES =================
+def build_dynamic_phone_ui(scene, theme, b0, b1, b2, b3):
+    ui_type = scene.get("ui_type", "android_settings")
+    brand = scene.get("ui_brand", "Settings").replace("/", "")
+    prompt_txt = scene.get("ui_prompt", "আমার কাজটি দ্রুত সমাধান করে দাও").replace("/", "")
+    reply_txt = scene.get("ui_reply", "মাত্র কয়েক সেকেন্ডেই আপনার নির্ভুল উত্তর তৈরি হয়ে গেছে!").replace("/", "")
+
+    # ১. ChatGPT / Claude / Gemini লাইভ চ্যাট ইন্টারফেস
+    if ui_type == "ai_chat":
+        is_gpt = "gpt" in brand.lower()
+        is_claude = "claude" in brand.lower()
+        badge_bg = "#10a37f" if is_gpt else ("#d97757" if is_claude else "#3b82f6")
+        html = f"""
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:2px solid rgba(255,255,255,0.12);margin-bottom:22px;">
+            <div style="display:flex;align-items:center;gap:14px;">
+                <div style="width:52px;height:52px;border-radius:16px;background:{badge_bg};display:flex;align-items:center;justify-content:center;color:#fff;">{get_icon('ai')}</div>
+                <span style="font-size:36px;font-weight:700;">{brand}</span>
+            </div>
+            <span style="background:rgba(16,185,129,0.2);color:#34d399;padding:6px 16px;border-radius:12px;font-size:24px;font-weight:700;">AI PRO</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:24px;justify-content:center;">
+            <div id="ui_m1" class="reveal" style="align-self:flex-end;background:#2563eb;color:#fff;padding:22px 26px;border-radius:26px 26px 6px 26px;font-size:30px;font-weight:600;max-width:88%;line-height:1.35;">
+                {prompt_txt}
+            </div>
+            <div id="ui_m2" class="reveal" style="align-self:flex-start;background:#1e293b;border:2.5px solid {badge_bg};color:#f8fafc;padding:24px 26px;border-radius:26px 26px 26px 6px;font-size:30px;font-weight:600;max-width:94%;line-height:1.4;">
+                <div style="font-size:22px;color:{badge_bg};margin-bottom:8px;font-weight:700;">✦ {brand} Answer</div>
+                {reply_txt}
+            </div>
+        </div>
+        <div style="background:#161b22;border:2px solid rgba(255,255,255,0.18);border-radius:30px;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;font-size:26px;color:#94a3b8;">
+            <span>Message {brand}...</span>
+            <span style="background:{badge_bg};color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">↑</span>
+        </div>"""
+        js = f"""
+        setTimeout(() => {{ const e=document.getElementById('ui_m1'); if(e) e.classList.add('show'); }}, {b1});
+        setTimeout(() => {{ const e=document.getElementById('ui_m2'); if(e) e.classList.add('show'); }}, {b2});
+        """
+        return html, js
+
+    # ২. Pro Camera / DSLR Viewfinder ইন্টারফেস
+    elif ui_type == "camera_pro":
+        stats = scene.get("cam_stats", ["ISO 100", "1/125s", "4K 60fps"])
+        while len(stats) < 3:
+            stats.append("PRO")
+        html = f"""
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;font-size:26px;font-weight:700;color:#fde047;">
+            <span>● PRO MODE</span><span>{stats[2]}</span>
+        </div>
+        <div style="flex:1;position:relative;background:radial-gradient(circle at 50% 45%, #1e293b 0%, #050811 85%);border-radius:26px;overflow:hidden;border:2px solid rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;">
+            <div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;pointer-events:none;">
+                <div style="border:1px solid rgba(255,255,255,0.16);"></div><div style="border:1px solid rgba(255,255,255,0.16);"></div><div style="border:1px solid rgba(255,255,255,0.16);"></div>
+                <div style="border:1px solid rgba(255,255,255,0.16);"></div><div style="border:1px solid rgba(255,255,255,0.16);"></div><div style="border:1px solid rgba(255,255,255,0.16);"></div>
+                <div style="border:1px solid rgba(255,255,255,0.16);"></div><div style="border:1px solid rgba(255,255,255,0.16);"></div><div style="border:1px solid rgba(255,255,255,0.16);"></div>
+            </div>
+            <div id="cam_focus" style="width:170px;height:170px;border:4px solid #fde047;border-radius:22px;display:flex;align-items:center;justify-content:center;color:#fde047;transition:all 0.35s ease;">
+                {get_icon('camera')}
+            </div>
+        </div>
+        <div style="display:flex;justify-content:space-around;margin:22px 0;">
+            <div id="cs0" class="p-row" style="padding:14px 20px;font-size:26px;color:#fde047;">{stats[0]}</div>
+            <div id="cs1" class="p-row" style="padding:14px 20px;font-size:26px;color:#38bdf8;">{stats[1]}</div>
+        </div>
+        <div style="display:flex;justify-content:center;">
+            <div id="cam_btn" style="width:86px;height:86px;border-radius:50%;border:6px solid #fff;background:rgba(255,255,255,0.22);transition:all 0.2s ease;"></div>
+        </div>"""
+        js = f"""
+        setTimeout(() => {{ const e=document.getElementById('cs0'); if(e) e.classList.add('lit'); }}, {b1});
+        setTimeout(() => {{ const f=document.getElementById('cam_focus'); if(f) {{ f.style.transform='scale(0.82)'; f.style.borderColor='#10b981'; }} const b=document.getElementById('cam_btn'); if(b) b.style.background='#fde047'; }}, {b2});
+        """
+        return html, js
+
+    # ৩. Deepfake / Video Call স্ক্যানিং ইন্টারফেস
+    elif ui_type == "video_call":
+        bars = "".join([f'<div style="width:10px;height:{h}px;background:#f43f5e;border-radius:6px;"></div>' for h in [26, 52, 34, 68, 44, 60, 32, 48]])
+        html = f"""
+        <div style="text-align:center;font-size:30px;font-weight:700;color:#fda4af;padding-bottom:16px;">● {brand}</div>
+        <div style="flex:1;position:relative;background:#0f172a;border-radius:28px;border:2px solid rgba(244,63,94,0.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;overflow:hidden;">
+            <div style="width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.08);border:4px solid {theme['accent']};display:flex;align-items:center;justify-content:center;">
+                <svg viewBox="0 0 24 24" width="90" height="90" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+            </div>
+            <div id="scan_bar" style="position:absolute;left:0;right:0;height:6px;background:#10b981;box-shadow:0 0 24px #10b981;top:15%;transition:top 1.2s ease;"></div>
+            <div id="scan_tag" class="reveal" style="background:rgba(244,63,94,0.22);border:2px solid #f43f5e;color:#fda4af;padding:10px 26px;border-radius:16px;font-size:28px;font-weight:700;">AI SCANNING...</div>
+            <div style="display:flex;align-items:center;gap:10px;height:70px;">{bars}</div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:80px;margin-top:24px;">
+            <div style="width:78px;height:78px;border-radius:50%;background:#f43f5e;display:flex;align-items:center;justify-content:center;font-size:32px;">✕</div>
+            <div style="width:78px;height:78px;border-radius:50%;background:#10b981;display:flex;align-items:center;justify-content:center;font-size:32px;">✓</div>
+        </div>"""
+        js = f"""
+        setTimeout(() => {{ const s=document.getElementById('scan_bar'); if(s) s.style.top='75%'; const t=document.getElementById('scan_tag'); if(t) t.classList.add('show'); }}, {b1});
+        setTimeout(() => {{ const t=document.getElementById('scan_tag'); if(t) {{ t.innerText='✓ VERIFIED CHECK'; t.style.borderColor='#10b981'; t.style.color='#6ee7b7'; }} }}, {b2});
+        """
+        return html, js
+
+    # ৪. WhatsApp / Messenger চ্যাট ইন্টারফেস
+    elif ui_type == "whatsapp_chat":
+        html = f"""
+        <div style="background:#075e54;margin:-32px -28px 24px -28px;padding:34px 28px 20px 28px;display:flex;align-items:center;gap:16px;">
+            <div style="width:52px;height:52px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;color:#052e16;">{get_icon('chat')}</div>
+            <div><div style="font-size:34px;font-weight:700;">{brand}</div><div style="font-size:22px;color:#bbf7d0;">Online</div></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:22px;justify-content:center;">
+            <div id="wa1" class="reveal" style="align-self:flex-start;background:#1f2c34;padding:20px 26px;border-radius:20px;font-size:30px;max-width:86%;">{prompt_txt}</div>
+            <div id="wa2" class="reveal" style="align-self:flex-end;background:#005c4b;border:2px solid #25d366;padding:20px 26px;border-radius:20px;font-size:30px;max-width:88%;">{reply_txt}</div>
+        </div>"""
+        js = f"""
+        setTimeout(() => {{ const e=document.getElementById('wa1'); if(e) e.classList.add('show'); }}, {b1});
+        setTimeout(() => {{ const e=document.getElementById('wa2'); if(e) e.classList.add('show'); }}, {b2});
+        """
+        return html, js
+
+    # ৫. Phone Dialer / USSD কোড ইন্টারফেস
+    elif ui_type == "dialer_ussd":
+        code = scene.get("ussd_code", "*#21#").replace("/", "")
+        keys = "".join([f'<div style="background:rgba(255,255,255,0.08);border-radius:50%;height:84px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;">{k}</div>' for k in ["1","2","3","4","5","6","7","8","9","*","0","#"]])
+        html = f"""
+        <div style="text-align:center;padding:24px 10px;">
+            <div id="ussd_num" style="font-size:58px;font-weight:700;color:#fde047;letter-spacing:4px;min-height:80px;">{code}</div>
+            <div id="ussd_res" class="reveal" style="margin-top:10px;background:rgba(16,185,129,0.2);border:2px solid #10b981;color:#6ee7b7;padding:10px 20px;border-radius:14px;font-size:26px;font-weight:700;">USSD Code Running...</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:10px 28px;">{keys}</div>
+        <div style="display:flex;justify-content:center;margin-top:22px;">
+            <div id="call_btn" style="width:90px;height:90px;border-radius:50%;background:#10b981;display:flex;align-items:center;justify-content:center;color:#052e16;">{get_icon('phone')}</div>
+        </div>"""
+        js = f"""
+        setTimeout(() => {{ const r=document.getElementById('ussd_res'); if(r) r.classList.add('show'); }}, {b2});
+        """
+        return html, js
+
+    # ৬. Career / Salary / AI Skills ড্যাশবোর্ড ইন্টারফেস
+    elif ui_type == "career_dash":
+        html = f"""
+        <div style="display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:2px solid rgba(255,255,255,0.12);margin-bottom:26px;">
+            <div style="color:{theme['hl_color']};">{get_icon('briefcase')}</div>
+            <span style="font-size:34px;font-weight:700;">{brand}</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px;">
+            <div style="background:rgba(255,255,255,0.05);padding:24px;border-radius:20px;">
+                <div style="font-size:28px;color:#94a3b8;margin-bottom:12px;">সাধারণ স্কিল</div>
+                <div style="height:28px;background:rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;"><div id="cb1" class="bar-fill" style="background:#f43f5e;"></div></div>
+            </div>
+            <div style="background:rgba(16,185,129,0.12);border:2px solid #10b981;padding:24px;border-radius:20px;">
+                <div style="font-size:30px;font-weight:700;color:#6ee7b7;margin-bottom:12px;">AI এক্সপার্ট স্কিল (2x+)</div>
+                <div style="height:28px;background:rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;"><div id="cb2" class="bar-fill" style="background:#10b981;"></div></div>
+            </div>
+            <div id="c_badge" class="reveal" style="text-align:center;background:{theme['hl_color']};color:#0f172a;padding:16px;border-radius:16px;font-size:30px;font-weight:700;">✓ হাই ডিমান্ড ক্যারিয়ার</div>
+        </div>"""
+        js = f"""
+        setTimeout(() => {{ const b=document.getElementById('cb1'); if(b) b.style.width='42%'; }}, {b1});
+        setTimeout(() => {{ const b=document.getElementById('cb2'); if(b) b.style.width='96%'; const g=document.getElementById('c_badge'); if(g) g.classList.add('show'); }}, {b2});
+        """
+        return html, js
+
+    # ৭. Android Settings (ডিফল্ট)
+    else:
+        rows = scene.get("phone_rows", scene.get("phone_items", ["অপশন ১", "অপশন ২", "টার্গেট সুইচ"]))
+        while len(rows) < 3:
+            rows.append("স্মার্ট সেটিংস")
+        t_row = min(scene.get("target_row", 2), len(rows) - 1)
+        p_rows_html = ""
+        for i, r in enumerate(rows[:3]):
+            is_t = (i == t_row)
+            sw = f'<div id="sw_t" class="sw-track"><div class="sw-knob"></div></div>' if is_t else '<span style="color:#64748b;font-size:38px;">›</span>'
+            tap = '<div id="tap_t" class="tap-dot"></div>' if is_t else ''
+            p_rows_html += f'<div id="pr_{i}" class="p-row" style="margin-bottom:22px;"><span>{r.replace("/", "")}</span>{sw}{tap}</div>'
+
+        html = f"""
+        <div style="font-size:38px;font-weight:700;color:{theme['accent']};margin-bottom:28px;padding-bottom:14px;border-bottom:2px solid rgba(255,255,255,0.14);">← {brand}</div>
+        <div>{p_rows_html}</div>"""
+        js = f"""
+        setTimeout(() => {{ const e=document.getElementById('pr_0'); if(e) e.classList.add('lit'); }}, {b0});
+        setTimeout(() => {{ const e0=document.getElementById('pr_0'); if(e0) e0.classList.remove('lit'); const e1=document.getElementById('pr_1'); if(e1) e1.classList.add('lit'); }}, {b1});
+        setTimeout(() => {{
+            const e1=document.getElementById('pr_1'); if(e1) e1.classList.remove('lit');
+            const et=document.getElementById('pr_{t_row}'); if(et) et.classList.add('lit');
+            const tap=document.getElementById('tap_t'); if(tap) tap.classList.add('tapping');
+            setTimeout(() => {{
+                const sw=document.getElementById('sw_t'); if(sw) sw.classList.add('on');
+                if(tap) tap.classList.remove('tapping');
+            }}, 260);
+        }}, {b2});
+        """
+        return html, js
 
 # ================= LARGE MOBILE-READABLE & SNAPPY BEAT-SYNCED RENDERER =================
 def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
@@ -562,13 +778,13 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
         }}
 
         .phone-frame {{
-            width: 580px; height: 910px;
+            width: 590px; height: 910px;
             background: #0c0e18;
             border: 10px solid rgba(255, 255, 255, 0.18);
             border-radius: 58px; padding: 32px 28px;
             display: flex; flex-direction: column;
             box-shadow: 0 35px 90px rgba(0,0,0,0.8), 0 0 70px {theme['accent_soft']};
-            position: relative;
+            position: relative; overflow: hidden;
         }}
         .p-row {{
             padding: 28px 26px; border-radius: 22px;
@@ -622,15 +838,8 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
         pills = scene.get("pills", ["পিল ১", "পিল ২", "পিল ৩"])
         while len(pills) < 3:
             pills.append("গুরুত্বপূর্ণ সমাধান")
-        p_items = scene.get("phone_items", ["পার্সোনাল ছবি", "হোয়াটসঅ্যাপ চ্যাট", "ব্যাংকিং অ্যাপ", "গোপন ফাইল"])
-        while len(p_items) < 4:
-            p_items.append("সিস্টেম ফাইল")
 
-        colors = ["#f43f5e", "#38bdf8", "#f59e0b", "#10b981"]
-        rows = "".join([
-            f'<div id="pr{i}" class="p-row" style="margin-bottom:20px;"><div style="display:flex;align-items:center;gap:18px;"><div style="width:20px;height:20px;border-radius:50%;background:{colors[i]};flex-shrink:0;"></div><span>{p_items[i].replace("/", "")}</span></div><span style="color:#64748b;">›</span></div>'
-            for i in range(4)
-        ])
+        phone_inner, phone_js = build_dynamic_phone_ui(scene, theme, b0, b1, b2, b3)
 
         body_html = f"""
         <div style="display:flex;align-items:center;justify-content:space-between;gap:65px;z-index:2;">
@@ -643,17 +852,17 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
                 <div id="p3" class="reveal" style="padding:26px 42px;font-size:48px;font-weight:700;width:fit-content;border-radius:26px;background:rgba(16,185,129,0.22);border:3px solid {theme['green']};color:#6ee7b7;">✓ {pills[2].replace('/', '')}</div>
             </div>
             <div class="phone-frame">
-                <div style="width:140px;height:24px;background:#000;border-radius:14px;margin:0 auto 26px auto;"></div>
-                <div style="font-size:38px;font-weight:700;color:{theme['accent']};margin-bottom:28px;padding-bottom:14px;border-bottom:2px solid rgba(255,255,255,0.14);">{scene.get('phone_header', 'Settings').replace('/', '')}</div>
-                {rows}
+                <div style="width:140px;height:22px;background:#000;border-radius:14px;margin:0 auto 22px auto;flex-shrink:0;"></div>
+                {phone_inner}
             </div>
         </div>"""
 
         js_timeline = f"""
         setTimeout(() => document.getElementById('h0').classList.add('show'), {b0});
-        setTimeout(() => {{ document.getElementById('p1').classList.add('show'); document.getElementById('pr0').classList.add('lit'); }}, {b1});
-        setTimeout(() => {{ document.getElementById('p2').classList.add('show'); document.getElementById('pr0').classList.remove('lit'); document.getElementById('pr1').classList.add('lit'); }}, {b2});
-        setTimeout(() => {{ document.getElementById('p3').classList.add('show'); document.getElementById('pr1').classList.remove('lit'); document.getElementById('pr2').classList.add('lit'); }}, {b3});
+        setTimeout(() => document.getElementById('p1').classList.add('show'), {b1});
+        setTimeout(() => document.getElementById('p2').classList.add('show'), {b2});
+        setTimeout(() => document.getElementById('p3').classList.add('show'), {b3});
+        {phone_js}
         """
 
     elif layout == "visual_meter":
@@ -692,9 +901,9 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
         """
 
     elif layout == "three_pillars":
-        cards = scene.get("cards", [{"icon": "pin", "title": "ধাপ ১"}, {"icon": "lock", "title": "ধাপ ২"}, {"icon": "shield", "title": "ধাপ ৩"}])
+        cards = scene.get("cards", [{"icon": "ai", "title": "ধাপ ১"}, {"icon": "bolt", "title": "ধাপ ২"}, {"icon": "shield", "title": "ধাপ ৩"}])
         while len(cards) < 3:
-            cards.append({"icon": "settings", "title": "স্মার্ট সেটিংস"})
+            cards.append({"icon": "settings", "title": "স্মার্ট সমাধান"})
 
         cards_html = ""
         for i, c in enumerate(cards[:3]):
@@ -728,8 +937,6 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
         checklist = scene.get("checklist", ["ধাপ ১", "ধাপ ২", "ধাপ ৩"])
         while len(checklist) < 3:
             checklist.append("সেটিংস চালু করুন")
-        rows = scene.get("phone_rows", ["অপশন ১", "অপশন ২", "টার্গেট সুইচ"])
-        t_row = min(scene.get("target_row", 2), len(rows) - 1)
 
         steps_html = ""
         for i, st in enumerate(checklist[:3]):
@@ -739,12 +946,7 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
                 <span>{st.replace('/', '')}</span>
             </div>"""
 
-        p_rows_html = ""
-        for i, r in enumerate(rows[:3]):
-            is_t = (i == t_row)
-            sw = f'<div id="sw_t" class="sw-track"><div class="sw-knob"></div></div>' if is_t else '<span style="color:#64748b;font-size:38px;">›</span>'
-            tap = '<div id="tap_t" class="tap-dot"></div>' if is_t else ''
-            p_rows_html += f'<div id="pr_{i}" class="p-row" style="margin-bottom:22px;"><span>{r.replace("/", "")}</span>{sw}{tap}</div>'
+        phone_inner, phone_js = build_dynamic_phone_ui(scene, theme, b0, b1, b2, b3)
 
         body_html = f"""
         <div style="display:flex;flex-direction:column;gap:36px;height:100%;justify-content:center;z-index:2;">
@@ -756,42 +958,29 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
                 <div style="flex:1.25;display:flex;flex-direction:column;gap:26px;">
                     {steps_html}
                     <div id="done_pill" class="reveal" style="padding:20px 38px;border-radius:20px;background:rgba(16,185,129,0.2);border:3px solid {theme['green']};color:#6ee7b7;font-size:40px;font-weight:700;width:fit-content;">
-                        ✓ সেটিংস সফলভাবে চালু হয়েছে
+                        ✓ ধাপটি সফলভাবে সম্পন্ন হয়েছে
                     </div>
                 </div>
                 <div class="phone-frame" style="height:770px;">
-                    <div style="font-size:38px;font-weight:700;color:{theme['accent']};margin-bottom:28px;padding-bottom:14px;border-bottom:2px solid rgba(255,255,255,0.14);">← {scene.get('phone_title', 'Settings').replace('/', '')}</div>
-                    <div>{p_rows_html}</div>
+                    {phone_inner}
                 </div>
             </div>
         </div>"""
 
         check_svg = get_icon("check").replace("'", "\\'")
         js_timeline = f"""
-        setTimeout(() => {{
-            document.getElementById('sc0').classList.add('active');
-            document.getElementById('pr_0').classList.add('lit');
-        }}, {b0});
+        setTimeout(() => document.getElementById('sc0').classList.add('active'), {b0});
         setTimeout(() => {{
             document.getElementById('sc0').classList.remove('active');
             document.getElementById('sc0').classList.add('done');
             document.getElementById('sb0').innerHTML = '{check_svg}';
             document.getElementById('sc1').classList.add('active');
-            document.getElementById('pr_0').classList.remove('lit');
-            document.getElementById('pr_1').classList.add('lit');
         }}, {b1});
         setTimeout(() => {{
             document.getElementById('sc1').classList.remove('active');
             document.getElementById('sc1').classList.add('done');
             document.getElementById('sb1').innerHTML = '{check_svg}';
             document.getElementById('sc2').classList.add('active');
-            document.getElementById('pr_1').classList.remove('lit');
-            document.getElementById('pr_{t_row}').classList.add('lit');
-            document.getElementById('tap_t').classList.add('tapping');
-            setTimeout(() => {{
-                document.getElementById('sw_t').classList.add('on');
-                document.getElementById('tap_t').classList.remove('tapping');
-            }}, 260);
         }}, {b2});
         setTimeout(() => {{
             document.getElementById('sc2').classList.remove('active');
@@ -799,6 +988,7 @@ def build_beat_synced_scene_html(scene, beat_starts, total_dur, theme):
             document.getElementById('sb2').innerHTML = '{check_svg}';
             document.getElementById('done_pill').classList.add('show');
         }}, {b3});
+        {phone_js}
         """
 
     else:
@@ -856,7 +1046,7 @@ def build_thumbnail_html(data, theme):
     </body></html>"""
 
 async def run_single_video(history, video_number):
-    print(f"\n🎬 মাত্র ১টি TTS কলে সম্পূর্ণ ভিডিও #{video_number} তৈরি হচ্ছে...")
+    print(f"\n🎬 ডাইনামিক টপিক-ভিত্তিক UI ভিডিও #{video_number} তৈরি হচ্ছে...")
     text_client = genai.Client(api_key=GEMINI_API_KEY)
     tts_client = genai.Client(api_key=GEMINI_API_KEY, http_options={"api_version": "v1beta"})
 
@@ -864,7 +1054,6 @@ async def run_single_video(history, video_number):
     scenes = data["scenes"]
     theme = COLOR_THEMES[topic_idx % len(COLOR_THEMES)]
 
-    # পুরো ভিডিওর জন্য মাত্র ১ বার TTS API কল
     scene_audio_info = await synthesize_full_video_audio(tts_client, scenes, video_number)
 
     rec_dir = f"rec_vid_{video_number}"
@@ -944,7 +1133,7 @@ async def main():
     await asyncio.sleep(10)
     await run_single_video(history, 2)
 
-    print("🎉 আজকের ২টি ভিডিওই সম্পন্ন হয়েছে!")
+    print("🎉 আজকের ২টি ডাইনামিক ভিডিওই সম্পন্ন হয়েছে!")
 
 if __name__ == "__main__":
     asyncio.run(main())
